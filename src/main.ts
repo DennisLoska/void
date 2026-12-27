@@ -9,6 +9,7 @@ import { LadderGame } from "./ui/LadderGame";
 import { Navigation } from "./ui/Navigation";
 import { ScrollAlchemy } from "./ui/ScrollAlchemy";
 import { ThemeController } from "./ui/ThemeController";
+import type { VimCommandBar } from "./ui/VimCommandBar";
 import { WhisperSecrets } from "./ui/WhisperSecrets";
 
 const runtime = Config.get();
@@ -142,11 +143,38 @@ ThemeController.mount({
   },
 });
 
+let vimBarPromise: Promise<VimCommandBar.Controller> | null = null;
+
+function openVimCommandBar(): void {
+  if (!vimBarPromise) {
+    vimBarPromise = import("./ui/VimCommandBar")
+      .then(({ VimCommandBar }) =>
+        VimCommandBar.mount({
+          onLensToggle() {
+            void loadLivingStage();
+          },
+        }),
+      )
+      .catch((error) => {
+        vimBarPromise = null;
+        throw error;
+      });
+  }
+  void vimBarPromise
+    .then((bar) => bar.open())
+    .catch((error) => {
+      log.warn("Failed to open Vim command bar", {
+        reason: error instanceof Error ? error.message : String(error),
+      });
+    });
+}
+
 Navigation.mount({
   onScrollProgress(ratio) {
     latestScrollRatio = ratio;
     stageController?.setScrollProgress(ratio);
   },
+  onOpenCommandBar: openVimCommandBar,
 });
 
 CuriosityDrawer.mount();

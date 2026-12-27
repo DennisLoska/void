@@ -10,6 +10,7 @@ import { LadderGame } from "../../src/ui/LadderGame";
 import { Navigation } from "../../src/ui/Navigation";
 import { ScrollAlchemy } from "../../src/ui/ScrollAlchemy";
 import { ThemeController } from "../../src/ui/ThemeController";
+import { VimCommandBar } from "../../src/ui/VimCommandBar";
 import { WhisperSecrets } from "../../src/ui/WhisperSecrets";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
@@ -93,6 +94,318 @@ describe("Navigation helpers", () => {
     expect(scrollCalls[1]).toEqual({ top: -180, behavior: "auto" });
 
     ctrl.dispose();
+  });
+
+  test("gg, G, Ctrl+d/u, and : Vim bindings scroll cleanly and summon the Ex command bar", () => {
+    let reduced = false;
+    const scrollByCalls: Array<{ top?: number; behavior?: ScrollBehavior }> = [];
+    const scrollToCalls: Array<{ top?: number; behavior?: ScrollBehavior }> = [];
+    let openedPrompt = 0;
+    const docListeners = new Map<string, (e: unknown) => void>();
+
+    const fakeWin = {
+      scrollY: 400,
+      innerHeight: 1000,
+      matchMedia: () => ({ matches: reduced }),
+      scrollBy: (opts: { top?: number; behavior?: ScrollBehavior }) => {
+        scrollByCalls.push(opts);
+      },
+      scrollTo: (opts: { top?: number; behavior?: ScrollBehavior }) => {
+        scrollToCalls.push(opts);
+      },
+      requestAnimationFrame: () => 1,
+      cancelAnimationFrame: () => {},
+      setInterval: () => 1,
+      clearInterval: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    };
+
+    const fakeDoc = {
+      defaultView: fakeWin,
+      documentElement: { scrollHeight: 5000 },
+      querySelector: () => null,
+      addEventListener: (type: string, fn: (e: unknown) => void) => docListeners.set(type, fn),
+      removeEventListener: (type: string) => docListeners.delete(type),
+    } as unknown as Document;
+
+    const ctrl = Navigation.mount({
+      root: fakeDoc,
+      onOpenCommandBar: () => {
+        openedPrompt += 1;
+      },
+    });
+    const onKey = docListeners.get("keydown");
+    expect(onKey).toBeDefined();
+
+    // Single g arms gg without scrolling yet; second g jumps to top
+    onKey?.({ key: "g", altKey: false, ctrlKey: false, metaKey: false, target: null });
+    expect(scrollToCalls).toHaveLength(0);
+    onKey?.({ key: "g", altKey: false, ctrlKey: false, metaKey: false, target: null });
+    expect(scrollToCalls[0]).toEqual({ top: 0, behavior: "smooth" });
+
+    // Interrupted g sequence resets cleanly
+    onKey?.({ key: "g", altKey: false, ctrlKey: false, metaKey: false, target: null });
+    onKey?.({ key: "x", altKey: false, ctrlKey: false, metaKey: false, target: null });
+    onKey?.({ key: "g", altKey: false, ctrlKey: false, metaKey: false, target: null });
+    expect(scrollToCalls).toHaveLength(1);
+
+    // Shift+G jumps to document bottom
+    onKey?.({ key: "G", altKey: false, ctrlKey: false, metaKey: false, target: null });
+    expect(scrollToCalls[1]).toEqual({ top: 4000, behavior: "smooth" });
+
+    // Ctrl+d and Ctrl+u scroll half-viewport and preventDefault browser shortcuts
+    let prevented = 0;
+    onKey?.({
+      key: "d",
+      altKey: false,
+      ctrlKey: true,
+      metaKey: false,
+      target: null,
+      preventDefault: () => {
+        prevented += 1;
+      },
+    });
+    expect(scrollByCalls[0]).toEqual({ top: 500, behavior: "smooth" });
+    expect(prevented).toBe(1);
+
+    reduced = true;
+    onKey?.({
+      key: "u",
+      altKey: false,
+      ctrlKey: true,
+      metaKey: false,
+      target: null,
+      preventDefault: () => {
+        prevented += 1;
+      },
+    });
+    expect(scrollByCalls[1]).toEqual({ top: -500, behavior: "auto" });
+    expect(prevented).toBe(2);
+
+    // ':' opens command bar and prevents ':' from leaking into newly focused input
+    onKey?.({
+      key: ":",
+      altKey: false,
+      ctrlKey: false,
+      metaKey: false,
+      target: null,
+      preventDefault: () => {
+        prevented += 1;
+      },
+    });
+    expect(openedPrompt).toBe(1);
+    expect(prevented).toBe(3);
+
+    // Editable targets are ignored completely
+    onKey?.({
+      key: "G",
+      altKey: false,
+      ctrlKey: false,
+      metaKey: false,
+      target: { tagName: "INPUT" },
+    });
+    expect(scrollToCalls).toHaveLength(2);
+
+    ctrl.dispose();
+  });
+});
+
+describe("VimCommandBar Ex prompt easter egg", () => {
+  test("resolves Vim commands, chambers, easter eggs, errors, and tab completions", () => {
+    expect(VimCommandBar.executeCommand("")).toEqual({ kind: "noop" });
+    expect(VimCommandBar.executeCommand("  :q!  ")).toMatchObject({
+      kind: "message",
+      tone: "error",
+    });
+    expect(VimCommandBar.executeCommand("wq")).toMatchObject({
+      kind: "message",
+      tone: "ok",
+    });
+    expect(VimCommandBar.executeCommand("btw")).toMatchObject({
+      kind: "message",
+      tone: "ok",
+      text: expect.stringContaining("Neovim"),
+    });
+    expect(VimCommandBar.executeCommand("help")).toMatchObject({
+      kind: "message",
+      tone: "info",
+      text: expect.stringContaining("Ctrl-d/u"),
+    });
+    expect(VimCommandBar.executeCommand("shore")).toEqual({
+      kind: "scroll",
+      target: "top",
+      text: "00 // the shore",
+    });
+    expect(VimCommandBar.executeCommand("forest")).toMatchObject({
+      kind: "scroll",
+      target: "#ethos",
+    });
+    expect(VimCommandBar.executeCommand("ocean")).toMatchObject({
+      kind: "scroll",
+      target: "#depths",
+    });
+    expect(VimCommandBar.executeCommand("stars")).toMatchObject({ kind: "toggle-lens" });
+    expect(VimCommandBar.executeCommand("rabbit")).toMatchObject({
+      kind: "open-whisper",
+      whisperId: "spiral-center",
+    });
+    expect(VimCommandBar.executeCommand("privacy")).toMatchObject({
+      kind: "navigate",
+      href: "/privacy",
+    });
+    expect(VimCommandBar.executeCommand("set nu")).toMatchObject({
+      kind: "message",
+      tone: "info",
+    });
+    expect(VimCommandBar.executeCommand("unknowncmd")).toEqual({
+      kind: "message",
+      tone: "error",
+      text: "E492: Not an editor command: unknowncmd",
+    });
+
+    expect(VimCommandBar.completePrefix("fo")).toBe("forest");
+    expect(VimCommandBar.completePrefix(":pr")).toBe("privacy");
+    expect(VimCommandBar.completePrefix("zzz")).toBeNull();
+  });
+
+  test("mounts lazily, executes commands, supports Tab/Escape/Backspace, and restores focus", () => {
+    interface FakeEl {
+      tagName: string;
+      className: string;
+      dataset: Record<string, string>;
+      hidden: boolean;
+      textContent: string;
+      value: string;
+      type?: string;
+      spellcheck?: boolean;
+      autocapitalize?: string;
+      placeholder?: string;
+      attrs: Record<string, string>;
+      children: FakeEl[];
+      listeners: Map<string, (e: unknown) => void>;
+      focused: number;
+      blurred: number;
+      removed: boolean;
+      setAttribute(k: string, v: string): void;
+      append(...nodes: FakeEl[]): void;
+      appendChild(node: FakeEl): FakeEl;
+      addEventListener(type: string, fn: (e: unknown) => void): void;
+      removeEventListener(type: string): void;
+      focus(): void;
+      blur(): void;
+      remove(): void;
+    }
+
+    const makeEl = (tag: string): FakeEl => {
+      const el: FakeEl = {
+        tagName: tag.toUpperCase(),
+        className: "",
+        dataset: {},
+        hidden: false,
+        textContent: "",
+        value: "",
+        attrs: {},
+        children: [],
+        listeners: new Map(),
+        focused: 0,
+        blurred: 0,
+        removed: false,
+        setAttribute(k, v) {
+          this.attrs[k] = v;
+        },
+        append(...nodes) {
+          this.children.push(...nodes);
+        },
+        appendChild(node) {
+          this.children.push(node);
+          return node;
+        },
+        addEventListener(type, fn) {
+          this.listeners.set(type, fn);
+        },
+        removeEventListener(type) {
+          this.listeners.delete(type);
+        },
+        focus() {
+          this.focused += 1;
+        },
+        blur() {
+          this.blurred += 1;
+        },
+        remove() {
+          this.removed = true;
+        },
+      };
+      return el;
+    };
+
+    const body = makeEl("body");
+    const priorFocus = makeEl("button");
+    const navigated: string[] = [];
+    const created: FakeEl[] = [];
+
+    const fakeWin = {
+      innerHeight: 900,
+      matchMedia: () => ({ matches: false }),
+      scrollTo: () => {},
+      setTimeout: () => 1,
+      clearTimeout: () => {},
+      location: { assign: (href: string) => navigated.push(href) },
+    };
+
+    const fakeDoc = {
+      defaultView: fakeWin,
+      body,
+      activeElement: priorFocus,
+      documentElement: { scrollHeight: 4000 },
+      createElement: (tag: string) => {
+        const el = makeEl(tag);
+        created.push(el);
+        return el;
+      },
+      querySelector: () => null,
+    } as unknown as Document;
+
+    const bar = VimCommandBar.mount({
+      root: fakeDoc,
+      onNavigate: (href) => navigated.push(href),
+    });
+
+    // Zero DOM elements created until opened
+    expect(body.children).toHaveLength(0);
+    expect(bar.isOpen()).toBe(false);
+
+    bar.open();
+    expect(bar.isOpen()).toBe(true);
+    expect(body.children).toHaveLength(1);
+
+    const form = created.find((e) => e.tagName === "FORM")!;
+    const input = created.find((e) => e.tagName === "INPUT")!;
+    const status = created.find((e) => e.tagName === "P")!;
+    expect(input.focused).toBe(1);
+
+    // Tab completion expands prefix
+    input.value = "pr";
+    input.listeners.get("keydown")?.({ key: "Tab", preventDefault: () => {} });
+    expect(input.value).toBe("privacy");
+
+    // Submit navigates and restores focus
+    form.listeners.get("submit")?.({ preventDefault: () => {} });
+    expect(navigated).toEqual(["/privacy"]);
+    expect(bar.isOpen()).toBe(false);
+    expect(priorFocus.focused).toBe(1);
+    expect(status.textContent).toContain("/privacy");
+
+    // Backspace on empty input closes prompt
+    bar.open();
+    expect(bar.isOpen()).toBe(true);
+    input.value = "";
+    input.listeners.get("keydown")?.({ key: "Backspace", preventDefault: () => {} });
+    expect(bar.isOpen()).toBe(false);
+
+    bar.dispose();
+    expect(body.children[0]?.removed).toBe(true);
   });
 });
 

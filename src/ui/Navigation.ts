@@ -7,6 +7,7 @@ export namespace Navigation {
   export interface MountOptions {
     readonly root?: Document;
     readonly onScrollProgress?: (ratio: number) => void;
+    readonly onOpenCommandBar?: () => void;
     readonly clockIntervalMs?: number;
   }
 
@@ -92,16 +93,75 @@ export namespace Navigation {
       scheduleScrollUpdate();
     };
 
-    // Quiet Vim-motion easter egg: j/k drifts down/up the living painting, respecting reduced motion.
-    const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
-      if (ThemeController.isEditableTarget(event.target)) return;
-      if (event.key !== "j" && event.key !== "k") return;
+    // Quiet Vim-motion easter egg: j/k, gg/G, Ctrl+d/u, and : prompt, respecting reduced motion.
+    let lastGPressAt = 0;
+    const GG_WINDOW_MS = 650;
+
+    const getScrollBehavior = (): ScrollBehavior => {
       const prefersReduced =
         typeof win.matchMedia === "function" &&
         win.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const behavior: ScrollBehavior = prefersReduced ? "auto" : "smooth";
-      win.scrollBy({ top: event.key === "j" ? 180 : -180, behavior });
+      return prefersReduced ? "auto" : "smooth";
+    };
+
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if (event.altKey || event.metaKey) {
+        lastGPressAt = 0;
+        return;
+      }
+      if (ThemeController.isEditableTarget(event.target)) {
+        lastGPressAt = 0;
+        return;
+      }
+
+      if (event.ctrlKey) {
+        lastGPressAt = 0;
+        const lower = event.key.toLowerCase();
+        if (lower === "d" || lower === "u") {
+          event.preventDefault?.();
+          const halfPage = Math.max(240, Math.round(win.innerHeight * 0.5));
+          win.scrollBy({
+            top: lower === "d" ? halfPage : -halfPage,
+            behavior: getScrollBehavior(),
+          });
+        }
+        return;
+      }
+
+      if (event.key === ":") {
+        lastGPressAt = 0;
+        if (options.onOpenCommandBar) {
+          event.preventDefault?.();
+          options.onOpenCommandBar();
+        }
+        return;
+      }
+
+      if (event.key === "g") {
+        const now = Date.now();
+        if (lastGPressAt > 0 && now - lastGPressAt <= GG_WINDOW_MS) {
+          lastGPressAt = 0;
+          win.scrollTo({ top: 0, behavior: getScrollBehavior() });
+        } else {
+          lastGPressAt = now;
+        }
+        return;
+      }
+
+      lastGPressAt = 0;
+
+      if (event.key === "G") {
+        const maxTop = Math.max(0, doc.documentElement.scrollHeight - win.innerHeight);
+        win.scrollTo({ top: maxTop, behavior: getScrollBehavior() });
+        return;
+      }
+
+      if (event.key === "j" || event.key === "k") {
+        win.scrollBy({
+          top: event.key === "j" ? 180 : -180,
+          behavior: getScrollBehavior(),
+        });
+      }
     };
 
     doc.addEventListener("keydown", onKeyDown);

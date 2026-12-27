@@ -1499,3 +1499,75 @@ html[data-relics-awakened="true"] .spiral-core-sigil {
     gap: 2.8rem;
   }
 }
+
+/* ==================== VIM EX COMMAND BAR (INVISIBLE UNTIL SUMMONED WITH ':') ==================== */
+.vim-cmdbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 42;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.5rem 1.1rem;
+  background: rgba(8, 10, 26, 0.9);
+  border-top: 1px dashed rgba(232, 217, 184, 0.28);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  color: #f0ecf8;
+}
+
+.vim-cmdbar[hidden] {
+  display: none;
+}
+
+.vim-cmdbar-form {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.vim-cmdbar[data-open="false"] .vim-cmdbar-form {
+  display: none;
+}
+
+.vim-cmdbar-sigil {
+  color: #e8d9b8;
+  user-select: none;
+}
+
+.vim-cmdbar-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: #f4f1fa;
+  font: inherit;
+  caret-color: #e8d9b8;
+}
+
+.vim-cmdbar-input::placeholder {
+  color: rgba(214, 210, 232, 0.38);
+}
+
+.vim-cmdbar-status {
+  margin: 0;
+  font-size: 0.78rem;
+  color: rgba(232, 217, 184, 0.92);
+}
+
+.vim-cmdbar[data-status="false"] .vim-cmdbar-status {
+  display: none;
+}
+
+.vim-cmdbar-status[data-tone="error"] {
+  color: #f0a8c0;
+}
+
+.vim-cmdbar-status[data-tone="ok"] {
+  color: #e8d9b8;
+}
