@@ -1,0 +1,419 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="tileClip">
+      <rect width="512" height="512" rx="116"/>
+    </clipPath>
+
+    <clipPath id="portalClip">
+      <path d="M 150 434 L 150 264 C 150 198 192 152 256 130 C 320 152 362 198 362 264 L 362 434 Z"/>
+    </clipPath>
+
+    <!-- Deep nocturnal midnight-obsidian to twilight-cobalt backdrop -->
+    <linearGradient id="skyBg" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#141152"/>
+      <stop offset="34%" stop-color="#0D0A3D"/>
+      <stop offset="70%" stop-color="#090D16"/>
+      <stop offset="100%" stop-color="#050810"/>
+    </linearGradient>
+
+    <radialGradient id="cosmosAura" cx="256" cy="134" r="252" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7DF9C" stop-opacity="0.28"/>
+      <stop offset="28%" stop-color="#3E39A6" stop-opacity="0.34"/>
+      <stop offset="62%" stop-color="#162954" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#090D16" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="abyssGlow" cx="256" cy="442" r="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A5C7C" stop-opacity="0.46"/>
+      <stop offset="48%" stop-color="#0D2C44" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#050810" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Chiaroscuro sanctuary interior inside the Narrow Gate -->
+    <linearGradient id="portalSky" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#171E52"/>
+      <stop offset="32%" stop-color="#0C1734"/>
+      <stop offset="72%" stop-color="#071829"/>
+      <stop offset="100%" stop-color="#050E1A"/>
+    </linearGradient>
+
+    <radialGradient id="starShaft" cx="256" cy="136" r="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF5D4" stop-opacity="0.48"/>
+      <stop offset="28%" stop-color="#E6C47A" stop-opacity="0.22"/>
+      <stop offset="64%" stop-color="#1D4368" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#050E1A" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="lightBeam" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7DC" stop-opacity="0.34"/>
+      <stop offset="42%" stop-color="#F7DF9C" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#E6C47A" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Sculpted burnished antique gold gradients -->
+    <linearGradient id="archGold" x1="16%" y1="0%" x2="84%" y2="100%">
+      <stop offset="0%" stop-color="#F7DF9C"/>
+      <stop offset="22%" stop-color="#E6C47A"/>
+      <stop offset="52%" stop-color="#D4A34A"/>
+      <stop offset="80%" stop-color="#B9852E"/>
+      <stop offset="100%" stop-color="#8A5B16"/>
+    </linearGradient>
+
+    <linearGradient id="archOuterHighlight" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7DC" stop-opacity="0.95"/>
+      <stop offset="38%" stop-color="#F7DF9C" stop-opacity="0.65"/>
+      <stop offset="82%" stop-color="#C9963D" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#8A5B16" stop-opacity="0.10"/>
+    </linearGradient>
+
+    <linearGradient id="archInnerSpec" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="34%" stop-color="#F7DF9C" stop-opacity="0.72"/>
+      <stop offset="76%" stop-color="#E6C47A" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#B9852E" stop-opacity="0.16"/>
+    </linearGradient>
+
+    <linearGradient id="capitalGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B9852E"/>
+      <stop offset="28%" stop-color="#F7DF9C"/>
+      <stop offset="55%" stop-color="#E6C47A"/>
+      <stop offset="85%" stop-color="#C48F35"/>
+      <stop offset="100%" stop-color="#8A5B16"/>
+    </linearGradient>
+
+    <linearGradient id="ladderRail" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9E6" stop-opacity="0.18"/>
+      <stop offset="12%" stop-color="#FFF5D4"/>
+      <stop offset="34%" stop-color="#F7DF9C"/>
+      <stop offset="72%" stop-color="#E6C47A"/>
+      <stop offset="100%" stop-color="#B9852E"/>
+    </linearGradient>
+
+    <linearGradient id="rungSummit" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#E6C47A"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E6C47A"/>
+    </linearGradient>
+
+    <linearGradient id="rungMid" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#CF9E44"/>
+      <stop offset="50%" stop-color="#FFF6D6"/>
+      <stop offset="100%" stop-color="#CF9E44"/>
+    </linearGradient>
+
+    <linearGradient id="rungLow" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#A87424"/>
+      <stop offset="50%" stop-color="#F7DF9C"/>
+      <stop offset="100%" stop-color="#A87424"/>
+    </linearGradient>
+
+    <radialGradient id="starCore" cx="50%" cy="50%" r="54%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="38%" stop-color="#FFF6D6"/>
+      <stop offset="74%" stop-color="#F7DF9C"/>
+      <stop offset="100%" stop-color="#CFA048"/>
+    </radialGradient>
+
+    <radialGradient id="starAura" cx="256" cy="100" r="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.68"/>
+      <stop offset="34%" stop-color="#F7DF9C" stop-opacity="0.34"/>
+      <stop offset="70%" stop-color="#8EF7FF" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0D0A3D" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="moonGold" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFF6D6"/>
+      <stop offset="52%" stop-color="#F7DF9C"/>
+      <stop offset="100%" stop-color="#BA862E"/>
+    </linearGradient>
+
+    <!-- Stylized abyssal dark-teal / cobalt waves -->
+    <linearGradient id="waveBack" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#195074"/>
+      <stop offset="52%" stop-color="#103252"/>
+      <stop offset="100%" stop-color="#07172A"/>
+    </linearGradient>
+
+    <linearGradient id="waveMid" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#1B647F"/>
+      <stop offset="48%" stop-color="#0F3A52"/>
+      <stop offset="100%" stop-color="#061626"/>
+    </linearGradient>
+
+    <linearGradient id="waveFront" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#103F56"/>
+      <stop offset="52%" stop-color="#092134"/>
+      <stop offset="100%" stop-color="#040B16"/>
+    </linearGradient>
+
+    <linearGradient id="waveCrestCyan" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#8EF7FF" stop-opacity="0.06"/>
+      <stop offset="28%" stop-color="#8EF7FF" stop-opacity="0.54"/>
+      <stop offset="50%" stop-color="#F7DF9C" stop-opacity="0.78"/>
+      <stop offset="72%" stop-color="#8EF7FF" stop-opacity="0.54"/>
+      <stop offset="100%" stop-color="#8EF7FF" stop-opacity="0.06"/>
+    </linearGradient>
+
+    <linearGradient id="waterShimmer" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#F7DF9C" stop-opacity="0.62"/>
+      <stop offset="56%" stop-color="#E6C47A" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#B9852E" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Antique-gold squircle hairline rim for crisp dark and light surface contrast -->
+    <linearGradient id="tileRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7DF9C" stop-opacity="0.78"/>
+      <stop offset="32%" stop-color="#C49036" stop-opacity="0.52"/>
+      <stop offset="68%" stop-color="#7B67AD" stop-opacity="0.44"/>
+      <stop offset="100%" stop-color="#E6C47A" stop-opacity="0.72"/>
+    </linearGradient>
+
+    <!-- Soft ambient glows -->
+    <filter id="archGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="starGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="glintGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.8"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#tileClip)">
+    <!-- 1. Nocturnal cosmos backdrop -->
+    <rect width="512" height="512" fill="url(#skyBg)"/>
+    <circle cx="256" cy="134" r="252" fill="url(#cosmosAura)"/>
+    <circle cx="256" cy="442" r="224" fill="url(#abyssGlow)"/>
+
+    <!-- Delicate celestial astrolabe ring behind arch -->
+    <circle cx="256" cy="256" r="204" fill="none" stroke="#E6C47A" stroke-width="1.2" opacity="0.13"/>
+    <circle cx="256" cy="100" r="54" fill="none" stroke="#8EF7FF" stroke-width="1.0" opacity="0.16"/>
+
+    <!-- 2. Portal interior behind the Narrow Gate -->
+    <g clip-path="url(#portalClip)">
+      <rect x="144" y="124" width="224" height="316" fill="url(#portalSky)"/>
+      <circle cx="256" cy="136" r="236" fill="url(#starShaft)"/>
+
+      <!-- Descending celestial starlight beam over Jacob's Ladder -->
+      <polygon points="256,130 184,414 328,414" fill="url(#lightBeam)"/>
+
+      <!-- Subtle warm halo behind Jacob's Ladder -->
+      <g filter="url(#starGlow)" opacity="0.48">
+        <path d="M 206 412 L 228 188 M 306 412 L 284 188" fill="none" stroke="#F7DF9C" stroke-width="11" stroke-linecap="round"/>
+        <line x1="224" y1="214" x2="288" y2="214" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+        <line x1="219" y1="264" x2="293" y2="264" stroke="#FFF4CE" stroke-width="13" stroke-linecap="round"/>
+        <line x1="213" y1="316" x2="299" y2="316" stroke="#F7DF9C" stroke-width="13" stroke-linecap="round"/>
+        <line x1="208" y1="368" x2="304" y2="368" stroke="#E6C47A" stroke-width="13" stroke-linecap="round"/>
+      </g>
+
+      <!-- Jacob's Ladder: tapered celestial rails converging gracefully into starlight -->
+      <path d="M 199 418 L 224 180 L 228 168 L 233 182 L 213 418 Z" fill="url(#ladderRail)"/>
+      <path d="M 313 418 L 288 180 L 284 168 L 279 182 L 299 418 Z" fill="url(#ladderRail)"/>
+
+      <!-- Jacob's Ladder: sleek beveled golden rungs flush inside the rails -->
+      <path d="M 224 210 L 288 210 L 290 221 L 222 221 Z" fill="url(#rungSummit)"/>
+      <path d="M 218 260 L 294 260 L 296 272 L 216 272 Z" fill="url(#rungSummit)"/>
+      <path d="M 213 311 L 299 311 L 301 324 L 211 324 Z" fill="url(#rungMid)"/>
+      <path d="M 207 363 L 305 363 L 307 376 L 205 376 Z" fill="url(#rungLow)"/>
+
+      <!-- Crisp incandescent top specular bevel on each rung -->
+      <rect x="228" y="211" width="56" height="3.2" rx="1.6" fill="#FFFFFF" opacity="0.92"/>
+      <rect x="223" y="261" width="66" height="3.4" rx="1.7" fill="#FFF9E6" opacity="0.86"/>
+      <rect x="218" y="312" width="76" height="3.4" rx="1.7" fill="#FFF3CA" opacity="0.74"/>
+      <rect x="212" y="364" width="88" height="3.4" rx="1.7" fill="#F7DF9C" opacity="0.64"/>
+    </g>
+
+    <!-- 3. Narrow Gate architectural arch (sculpted pointed-lancet burnished gold) -->
+    <!-- Soft golden aura behind arch -->
+    <path
+      d="M 114 424 L 114 264 C 114 176 172 120 256 98 C 340 120 398 176 398 264 L 398 424 L 362 424 L 362 264 C 362 198 320 152 256 130 C 192 152 150 198 150 264 L 150 424 Z"
+      fill="#F7DF9C"
+      opacity="0.22"
+      filter="url(#archGlow)"
+    />
+
+    <!-- Main sculpted arch body -->
+    <path
+      d="M 114 424 L 114 264 C 114 176 172 120 256 98 C 340 120 398 176 398 264 L 398 424 L 362 424 L 362 264 C 362 198 320 152 256 130 C 192 152 150 198 150 264 L 150 424 Z"
+      fill="url(#archGold)"
+    />
+
+    <!-- Architectural recessed bronze fluting (stops cleanly at capitals) -->
+    <path
+      d="M 132 250 C 132 184 184 138 256 115 C 328 138 380 184 380 250"
+      fill="none"
+      stroke="#5A390D"
+      stroke-width="3.2"
+      opacity="0.66"
+    />
+    <line x1="132" y1="274" x2="132" y2="404" stroke="#5A390D" stroke-width="3.2" opacity="0.62"/>
+    <line x1="380" y1="274" x2="380" y2="404" stroke="#5A390D" stroke-width="3.2" opacity="0.62"/>
+
+    <!-- Crisp luminous inner chamfer facing the starlight -->
+    <path
+      d="M 150 412 L 150 264 C 150 198 192 152 256 130 C 320 152 362 198 362 264 L 362 412"
+      fill="none"
+      stroke="url(#archInnerSpec)"
+      stroke-width="3.4"
+    />
+
+    <!-- Outer shoulder specular bevel -->
+    <path
+      d="M 116 408 L 116 264 C 116 178 173 122 256 100 C 339 122 396 178 396 264 L 396 408"
+      fill="none"
+      stroke="url(#archOuterHighlight)"
+      stroke-width="2.6"
+    />
+
+    <!-- Sculpted stepped architectural capitals (astragal + abacus with shadow line) -->
+    <g>
+      <path d="M 106 254 L 158 254 L 154 263 L 110 263 Z" fill="url(#capitalGold)"/>
+      <rect x="110" y="263" width="44" height="5" fill="#704913" opacity="0.82"/>
+      <line x1="107" y1="254.8" x2="157" y2="254.8" stroke="#FFF6D6" stroke-width="1.6" opacity="0.88"/>
+
+      <path d="M 354 254 L 406 254 L 402 263 L 358 263 Z" fill="url(#capitalGold)"/>
+      <rect x="358" y="263" width="44" height="5" fill="#704913" opacity="0.82"/>
+      <line x1="355" y1="254.8" x2="405" y2="254.8" stroke="#FFF6D6" stroke-width="1.6" opacity="0.88"/>
+    </g>
+
+    <!-- 4. Stylized abyssal dark-teal / cobalt waves (C1-smooth chiaroscuro swells) -->
+    <!-- Back wave ridge -->
+    <path
+      d="M -16 414 C 52 384 114 386 178 404 C 212 414 234 416 256 416 C 278 416 300 414 334 404 C 398 386 460 384 528 414 L 528 524 L -16 524 Z"
+      fill="url(#waveBack)"
+    />
+    <path
+      d="M 10 406 C 68 384 124 388 178 404 C 212 414 234 416 256 416 C 278 416 300 414 334 404 C 388 388 444 384 502 406"
+      fill="none"
+      stroke="url(#waveCrestCyan)"
+      stroke-width="3.0"
+      stroke-linecap="round"
+      opacity="0.70"
+    />
+
+    <!-- Mid wave crest -->
+    <path
+      d="M -16 436 C 58 408 130 406 196 424 C 222 431 238 434 256 434 C 274 434 290 431 316 424 C 382 406 454 408 528 436 L 528 524 L -16 524 Z"
+      fill="url(#waveMid)"
+    />
+    <path
+      d="M 18 428 C 80 408 138 408 196 424 C 222 431 238 434 256 434 C 274 434 290 431 316 424 C 374 408 432 408 494 428"
+      fill="none"
+      stroke="url(#waveCrestCyan)"
+      stroke-width="3.4"
+      stroke-linecap="round"
+    />
+
+    <!-- Front quiet wave (smooth horizontal trough at center) -->
+    <path
+      d="M -16 466 C 72 444 156 446 218 456 C 234 459 245 460 256 460 C 267 460 278 459 294 456 C 356 446 440 444 528 466 L 528 524 L -16 524 Z"
+      fill="url(#waveFront)"
+    />
+    <path
+      d="M 48 458 C 118 446 178 448 218 456 C 234 459 245 460 256 460 C 267 460 278 459 294 456 C 334 448 394 446 464 458"
+      fill="none"
+      stroke="#8EF7FF"
+      stroke-width="2.0"
+      stroke-linecap="round"
+      opacity="0.34"
+    />
+
+    <!-- Subtle golden water reflections beneath Jacob's Ladder -->
+    <g fill="url(#waterShimmer)">
+      <rect x="218" y="424" width="76" height="4.8" rx="2.4"/>
+      <rect x="228" y="440" width="56" height="4.2" rx="2.1" opacity="0.78"/>
+      <rect x="238" y="454" width="36" height="3.6" rx="1.8" opacity="0.54"/>
+    </g>
+
+    <!-- 5. Radiant 4-point astroid North Star crowning the summit -->
+    <circle cx="256" cy="100" r="96" fill="url(#starAura)"/>
+
+    <!-- Subtle midnight halo behind star center for razor-sharp separation from arch crown -->
+    <circle cx="256" cy="100" r="34" fill="#0B0A30" opacity="0.72" filter="url(#starGlow)"/>
+
+    <!-- Delicate diagonal starburst needles peeking from concave quadrants -->
+    <path
+      d="M 256 60 Q 258.5 97.5 296 100 Q 258.5 102.5 256 140 Q 253.5 102.5 216 100 Q 253.5 97.5 256 60 Z"
+      fill="#F7DF9C"
+      opacity="0.86"
+      transform="rotate(45 256 100)"
+    />
+
+    <!-- Primary 4-point North Star glow -->
+    <path
+      d="M 256 28 Q 264 92 328 100 Q 264 108 256 180 Q 248 108 184 100 Q 248 92 256 28 Z"
+      fill="#FFF5D4"
+      opacity="0.62"
+      filter="url(#starGlow)"
+    />
+
+    <!-- Primary 4-point astroid North Star solid geometry -->
+    <path
+      d="M 256 28 Q 263 93 328 100 Q 263 107 256 180 Q 249 107 184 100 Q 249 93 256 28 Z"
+      fill="url(#starCore)"
+    />
+
+    <!-- Incandescent white-gold star heart -->
+    <path
+      d="M 256 54 Q 260 96 298 100 Q 260 104 256 148 Q 252 104 214 100 Q 252 96 256 54 Z"
+      fill="#FFFFFF"
+      opacity="0.96"
+    />
+
+    <!-- 6. Flanking celestial accents -->
+    <!-- Left flank: delicate gold waxing crescent moon (lit convex arc facing right toward the Narrow Gate) -->
+    <path
+      d="M 74 122 A 25 25 0 1 1 74 168 A 19.5 19.5 0 1 0 74 122 Z"
+      fill="#F7DF9C"
+      opacity="0.30"
+      filter="url(#glintGlow)"
+    />
+    <path
+      d="M 74 122 A 25 25 0 1 1 74 168 A 19.5 19.5 0 1 0 74 122 Z"
+      fill="url(#moonGold)"
+    />
+
+    <!-- Right flank: subtle dreamcore iridescent cyan astroid glint (#8EF7FF) -->
+    <path
+      d="M 432 128 Q 435 143 450 146 Q 435 149 432 164 Q 429 149 414 146 Q 429 143 432 128 Z"
+      fill="#8EF7FF"
+      opacity="0.40"
+      filter="url(#glintGlow)"
+    />
+    <path
+      d="M 432 128 Q 434.5 143.5 450 146 Q 434.5 148.5 432 164 Q 429.5 148.5 414 146 Q 429.5 143.5 432 128 Z"
+      fill="#8EF7FF"
+    />
+
+    <!-- Upper-left dreamcore rose-lilac astroid glint (#F5B8FA) -->
+    <path
+      d="M 140 62 Q 142.2 72.8 153 75 Q 142.2 77.2 140 88 Q 137.8 77.2 127 75 Q 137.8 72.8 140 62 Z"
+      fill="#F5B8FA"
+      opacity="0.44"
+      filter="url(#glintGlow)"
+    />
+    <path
+      d="M 140 62 Q 142 73 153 75 Q 142 77 140 88 Q 138 77 127 75 Q 138 73 140 62 Z"
+      fill="#F5B8FA"
+    />
+
+    <!-- Upper-right warm antique starlight glint -->
+    <path
+      d="M 380 66 Q 382 76 392 78 Q 382 80 380 90 Q 378 80 368 78 Q 378 76 380 66 Z"
+      fill="#FFF4CE"
+      opacity="0.90"
+    />
+
+    <!-- Restrained cosmic dust motes -->
+    <circle cx="448" cy="222" r="3.2" fill="#F5B8FA" opacity="0.72"/>
+    <circle cx="66" cy="230" r="3.0" fill="#8EF7FF" opacity="0.68"/>
+    <circle cx="102" cy="96" r="2.2" fill="#FFF5D4" opacity="0.66"/>
+    <circle cx="406" cy="108" r="2.2" fill="#8EF7FF" opacity="0.60"/>
+    <circle cx="72" cy="316" r="2.2" fill="#E6C47A" opacity="0.46"/>
+    <circle cx="442" cy="314" r="2.2" fill="#F5B8FA" opacity="0.48"/>
+  </g>
+
+  <!-- Subtle antique-gold squircle rim hairline for crisp dark and light surface contrast -->
+  <rect x="3" y="3" width="506" height="506" rx="113" fill="none" stroke="url(#tileRim)" stroke-width="5.5"/>
+</svg>
