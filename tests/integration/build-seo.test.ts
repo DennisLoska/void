@@ -76,24 +76,68 @@ describe("Built static editorial site & SEO invariants", () => {
       "fonts/space-mono-normal-latin.woff2",
       "paintings/portal-monolith.avif",
       "paintings/portal-monolith-mobile.avif",
-      "paintings/cosmic-eye.avif",
-      "paintings/heidelberg-mist.avif",
-      "paintings/alpine-lake.avif",
-      "paintings/velvet-curtain.avif",
+      "paintings/cole-expulsion-eden.avif",
+      "paintings/cole-expulsion-eden-mobile.avif",
+      "paintings/bierstadt-paradise-mountain.avif",
+      "paintings/dornenwald-briars-bg.avif",
+      "paintings/violet-desert-dusk-bg.avif",
+      "paintings/violet-tempest-ocean-bg.avif",
+      "paintings/prophet-harp-void.avif",
+      "paintings/hourglass-void-books.avif",
+      "paintings/silicon-seed-void.avif",
+      "paintings/darko-eye-void.avif",
+      "paintings/serpent-wave-void.avif",
+      "paintings/storm-light-sea-void.avif",
+      "paintings/dornenwald-pilgrim-void.avif",
+      "paintings/classic-merson-desert.avif",
+      "paintings/classic-martin-creation.avif",
+      "gifs/vortex-angemon.webp",
+      "gifs/vortex-digivice.webp",
+      "gifs/vortex-ocarina.webp",
+      "gifs/vortex-navi.webp",
+      "gifs/vortex-loewenzahn.webp",
+      "gifs/vortex-purple-sword.webp",
+      "gifs/vortex-dove-star.webp",
+      "gifs/vortex-white-moon.webp",
+      "paintings/flaming-sword-codex.avif",
+      "paintings/radiant-cross-pixel.avif",
+      "paintings/illuminated-scripture.avif",
+      "paintings/narrator-butterflies.avif",
+      "paintings/sky-whale-clouds.avif",
+      "paintings/sky-whale-storm.avif",
+      "paintings/twilight-stag-mist.avif",
+      "paintings/cyber-singularity.avif",
+      "paintings/bread-wine-twilight.avif",
+      "paintings/ancient-oak-roots.avif",
+      "paintings/dornenwald-purple.avif",
+      "paintings/briar-rose-codex.avif",
+      "paintings/solitary-candle-cliff.avif",
+      "paintings/classic-martin-expulsion.avif",
+      "paintings/classic-friedrich-moon.avif",
+      "paintings/classic-durer-knight.avif",
+      "paintings/classic-briar-rose.avif",
+      "paintings/classic-dore-jacob.avif",
+      "paintings/classic-delacroix-dante.avif",
+      "paintings/classic-dore-paradise-descent.avif",
+      "paintings/void-cosmic-prism.avif",
+      "paintings/olive-dove-sanctuary.avif",
       "paintings/dither-acid-cloud.avif",
-      "paintings/neon-ghost-bunny.avif",
-      "paintings/xerox-pilgrim.avif",
-      "paintings/tree-of-life.avif",
-      "paintings/great-fish.avif",
       "paintings/narrow-gate.avif",
-      "paintings/jacobs-ladder.avif",
       "paintings/clever-crow-cake.avif",
-      "paintings/myko-mushroom.avif",
-      "stickers/starry-bunny.svg",
+      "stickers/flaming-sword.svg",
+      "stickers/open-codex.svg",
+      "stickers/radiant-cross.svg",
+      "stickers/ichthys-fish.svg",
+      "stickers/pixel-rose.svg",
       "stickers/cobalt-bear.svg",
+      "stickers/cassette-charm.svg",
+      "stickers/olive-dove.svg",
+      "stickers/ancient-tree.svg",
+      "stickers/bread-and-wine.svg",
+      "stickers/cyber-singularity.svg",
+      "stickers/terminal-monolith.svg",
+      "stickers/circuit-compass.svg",
       "stickers/hologram-prism.svg",
-      "stickers/seraph-eye.svg",
-      "stickers/myko-mushroom.svg",
       "stickers/clever-crow.svg",
       "stickers/paint-lamb.svg",
       "stickers/great-fish.svg",
@@ -144,13 +188,158 @@ describe("Built static editorial site & SEO invariants", () => {
     expect(indexHtml).toContain('content="index, follow');
     expect(indexHtml).toContain('href="/fonts/gaegu-normal-latin.woff2" as="font"');
     expect(indexHtml).toContain('href="/fonts/cormorant-garamond-normal-latin.woff2" as="font"');
-    expect(indexHtml).toContain('href="/paintings/portal-monolith.avif" as="image"');
-    expect(indexHtml).toContain('class="cutout-word-space">&nbsp;</span>');
-    expect(indexHtml).toContain('aria-label="00 The Shore"');
+    expect(indexHtml).toContain('/paintings/portal-monolith.avif?v=');
+    expect(indexHtml).toContain('/paintings/narrator-butterflies.avif?v=');
+    expect(indexHtml).toContain("user-select:none");
+    expect(indexHtml).toContain('<h1 class="sr-only">Dennis Loska</h1>');
+    expect(indexHtml).toContain('<p class="vertical-manifesto" aria-hidden="true">offline is the new peace</p>');
+    expect(indexHtml).not.toContain("lux in tenebris // offline");
+    expect(indexHtml).not.toContain("slow beats frantic");
+    expect(indexHtml).toContain("steady miles");
+    expect(indexHtml).not.toContain("data-ladder-turns");
+    expect(indexHtml).not.toContain("data-curiosity-filters");
+    expect(indexHtml).not.toContain("paradise-mountain-bg");
+    expect(indexHtml).not.toContain("alpine-lake");
+    expect(indexHtml).not.toContain("narrator-bearded");
+    expect(indexHtml).not.toContain("elevation-rail");
+    expect(indexHtml).not.toContain("dimension-ruler");
+    expect(indexHtml).not.toContain("corner-stamp--left");
+    expect(indexHtml).not.toContain("hermit-crab");
+    expect(indexHtml).not.toContain("pixel-eye-portal");
+    expect(indexHtml).not.toContain("myko-mushroom");
+    expect(indexHtml).not.toContain("fez-dragon");
+    expect(indexHtml).not.toContain("cosmic-eye");
+    expect(indexHtml).not.toContain("afk-bubble");
+    expect(indexHtml).not.toContain("chi-rho");
+    expect(indexHtml).not.toContain("pine-pilgrim-woods");
+    expect(indexHtml).not.toContain("crown-of-thorns");
+    expect(indexHtml).not.toContain("Static by design");
+    expect(indexHtml).not.toContain("return to painting");
+    expect(indexHtml.toLowerCase()).not.toContain("lothendil");
+    expect(indexHtml.toLowerCase()).not.toContain("grace and the razor");
+    expect(indexHtml.toLowerCase()).not.toContain("grace &amp; razor");
+    expect(indexHtml.toLowerCase()).not.toContain("beauty beside the abyss");
+    expect(indexHtml.toLowerCase()).not.toContain("lore streams");
+    expect(indexHtml).not.toContain("toggle-theme");
+    expect(indexHtml).not.toContain("seraph-eye");
+    expect(indexHtml).not.toContain("ccc-");
+    expect(indexHtml).not.toContain("lot-clean-heart");
+    expect(indexHtml).not.toContain("classic-alchemist-lab");
+    expect(indexHtml).not.toContain("classic-cellarius-heavens");
+    expect(indexHtml).not.toContain("classic-kramskoi-wilderness");
+    expect(indexHtml).not.toContain("void-labyrinth");
+    expect(indexHtml).not.toContain("dornenwald-knight");
+    expect(indexHtml).not.toContain("narrator-sketch-stars");
+    expect(indexHtml).not.toContain("TypeScript, Bun, Rust");
+    expect(indexHtml).toContain("cole-expulsion-eden");
+    expect(indexHtml).toContain("bierstadt-paradise-mountain");
+    expect(indexHtml).toContain("dornenwald-briars-bg");
+    expect(indexHtml).toContain("violet-desert-dusk-bg");
+    expect(indexHtml).toContain("violet-tempest-ocean-bg");
+    expect(indexHtml).not.toContain("sahara-starlight-bg");
+    expect(indexHtml).not.toContain("leviathan-tempest-bg");
+    expect(indexHtml).toContain("prophet-harp-void");
+    expect(indexHtml).toContain("hourglass-void-books");
+    expect(indexHtml).toContain("silicon-seed-void");
+    expect(indexHtml).toContain("darko-eye-void");
+    expect(indexHtml).not.toContain("labyrinth-sea-cliff");
+    expect(indexHtml).toContain("serpent-wave-void");
+    expect(indexHtml).toContain("storm-light-sea-void");
+    expect(indexHtml).toContain("classic-merson-desert");
+    expect(indexHtml).toContain("classic-martin-creation");
+    expect(indexHtml).toContain("The future belongs to God, and it is only he who reveals it, under special circumstances.");
+    expect(indexHtml).toContain("sow silicon seeds");
+    expect(indexHtml).toContain("philosopher's stone");
+    expect(indexHtml).toContain("Spirit of God");
+    expect(indexHtml).not.toContain("Read slowly, close the screen, live it");
+    expect(indexHtml).not.toContain("Stay awake inside the spiral");
+    expect(indexHtml).toContain("data-typewriter=");
+    expect(indexHtml).toContain("data-scroll-fx=");
+    expect(indexHtml).not.toContain("farewell-yes");
+    expect(indexHtml).not.toContain("leviathan sleeps beneath the tide");
+    expect(indexHtml).not.toContain("snake of complexity");
+    expect(indexHtml).not.toContain("snake of noise");
+    expect(indexHtml).not.toContain('class="spine-rung"');
+    expect(indexHtml).not.toContain("spine-code");
+    expect(indexHtml).not.toContain("spine-dot");
+    expect(indexHtml).toContain("path-station--white");
+    expect(indexHtml).toContain("path-station--black");
+    expect(indexHtml).not.toContain("mountain-ascent-ridge");
+    expect(indexHtml).not.toContain("heidelberg-mist");
+    expect(indexHtml).not.toContain("desert-wilderness-bg");
+    expect(indexHtml).not.toContain("abyssal-ocean-bg");
+    expect(indexHtml).not.toContain("classic-rembrandt-jacob");
+    expect(indexHtml).not.toContain("astrolabe-ruins-mist");
+    expect(indexHtml).not.toContain("sand-hourglass-void");
+    expect(indexHtml).not.toContain("desert-pilgrim-dunes");
+    expect(indexHtml).not.toContain("crumbling-wall-shore");
+    expect(indexHtml).toContain("sky-whale-clouds");
+    expect(indexHtml).toContain("dornenwald-purple");
+    expect(indexHtml).toContain("bread-wine-twilight");
+    expect(indexHtml).toContain("classic-martin-expulsion");
+    expect(indexHtml).toContain("classic-friedrich-moon");
+    expect(indexHtml).toContain("except in my artistic expressions");
+    expect(indexHtml).toContain("read old books");
+    expect(indexHtml).toContain("cobalt-bear");
+    expect(indexHtml).toContain("cassette-sacrifice");
+    expect(indexHtml).toContain("sacrifice is a contract");
+    expect(indexHtml).toContain("in filth it will be found");
+    expect(indexHtml.toLowerCase()).not.toContain("lilith");
+    expect(indexHtml.toLowerCase()).not.toContain("orthodoxy");
     expect(indexHtml).toContain('aria-label="Email: d.loska@proton.me"');
+
+    // Enforce strict zero-duplicate painting, zero-duplicate decorative sticker/GIF, zero-duplicate relic, and zero-duplicate book-curtain invariants!
+    const mainMatch = indexHtml.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
+    expect(mainMatch?.[1]).toBeDefined();
+    const mainHtml = mainMatch![1]!;
+
+    const paintingImgs = Array.from(
+      mainHtml.matchAll(/<img\b[^>]*src="\/paintings\/([a-z0-9-]+)\.webp(?:\?v=[a-f0-9]+)?"/g),
+      (m) => m[1]!,
+    );
+    expect(paintingImgs.length).toBeGreaterThanOrEqual(45);
+    const seenPaintings = new Map<string, number>();
+    for (const stem of paintingImgs) {
+      seenPaintings.set(stem, (seenPaintings.get(stem) ?? 0) + 1);
+    }
+    expect(Array.from(seenPaintings.entries()).filter(([, c]) => c > 1)).toEqual([]);
+
+    const decoSprites = Array.from(
+      mainHtml.matchAll(/<img\b[^>]*class="sticker-raw[^"]*"[^>]*src="\/((?:stickers|gifs)\/[a-z0-9.-]+)(?:\?v=[a-f0-9]+)?"/g),
+      (m) => m[1]!,
+    );
+    expect(decoSprites.length).toBeGreaterThanOrEqual(34);
+    const seenSprites = new Map<string, number>();
+    for (const rel of decoSprites) {
+      seenSprites.set(rel, (seenSprites.get(rel) ?? 0) + 1);
+    }
+    expect(Array.from(seenSprites.entries()).filter(([, c]) => c > 1)).toEqual([]);
+
+    const whisperIds = Array.from(
+      mainHtml.matchAll(/data-whisper-id="([a-z0-9-]+)"/g),
+      (m) => m[1]!,
+    );
+    expect(whisperIds.length).toBe(26);
+    expect(new Set(whisperIds).size).toBe(whisperIds.length);
+
+    const bookCurtains = Array.from(
+      mainHtml.matchAll(/<p class="book-curtain[^"]*"[^>]*>([\s\S]*?)<\/p>/g),
+      (m) => m[1]!.trim(),
+    );
+    expect(bookCurtains.length).toBeGreaterThanOrEqual(12);
+    expect(new Set(bookCurtains).size).toBe(bookCurtains.length);
+
+    const privacyHtml = readFileSync(path.join(DIST, "privacy.html"), "utf8");
+    expect(privacyHtml).toContain("return to the path");
+    expect(privacyHtml).not.toContain("return to painting");
+    expect(privacyHtml).not.toContain("return to the painting");
+    expect(privacyHtml).not.toContain("Static by design");
+    expect(privacyHtml).not.toContain("Jacob's Ladder");
 
     const notFoundHtml = readFileSync(path.join(DIST, "404.html"), "utf8");
     expect(notFoundHtml).toContain('content="noindex, nofollow"');
+    expect(notFoundHtml).toContain("return to the path");
+    expect(notFoundHtml).not.toContain("Static by design");
   });
 
   test("has zero broken internal asset links across all rendered HTML pages", () => {

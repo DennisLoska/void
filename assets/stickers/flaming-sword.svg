@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="164" viewBox="0 0 120 164">
+  <defs>
+    <linearGradient id="fsb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff8d6"/>
+      <stop offset="48%" stop-color="#c8d9f0"/>
+      <stop offset="100%" stop-color="#6b84b8"/>
+    </linearGradient>
+    <linearGradient id="fsf" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#ff6b3d" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#ffd466" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#fff7cc" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <path d="M60 8 C74 28 84 42 74 62 C88 74 78 96 66 106 L54 106 C42 96 32 74 46 62 C36 42 46 28 60 8 Z" fill="url(#fsf)" opacity="0.62"/>
+  <polygon points="60,16 68,36 66,112 54,112 52,36" fill="url(#fsb)" stroke="#161028" stroke-width="2.4" stroke-linejoin="round"/>
+  <line x1="60" y1="26" x2="60" y2="108" stroke="#ffffff" stroke-width="1.6" opacity="0.82"/>
+  <path d="M32 112 L88 112 L82 121 L38 121 Z" fill="#edc27f" stroke="#161028" stroke-width="2.4" stroke-linejoin="round"/>
+  <rect x="55" y="121" width="10" height="24" rx="2" fill="#4f2f24" stroke="#161028" stroke-width="2.2"/>
+  <circle cx="60" cy="150" r="7.5" fill="#edc27f" stroke="#161028" stroke-width="2.2"/>
+  <path d="M60 146 L61.5 149 L64.5 150 L61.5 151 L60 154 L58.5 151 L55.5 150 L58.5 149 Z" fill="#fff7cc"/>
+</svg>

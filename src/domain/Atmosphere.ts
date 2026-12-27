@@ -1,5 +1,5 @@
 export namespace Atmosphere {
-  export type ThemeMode = "night" | "parchment";
+  export type ThemeMode = "night" | "day";
   export type LensMode = "chiaroscuro" | "dreamcore";
 
   export type RgbTuple = readonly [number, number, number];
@@ -40,26 +40,26 @@ export namespace Atmosphere {
 
   const PALETTES: Record<`${ThemeMode}:${LensMode}`, ShaderPalette> = Object.freeze({
     "night:chiaroscuro": Object.freeze({
-      bg: [0.035, 0.051, 0.086] as const,
-      mid: [0.067, 0.125, 0.165] as const,
-      accent: [0.902, 0.769, 0.478] as const,
-      prism: [0.486, 0.612, 0.961] as const,
-      starColor: 0xe6c47a,
-      prismColor: 0x8df4ff,
+      bg: [0.043, 0.067, 0.11] as const,
+      mid: [0.063, 0.157, 0.149] as const,
+      accent: [0.929, 0.761, 0.498] as const,
+      prism: [0.392, 0.812, 0.588] as const,
+      starColor: 0xedc27f,
+      prismColor: 0x64cf96,
       dreamcoreMix: 0.0,
       weave: 0 as const,
     }),
     "night:dreamcore": Object.freeze({
-      bg: [0.051, 0.039, 0.239] as const,
-      mid: [0.239, 0.42, 0.961] as const,
-      accent: [0.961, 0.722, 0.98] as const,
-      prism: [0.557, 0.969, 1.0] as const,
-      starColor: 0xf5b8fa,
-      prismColor: 0x8ef7ff,
+      bg: [0.063, 0.047, 0.149] as const,
+      mid: [0.165, 0.118, 0.345] as const,
+      accent: [0.929, 0.788, 0.612] as const,
+      prism: [0.753, 0.635, 0.969] as const,
+      starColor: 0xefe2ff,
+      prismColor: 0xb994f5,
       dreamcoreMix: 1.0,
       weave: 0 as const,
     }),
-    "parchment:chiaroscuro": Object.freeze({
+    "day:chiaroscuro": Object.freeze({
       bg: [0.98, 0.965, 0.933] as const,
       mid: [0.922, 0.882, 0.808] as const,
       accent: [0.58, 0.388, 0.071] as const,
@@ -69,13 +69,13 @@ export namespace Atmosphere {
       dreamcoreMix: 0.0,
       weave: 0 as const,
     }),
-    "parchment:dreamcore": Object.freeze({
+    "day:dreamcore": Object.freeze({
       bg: [0.953, 0.933, 0.976] as const,
       mid: [0.765, 0.729, 0.922] as const,
-      accent: [0.898, 0.278, 0.596] as const,
-      prism: [0.251, 0.686, 0.929] as const,
-      starColor: 0xd63c8b,
-      prismColor: 0x4b74eb,
+      accent: [0.64, 0.45, 0.78] as const,
+      prism: [0.44, 0.42, 0.82] as const,
+      starColor: 0x8659b8,
+      prismColor: 0x6757c9,
       dreamcoreMix: 0.85,
       weave: 0 as const,
     }),
@@ -87,7 +87,7 @@ export namespace Atmosphere {
   }
 
   export function toggleTheme(current: ThemeMode): ThemeMode {
-    return current === "night" ? "parchment" : "night";
+    return current === "night" ? "day" : "night";
   }
 
   export function toggleLens(current: LensMode): LensMode {

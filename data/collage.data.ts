@@ -16,6 +16,31 @@ export namespace CollageData {
    */
   export const BOOK_VEILS: readonly BookVeil[] = Object.freeze([
     {
+      id: "john-light",
+      text: "In the beginning was the Word, and the Word was with God, and the Word was God... And the light shineth in darkness; and the darkness comprehended it not.",
+      source: "Gospel of John 1:1-5 (KJV)",
+    },
+    {
+      id: "matthew-gate",
+      text: "Enter ye in at the strait gate: because strait is the gate, and narrow is the way, which leadeth unto life, and few there be that find it.",
+      source: "Gospel of Matthew 7:13-14 (KJV)",
+    },
+    {
+      id: "psalm-deep",
+      text: "Out of the depths have I cried unto thee, O LORD. My soul waiteth for the Lord more than they that watch for the morning.",
+      source: "Psalm 130:1-6 (KJV)",
+    },
+    {
+      id: "elijah-voice",
+      text: "And after the earthquake a fire; but the LORD was not in the fire: and after the fire a still small voice.",
+      source: "1 Kings 19:12 (KJV)",
+    },
+    {
+      id: "dostoevsky-responsible",
+      text: "Each of us is responsible for everyone and everything before all men, and I more than the others.",
+      source: "Fyodor Dostoevsky, The Brothers Karamazov",
+    },
+    {
       id: "karamazov-stars",
       text: "The silence of earth seemed to melt into the silence of the heavens. The mystery of earth was one with the mystery of the stars...",
       source: "Dostoevsky, The Brothers Karamazov",
@@ -31,14 +56,14 @@ export namespace CollageData {
       source: "Lewis Carroll, Through the Looking-Glass",
     },
     {
-      id: "macdonald-wall",
-      text: "I had been looking at rather than into the mirror, when suddenly I became aware that it reflected neither the chamber nor my own person. I have an impression of having seen the wall melt away.",
-      source: "George MacDonald, Lilith",
+      id: "milton-light",
+      text: "Hail, holy Light, offspring of Heaven first-born... Shine inward, and the mind through all her powers irradiate; there plant eyes, all mist from thence purge and disperse.",
+      source: "John Milton, Paradise Lost",
     },
     {
-      id: "chesterton-daisy",
-      text: "It is possible that God says every morning, 'Do it again' to the sun; and every evening, 'Do it again' to the moon. It may be that God makes every daisy separately, but has never got tired of making them.",
-      source: "G. K. Chesterton, Orthodoxy",
+      id: "aurelius-soul",
+      text: "The soul becomes dyed with the color of its thoughts. Look well into thyself; there is a source of strength which will always spring up if thou wilt always look.",
+      source: "Marcus Aurelius, Meditations",
     },
     {
       id: "st-john-night",
@@ -65,6 +90,11 @@ export namespace CollageData {
       text: "Its ceiling was like the path of the stars and the lightnings, and between them were fiery cherubim, and their heaven was clear as water.",
       source: "The Book of Enoch",
     },
+    {
+      id: "alchemist-future",
+      text: "The future belongs to God, and it is only he who reveals it, under special circumstances.",
+      source: "Paulo Coelho, The Alchemist",
+    },
   ]);
 
   export const MARGIN_WHISPERS: readonly MarginWhisper[] = Object.freeze([
@@ -75,14 +105,16 @@ export namespace CollageData {
     { text: "ordo ab chao // lux in tenebris", tone: "mono" },
     { text: "where you tend a rose, a thistle cannot grow", tone: "hand" },
     { text: "Fruechte, nicht Wuensche.", tone: "crimson" },
-    { text: "E minor -> E major // half light // 76 bpm", tone: "mono" },
+    { text: "01101100 01110101 01111000 // lux in tenebris", tone: "mono" },
     { text: "das Kind malt neben dem Schatten", tone: "hand" },
     { text: "own nothing. build like it matters anyway.", tone: "hand" },
-    { text: "hjkl still remembers the way", tone: "pixel" },
+    { text: "lead into gold // soli deo gloria", tone: "pixel" },
     { text: "perhaps the fire burns in another color", tone: "crimson" },
   ]);
 
-  export const ABC_MARGINALIA = "M:4/4  Q:1/4=76  K:Em  |  \"Em\" z32 | \"C\" z32 | \"E\" [Picardy]";
+  // Exact 8-bit ASCII binary secret decoding to "lux // grace"
+  export const BINARY_SECRET_STAMP =
+    "01101100 01110101 01111000  //  01100111 01110010 01100001 01100011 01100101";
 
   export const HEX_CONSOLE_WHISPER =
     "68 65 6c 6c 20 77 6f 72 6c 64 3f 20 62 61 63 6b 20 74 6f 20 6c 69 67 68 74 2e 20 64 6f 20 6e 6f 74 20 66 61 6c 6c 20 69 6e 20 6c 6f 76 65 20 77 69 74 68 20 74 68 65 20 68 61 72 70 2e";

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="118" viewBox="0 0 156 118">
+  <defs>
+    <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbf3df"/>
+      <stop offset="100%" stop-color="#e8d5ae"/>
+    </linearGradient>
+  </defs>
+  <path d="M78 14 L81 24 L91 27 L81 30 L78 40 L75 30 L65 27 L75 24 Z" fill="#ffe68c"/>
+  <path d="M16 42 L78 52 L140 42 L144 98 L78 108 L12 98 Z" fill="#44271e" stroke="#150d24" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M22 36 C42 32 62 36 78 46 L78 98 C62 88 42 84 20 88 Z" fill="url(#pg)" stroke="#24162c" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M134 36 C114 32 94 36 78 46 L78 98 C94 88 114 84 136 88 Z" fill="url(#pg)" stroke="#24162c" stroke-width="2.2" stroke-linejoin="round"/>
+  <g stroke="#7a5b3e" stroke-width="1.8" stroke-linecap="round" opacity="0.72">
+    <line x1="32" y1="50" x2="66" y2="54"/><line x1="31" y1="60" x2="66" y2="64"/><line x1="30" y1="70" x2="64" y2="74"/>
+    <line x1="90" y1="54" x2="124" y2="50"/><line x1="90" y1="64" x2="125" y2="60"/><line x1="92" y1="74" x2="126" y2="70"/>
+  </g>
+  <path d="M78 46 L78 104" stroke="#b98944" stroke-width="2.4"/>
+  <path d="M84 96 L88 114 L82 109 L76 114 L80 96 Z" fill="#c9364e"/>
+</svg>

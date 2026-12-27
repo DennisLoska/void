@@ -8,6 +8,7 @@ import { Atmosphere } from "../../src/domain/Atmosphere";
 import { CuriosityDrawer } from "../../src/ui/CuriosityDrawer";
 import { LadderGame } from "../../src/ui/LadderGame";
 import { Navigation } from "../../src/ui/Navigation";
+import { ScrollAlchemy } from "../../src/ui/ScrollAlchemy";
 import { ThemeController } from "../../src/ui/ThemeController";
 import { WhisperSecrets } from "../../src/ui/WhisperSecrets";
 
@@ -112,16 +113,16 @@ describe("ThemeController helpers", () => {
     const night = ThemeController.resolveThemeCopy("night");
     expect(night.label).toBe("Night");
     expect(night.pressed).toBe(false);
-    expect(night.ariaLabel.toLowerCase()).toContain("parchment");
+    expect(night.ariaLabel.toLowerCase()).toContain("day");
 
-    const parchment = ThemeController.resolveThemeCopy("parchment");
-    expect(parchment.label).toBe("Parchment");
-    expect(parchment.pressed).toBe(true);
-    expect(parchment.ariaLabel.toLowerCase()).toContain("night");
+    const day = ThemeController.resolveThemeCopy("day");
+    expect(day.label).toBe("Day");
+    expect(day.pressed).toBe(true);
+    expect(day.ariaLabel.toLowerCase()).toContain("night");
 
     const chiaroscuro = ThemeController.resolveLensCopy("chiaroscuro");
     expect(chiaroscuro.pressed).toBe(false);
-    expect(chiaroscuro.ariaLabel).toBe("Toggle dreamcore lens");
+    expect(chiaroscuro.ariaLabel).toBe("Toggle violet starlight veil");
 
     const dreamcore = ThemeController.resolveLensCopy("dreamcore");
     expect(dreamcore.pressed).toBe(true);
@@ -196,9 +197,11 @@ describe("WhispersData hidden painting charms", () => {
     const docListeners = new Map<string, (e: unknown) => void>();
 
     const triggerBtn = {
-      dataset: { whisperId: "portal-bunny" },
+      dataset: { whisperId: "spiral-center", spiralCycle: "true" },
       classList: {
         contains: (c: string) => classSet.has(c),
+        add: (c: string) => classSet.add(c),
+        remove: (c: string) => classSet.delete(c),
         toggle: (c: string, force?: boolean) => {
           if (force) classSet.add(c);
           else classSet.delete(c);
@@ -245,19 +248,26 @@ describe("WhispersData hidden painting charms", () => {
       contains: (node: unknown) => node === closeBtn,
     };
 
+    const countEl = { textContent: "" };
+    const mantraEl = { textContent: "in the beginning was the word" };
+
     const fakeDoc: {
       activeElement: unknown;
+      documentElement: { dataset: Record<string, string> };
       querySelectorAll: (sel: string) => unknown[];
       querySelector: (sel: string) => unknown;
       addEventListener: (t: string, fn: (e: unknown) => void) => void;
       removeEventListener: (t: string) => void;
     } = {
       activeElement: triggerBtn,
+      documentElement: { dataset: {} },
       querySelectorAll: (sel: string) => (sel === "[data-whisper-id]" ? [triggerBtn] : []),
       querySelector: (sel: string) => {
         if (sel === "[data-whisper-drawer]") return drawer;
         if (sel === "[data-whisper-body]") return bodyEl;
         if (sel === '[data-action="close-whisper"]') return closeBtn;
+        if (sel === "[data-relic-count]") return countEl;
+        if (sel === "[data-spiral-mantra]") return mantraEl;
         return null;
       },
       addEventListener: (t: string, fn: (e: unknown) => void) => docListeners.set(t, fn),
@@ -266,9 +276,12 @@ describe("WhispersData hidden painting charms", () => {
 
     const ctrl = WhisperSecrets.mount({ root: fakeDoc as unknown as Document });
 
-    // Open via trigger click: drawer must unhide BEFORE body text mutates
+    // Open via trigger click: drawer must unhide BEFORE body text mutates and cycle spiral mantra
     triggerListeners.get("click")?.();
-    expect(ctrl.activeId()).toBe("portal-bunny");
+    expect(ctrl.activeId()).toBe("spiral-center");
+    expect(ctrl.discoveredCount()).toBe(1);
+    expect(countEl.textContent).toBe("1 / 1 relics awakened");
+    expect(mantraEl.textContent).toBe("lux in tenebris");
     expect(closeBtn.tabIndex).toBe(0);
     expect(attrs.has("inert")).toBe(false);
     expect(attrs.get("aria-hidden")).toBe("false");
@@ -298,13 +311,57 @@ describe("WhispersData hidden painting charms", () => {
   });
 });
 
+describe("ScrollAlchemy scroll choreography and typewriter", () => {
+  test("computeScrollProgress centers at 0 with peak visibility and clamps edges safely", () => {
+    const centered = ScrollAlchemy.computeScrollProgress(400, 100, 900);
+    expect(centered.progress).toBeCloseTo(0, 5);
+    expect(centered.visibility).toBeCloseTo(1, 5);
+
+    const above = ScrollAlchemy.computeScrollProgress(-1200, 100, 900);
+    expect(above.progress).toBe(-1);
+    expect(above.visibility).toBeGreaterThanOrEqual(0.18);
+
+    const below = ScrollAlchemy.computeScrollProgress(2400, 100, 900);
+    expect(below.progress).toBe(1);
+    expect(below.visibility).toBeGreaterThanOrEqual(0.18);
+
+    const invalid = ScrollAlchemy.computeScrollProgress(100, 100, 0);
+    expect(invalid).toEqual({ progress: 0, visibility: 1 });
+  });
+
+  test("mount under reducedMotion reveals scroll-fx and typewriter copy immediately", () => {
+    const fxEl = { dataset: {} as Record<string, string> };
+    const liveEl = { textContent: "" };
+    const twEl = {
+      dataset: { typewriter: "sow silicon seeds" } as Record<string, string>,
+      querySelector: (sel: string) => (sel === "[data-tw-live]" ? liveEl : null),
+    };
+
+    const fakeDoc = {
+      defaultView: null,
+      documentElement: { dataset: {} as Record<string, string> },
+      querySelectorAll: (sel: string) => {
+        if (sel === "[data-scroll-fx]") return [fxEl];
+        if (sel === "[data-typewriter]") return [twEl];
+        return [];
+      },
+    } as unknown as Document;
+
+    const ctrl = ScrollAlchemy.mount({ root: fakeDoc, reducedMotion: true });
+    expect(fxEl.dataset.fxVisible).toBe("true");
+    expect(twEl.dataset.twDone).toBe("true");
+    expect(liveEl.textContent).toBe("sow silicon seeds");
+    expect(fakeDoc.documentElement.dataset.alchemy).toBeUndefined();
+    ctrl.refresh();
+    ctrl.dispose();
+  });
+});
+
 describe("Accessibility & design token contrast invariants", () => {
   test("body and secondary ink achieve strictly >= 7:1 contrast in all theme/lens combinations", () => {
     const palettes = [
-      { name: "night", bg: "#0c0e24", surface: "#111530", ink: "#f8f4ff", secondary: "#d8d3ec" },
-      { name: "parchment", bg: "#f3eff9", surface: "#faf7ff", ink: "#17122b", secondary: "#383056" },
-      { name: "night+dreamcore", bg: "#0f083b", surface: "#160f4a", ink: "#faf5ff", secondary: "#ded6f7" },
-      { name: "parchment+dreamcore", bg: "#f9eaf2", surface: "#fff7fc", ink: "#1a1033", secondary: "#3c2b5c" },
+      { name: "night", bg: "#0b111c", surface: "#111530", ink: "#f8f4ff", secondary: "#d8d3ec" },
+      { name: "night+violet-veil", bg: "#100c26", surface: "#161136", ink: "#faf6ff", secondary: "#dfd8f5" },
       { name: "torn-paper", bg: "#f6f1e8", surface: "#fffdf9", ink: "#1a162b", secondary: "#3f3857" },
     ];
 

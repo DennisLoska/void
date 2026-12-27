@@ -7,6 +7,7 @@ import type { Atmosphere } from "./domain/Atmosphere";
 import { CuriosityDrawer } from "./ui/CuriosityDrawer";
 import { LadderGame } from "./ui/LadderGame";
 import { Navigation } from "./ui/Navigation";
+import { ScrollAlchemy } from "./ui/ScrollAlchemy";
 import { ThemeController } from "./ui/ThemeController";
 import { WhisperSecrets } from "./ui/WhisperSecrets";
 
@@ -151,6 +152,7 @@ Navigation.mount({
 CuriosityDrawer.mount();
 LadderGame.mount();
 WhisperSecrets.mount();
+ScrollAlchemy.mount({ reducedMotion: motionQuery?.matches ?? false });
 
 Store.subscribe(() => {
   forwardAtmosphere();

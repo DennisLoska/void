@@ -10,13 +10,24 @@ export namespace WhisperSecrets {
     open(id: string): boolean;
     close(): void;
     activeId(): string | null;
+    discoveredCount(): number;
     dispose(): void;
   }
 
   const log = Logger.scope("ui:whispers");
 
+  const SPIRAL_MANTRAS = [
+    "in the beginning was the word",
+    "lux in tenebris",
+    "a still small voice",
+    "wach bleiben im freien fall",
+    "ordo ab chao",
+    "soli deo gloria",
+  ] as const;
+
   export function mount(options: MountOptions = {}): Controller {
     const doc = options.root ?? document;
+    const win = doc.defaultView ?? (typeof window !== "undefined" ? window : null);
     const triggers = Array.from(doc.querySelectorAll<HTMLButtonElement>("[data-whisper-id]"));
     const drawer = doc.querySelector<HTMLElement>("[data-whisper-drawer]");
     const iconEl = doc.querySelector<HTMLImageElement>("[data-whisper-icon]");
@@ -24,17 +35,49 @@ export namespace WhisperSecrets {
     const titleEl = doc.querySelector<HTMLElement>("[data-whisper-title]");
     const bodyEl = doc.querySelector<HTMLElement>("[data-whisper-body]");
     const closeBtn = doc.querySelector<HTMLButtonElement>('[data-action="close-whisper"]');
+    const countEl = doc.querySelector<HTMLElement>("[data-relic-count]");
+    const mantraEl = doc.querySelector<HTMLElement>("[data-spiral-mantra]");
 
     let currentId: string | null = null;
     let lastTrigger: HTMLButtonElement | null = null;
+    let mantraIndex = 0;
+    const discovered = new Set<string>();
+    const sparkTimers = new Set<number>();
+
+    const uniqueRelicTotal = new Set(
+      triggers.map((btn) => btn.dataset.whisperId).filter((id): id is string => Boolean(id)),
+    ).size;
+
+    const syncDiscoveryCounter = (): void => {
+      if (!countEl || uniqueRelicTotal === 0) return;
+      countEl.textContent = `${discovered.size} / ${uniqueRelicTotal} relics awakened`;
+      if (discovered.size >= 3 && doc.documentElement?.dataset) {
+        doc.documentElement.dataset.relicsAwakened = "true";
+      }
+    };
+
+    const pulseTrigger = (btn: HTMLButtonElement): void => {
+      if (!btn.classList || typeof btn.classList.add !== "function") return;
+      btn.classList.remove("is-sparking");
+      btn.classList.add("is-sparking");
+      if (win && typeof win.setTimeout === "function") {
+        const timerId = win.setTimeout(() => {
+          sparkTimers.delete(timerId);
+          btn.classList.remove("is-sparking");
+        }, 720);
+        sparkTimers.add(timerId);
+      }
+    };
 
     const syncButtons = (): void => {
       for (const btn of triggers) {
-        const active = btn.dataset.whisperId === currentId;
+        const id = btn.dataset.whisperId ?? "";
+        const active = id === currentId;
         btn.setAttribute("aria-expanded", String(active));
-        btn.classList.toggle("is-discovered", active || btn.classList.contains("is-discovered"));
+        btn.classList.toggle("is-discovered", discovered.has(id) || active);
         btn.classList.toggle("is-active", active);
       }
+      syncDiscoveryCounter();
     };
 
     const close = (restoreFocus = false): void => {
@@ -76,6 +119,8 @@ export namespace WhisperSecrets {
       }
 
       currentId = id;
+      discovered.add(id);
+
       // Reveal the aria-live="polite" drawer BEFORE mutating text so assistive tech announces it.
       drawer.removeAttribute("inert");
       drawer.setAttribute("aria-hidden", "false");
@@ -93,7 +138,7 @@ export namespace WhisperSecrets {
       if (bodyEl) bodyEl.textContent = whisper.body;
 
       syncButtons();
-      log.debug("Opened painting whisper", { id });
+      log.debug("Opened painting whisper", { id, discovered: discovered.size });
       return true;
     };
 
@@ -103,6 +148,11 @@ export namespace WhisperSecrets {
       if (!id) continue;
       const handler = (): void => {
         lastTrigger = btn;
+        pulseTrigger(btn);
+        if (btn.dataset.spiralCycle === "true" && mantraEl) {
+          mantraIndex = (mantraIndex + 1) % SPIRAL_MANTRAS.length;
+          mantraEl.textContent = SPIRAL_MANTRAS[mantraIndex] ?? SPIRAL_MANTRAS[0];
+        }
         open(id);
       };
       handlers.set(btn, handler);
@@ -121,6 +171,7 @@ export namespace WhisperSecrets {
 
     closeBtn?.addEventListener("click", onCloseClick);
     doc.addEventListener("keydown", onKeyDown);
+    syncDiscoveryCounter();
 
     return {
       open,
@@ -128,7 +179,14 @@ export namespace WhisperSecrets {
       activeId() {
         return currentId;
       },
+      discoveredCount() {
+        return discovered.size;
+      },
       dispose() {
+        for (const timerId of sparkTimers) {
+          win?.clearTimeout?.(timerId);
+        }
+        sparkTimers.clear();
         for (const [btn, handler] of handlers.entries()) {
           btn.removeEventListener("click", handler);
         }

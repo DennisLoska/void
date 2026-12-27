@@ -98,115 +98,46 @@ html[data-theme="night"] {
   --font-display: "Cormorant Garamond", "Cormorant Fallback", serif;
   --font-pixel: "Silkscreen", "Silkscreen Fallback", monospace;
   --font-mono: "Space Mono", "Space Mono Fallback", monospace;
-  --font-sans: "Gaegu", "Gaegu Fallback", sans-serif;
 
-  --bg: #0c0e24;
-  --bg-deep: #070818;
-  --surface: rgba(15, 19, 44, 0.84);
-  --surface-solid: #111530;
+  --bg: #0b111c;
   --paper-bg: #f6f1e8;
   --paper-ink: #1a162b;
   --paper-secondary: #3f3857;
-  --ink: #f8f4ff;
-  --ink-secondary: #d8d3ec;
-  --accent: #ffe094;
-  --accent-text: #ffe094;
-  --accent-ink: #0c0e24;
-  --accent-prism: #8ef7ff;
-  --accent-rose: #f8b4ec;
-  --accent-crimson: #e03a48;
-  --border: rgba(248, 244, 255, 0.24);
-  --border-strong: rgba(142, 247, 255, 0.56);
-  --border-subtle: rgba(248, 244, 255, 0.12);
-  --focus-ring: #8ef7ff;
-  --veil-scrim: rgba(9, 11, 29, 0.72);
-  --veil-scrim-strong: rgba(8, 10, 26, 0.86);
-  --afk-bg: rgba(255, 192, 234, 0.92);
-  --afk-ink: #1e1238;
-  --badge-snake-bg: rgba(224, 58, 72, 0.22);
-  --badge-snake-ink: #ffc2c9;
-  --badge-ladder-bg: rgba(255, 224, 148, 0.22);
-  --badge-ladder-ink: #ffebb8;
+  --ink: #f2f0f7;
+  --ink-black: #08070d;
+  --ink-secondary: #cfccd8;
+  --accent: #f2f0f7;
+  --accent-ink: #0b111c;
+  --accent-emerald: #dcd9e6;
+  --accent-prism: #e4e1ee;
+  --accent-rose: #d5d2e0;
+  --accent-crimson: #9a96a8;
+  --border: rgba(242, 240, 247, 0.22);
+  --border-strong: rgba(242, 240, 247, 0.44);
+  --focus-ring: #f2f0f7;
   --shadow-scrap: 0 18px 42px -18px rgba(4, 4, 18, 0.78);
   --shadow-tarot: 0 24px 54px -20px rgba(4, 4, 18, 0.86);
+  --ink-halo: 0 1px 9px rgba(8, 10, 20, 0.48);
+  --mask-soft: radial-gradient(ellipse 48% 48% at 50% 48%, rgba(0, 0, 0, 0.96) 10%, rgba(0, 0, 0, 0.52) 38%, rgba(0, 0, 0, 0.14) 64%, transparent 88%);
+  --mask-seam: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.24) 18%, #000 38%, #000 62%, rgba(0, 0, 0, 0.24) 82%, transparent 100%);
+  --mask-lcp: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.38) 82%, transparent 100%);
 
   --container-max: 76rem;
   --gutter: clamp(1rem, 3.2vw, 2.4rem);
   --radius-sm: 4px;
-  --radius-md: 12px;
-  --radius-pill: 999px;
 }
 
-/* Light theme: Angelcore Pearl & Toned Paper Zine */
-html[data-theme="parchment"] {
-  --bg: #f3eff9;
-  --bg-deep: #e7e1f4;
-  --surface: rgba(250, 247, 255, 0.88);
-  --surface-solid: #faf7ff;
-  --paper-bg: #fffdf9;
-  --paper-ink: #19142b;
-  --paper-secondary: #3f3857;
-  --ink: #17122b;
-  --ink-secondary: #383056;
-  --accent: #6c38a8;
-  --accent-text: #56258e;
-  --accent-ink: #faf7ff;
-  --accent-prism: #1c5f80;
-  --accent-rose: #a3266d;
-  --accent-crimson: #b81d2b;
-  --border: rgba(23, 18, 43, 0.2);
-  --border-strong: rgba(108, 56, 168, 0.55);
-  --border-subtle: rgba(23, 18, 43, 0.1);
-  --focus-ring: #6c38a8;
-  --veil-scrim: rgba(246, 242, 252, 0.82);
-  --veil-scrim-strong: rgba(248, 245, 255, 0.92);
-  --afk-bg: rgba(255, 228, 246, 0.95);
-  --afk-ink: #1c1136;
-  --badge-snake-bg: rgba(184, 29, 43, 0.14);
-  --badge-snake-ink: #7d111c;
-  --badge-ladder-bg: rgba(108, 56, 168, 0.14);
-  --badge-ladder-ink: #461c78;
-  --shadow-scrap: 0 18px 38px -18px rgba(32, 22, 64, 0.28);
-  --shadow-tarot: 0 22px 48px -18px rgba(32, 22, 64, 0.34);
-}
-
-/* Hyper-Dream / Acid-Bayer Dreamcore Lens on Night */
+/* Luminous Amethyst Starlight Veil (soft purplish lift, stable dignified ink colors - ZERO psychedelic rainbow) */
 html[data-lens="dreamcore"],
 html[data-theme="night"][data-lens="dreamcore"] {
-  --bg: #0f083b;
-  --bg-deep: #090426;
-  --surface: rgba(20, 14, 68, 0.86);
-  --surface-solid: #160f4a;
-  --ink: #faf5ff;
-  --ink-secondary: #ded6f7;
-  --accent: #8ef7ff;
-  --accent-text: #8ef7ff;
-  --accent-ink: #0f083b;
-  --accent-prism: #f5b8fa;
-  --accent-rose: #79ff4a;
-  --border: rgba(142, 247, 255, 0.32);
-  --border-strong: rgba(245, 184, 250, 0.65);
-  --focus-ring: #8ef7ff;
-  --veil-scrim: rgba(15, 8, 59, 0.72);
-  --veil-scrim-strong: rgba(13, 6, 52, 0.86);
-}
-
-/* Hyper-Dream / Pastel Insomnia Lens on Parchment */
-html[data-theme="parchment"][data-lens="dreamcore"] {
-  --bg: #f9eaf2;
-  --bg-deep: #f4d8e8;
-  --surface: rgba(255, 247, 252, 0.9);
-  --surface-solid: #fff7fc;
-  --ink: #1a1033;
-  --ink-secondary: #3c2b5c;
-  --accent: #9c1a6e;
-  --accent-text: #7d1258;
-  --accent-ink: #fff7fc;
-  --accent-prism: #1f5c8f;
-  --accent-rose: #c7206c;
-  --border: rgba(156, 26, 110, 0.26);
-  --border-strong: rgba(156, 26, 110, 0.58);
-  --focus-ring: #9c1a6e;
-  --veil-scrim: rgba(252, 241, 248, 0.84);
-  --veil-scrim-strong: rgba(255, 246, 252, 0.92);
+  --bg: #100c26;
+  --ink: #faf6ff;
+  --ink-secondary: #dfd8f5;
+  --accent: #edc27f;
+  --accent-ink: #100c26;
+  --accent-prism: #c4b5fd;
+  --accent-rose: #d8b4fe;
+  --border: rgba(196, 181, 253, 0.32);
+  --border-strong: rgba(216, 180, 254, 0.56);
+  --focus-ring: #d8b4fe;
 }

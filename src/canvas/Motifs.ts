@@ -1,9 +1,10 @@
 import { Container, Graphics } from "pixi.js";
 
 export namespace Motifs {
-  export const DEFAULT_MOTE_COUNT = 96;
-  export const TRAIL_POOL_SIZE = 28;
-  export const RIPPLE_POOL_SIZE = 5;
+  export const DEFAULT_MOTE_COUNT = 156;
+  export const TRAIL_POOL_SIZE = 36;
+  export const RIPPLE_POOL_SIZE = 6;
+  export const SHOOTING_STAR_POOL_SIZE = 4;
   export const DREAMCORE_FPS = 6;
   export const DEFAULT_SEED = 0x105ca77;
 
@@ -95,6 +96,18 @@ export namespace Motifs {
     active: boolean;
   }
 
+  interface PooledShootingStar {
+    readonly graphic: Graphics;
+    startX: number;
+    startY: number;
+    vx: number;
+    vy: number;
+    angle: number;
+    age: number;
+    life: number;
+    active: boolean;
+  }
+
   interface LivingEyeNode {
     readonly root: Container;
     readonly wings: Graphics | null;
@@ -171,6 +184,32 @@ export namespace Motifs {
     const mag = Math.hypot(cx, cy);
     const scale = mag > 1 ? 1 / mag : 1;
     return { x: cx * scale * maxRx, y: cy * scale * maxRy };
+  }
+
+  /**
+   * Computes smooth shooting-star opacity & progress envelope in [0, 1] for a streak lifecycle.
+   */
+  export function computeShootingStarEnvelope(progress: number): {
+    readonly alpha: number;
+    readonly eased: number;
+  } {
+    if (!Number.isFinite(progress) || progress <= 0 || progress >= 1) {
+      return { alpha: 0, eased: progress >= 1 ? 1 : 0 };
+    }
+    const eased = 1 - (1 - progress) * (1 - progress);
+    const alpha = Math.sin(progress * Math.PI) * (1 - progress * 0.25);
+    return { alpha, eased };
+  }
+
+  function buildShootingStarGraphic(): Graphics {
+    const g = new Graphics();
+    // Slender silver-violet comet streak trailing behind origin (0, 0) along -X axis.
+    g.poly([-84, 0, -26, -1.2, 0, 0, -26, 1.2]).fill({ color: 0xffffff, alpha: 0.42 });
+    g.poly([-34, 0, -8, -1.6, 2, 0, -8, 1.6]).fill({ color: 0xffffff, alpha: 0.92 });
+    g.poly([0, -4.5, 1.1, -1.1, 4.5, 0, 1.1, 1.1, 0, 4.5, -1.1, 1.1, -4.5, 0, -1.1, -1.1]).fill({
+      color: 0xffffff,
+    });
+    return g;
   }
 
   /**
@@ -456,9 +495,10 @@ export namespace Motifs {
     const presenceGroup = new Container({ label: "living-presence" });
     ambientContainer.addChild(motesGroup, rungsRipplesGroup, presenceGroup);
     const dreamcoreContainer = new Container({ label: "dreamcore-motifs" });
+    const shootingStarsContainer = new Container({ label: "shooting-stars" });
     const trailContainer = new Container({ label: "pointer-stardust-trail" });
     dreamcoreContainer.visible = false;
-    container.addChild(ambientContainer, dreamcoreContainer, trailContainer);
+    container.addChild(ambientContainer, dreamcoreContainer, shootingStarsContainer, trailContainer);
 
     // 1. Full-canvas living particles (fireflies, 4-pt sparkles, prism orbs, angel feathers).
     const requestedMotes = options?.moteCount ?? DEFAULT_MOTE_COUNT;
@@ -551,6 +591,53 @@ export namespace Motifs {
     let lastEmitPtrY = 0;
     let trailCooldown = 0;
 
+    // 8. Pooled luminous shooting stars streaking periodically & softly on stratum transitions.
+    const starRand = createMulberry32(seed + 709);
+    const shootingStars: PooledShootingStar[] = new Array<PooledShootingStar>(SHOOTING_STAR_POOL_SIZE);
+    for (let i = 0; i < SHOOTING_STAR_POOL_SIZE; i++) {
+      const g = buildShootingStarGraphic();
+      g.visible = false;
+      shootingStarsContainer.addChild(g);
+      shootingStars[i] = {
+        graphic: g,
+        startX: 0,
+        startY: 0,
+        vx: 420,
+        vy: 180,
+        angle: 0.4,
+        age: 1,
+        life: 1,
+        active: false,
+      };
+    }
+    let shootingCursor = 0;
+    let nextStarCooldown = 2.6;
+    let lastScrollValue = 0;
+    let smoothScrollVel = 0;
+    let lastStratumBand = 0;
+
+    const launchShootingStar = (fromRight = false): void => {
+      const star = shootingStars[shootingCursor]!;
+      shootingCursor = (shootingCursor + 1) % shootingStars.length;
+      const dirX = fromRight ? -1 : 1;
+      star.startX = fromRight
+        ? viewW * (0.64 + starRand() * 0.3)
+        : viewW * (0.06 + starRand() * 0.38);
+      star.startY = viewH * (0.06 + starRand() * 0.36);
+      const distX = (280 + starRand() * 240) * dirX;
+      const distY = 120 + starRand() * 140;
+      star.vx = distX;
+      star.vy = distY;
+      star.angle = Math.atan2(distY, distX);
+      star.age = 0;
+      star.life = 1.05 + starRand() * 0.45;
+      star.active = true;
+      star.graphic.visible = true;
+      star.graphic.rotation = star.angle;
+      const sc = 0.72 + starRand() * 0.52;
+      star.graphic.scale.set(sc, sc);
+    };
+
     let smoothGazeX = 0;
     let smoothGazeY = 0;
     let lastQuantizedTime = -1;
@@ -584,35 +671,73 @@ export namespace Motifs {
         const pulse = palette.pulse < 0 ? 0 : palette.pulse > 1 ? 1 : palette.pulse;
         const themeAlphaScale = palette.isLightTheme ? 0.66 : 1.0;
 
-        // Smooth damped conscious gaze tracking (lerp 3.2/s).
+        // Smooth damped conscious gaze tracking & scroll velocity impulse.
         const gazeFactor = 1 - Math.exp(-safeDt * 3.2);
         smoothGazeX += (ptrX - smoothGazeX) * gazeFactor;
         smoothGazeY += (ptrY - smoothGazeY) * gazeFactor;
 
+        const rawScrollVel = (clampedScroll - lastScrollValue) / safeDt;
+        lastScrollValue = clampedScroll;
+        const clampedVel = Math.max(-2.5, Math.min(2.5, rawScrollVel));
+        smoothScrollVel += (clampedVel - smoothScrollVel) * (1 - Math.exp(-safeDt * 5.0));
+
         // 1. Update full-canvas living fireflies, sparkles, prism orbs & falling feathers.
-        const driftSpan = viewH * 0.22;
+        const driftSpan = viewH * 0.28;
+        const scrollBoostAlpha = 1 + Math.min(0.32, Math.abs(smoothScrollVel) * 0.25);
         for (let i = 0; i < motes.length; i++) {
           const entry = motes[i]!;
           const s = entry.seed;
           const g = entry.graphic;
 
           const dir = s.kind === "feather" ? 1 : -1;
-          const verticalFlow = time * s.speed * 6.5 * dir + (breath - 0.5) * 8.0 * s.parallax;
-          const rawY = s.normY * viewH + verticalFlow - clampedScroll * driftSpan * s.parallax;
+          const verticalFlow = time * s.speed * 7.8 * dir + (breath - 0.5) * 9.0 * s.parallax;
+          const rawY =
+            s.normY * viewH +
+            verticalFlow -
+            clampedScroll * driftSpan * s.parallax -
+            smoothScrollVel * 18.0 * s.parallax;
           const wrappedY = ((rawY % viewH) + viewH) % viewH;
-          const gentleSway = Math.sin(time * s.speed * 0.6 + s.phase) * (s.kind === "feather" ? 10 : 3.5);
-          const xPos = s.normX * viewW + gentleSway + smoothGazeX * 7.0 * s.parallax;
+          const gentleSway =
+            Math.sin(time * s.speed * 0.65 + s.phase) * (s.kind === "feather" ? 11 : 4.2);
+          const xPos = s.normX * viewW + gentleSway + smoothGazeX * 8.0 * s.parallax;
 
-          const twinkle = 0.48 + 0.52 * Math.sin(time * s.speed * 1.45 + s.phase);
-          const pulseScale = 0.86 + 0.28 * breath + 0.12 * pulse;
+          const twinkle = 0.44 + 0.56 * Math.sin(time * s.speed * 1.65 + s.phase);
+          const pulseScale = 0.86 + 0.3 * breath + 0.14 * pulse;
           g.x = xPos;
-          g.y = wrappedY + smoothGazeY * 4.5 * s.parallax;
+          g.y = wrappedY + smoothGazeY * 5.0 * s.parallax;
           g.scale.set(
             s.kind === "feather" ? pulseScale * Math.cos(time * 0.9 + s.phase) : pulseScale,
             pulseScale,
           );
-          g.alpha = s.baseAlpha * twinkle * (0.78 + 0.22 * breath) * themeAlphaScale;
+          g.alpha = Math.min(1, s.baseAlpha * twinkle * (0.82 + 0.22 * breath) * scrollBoostAlpha * themeAlphaScale);
           g.tint = s.kind === "orb" ? palette.prismColor : palette.starColor;
+        }
+
+        // 1b. Update periodic & scroll-stratum shooting stars.
+        const currentBand = Math.floor(clampedScroll * 6);
+        nextStarCooldown -= safeDt;
+        if (currentBand !== lastStratumBand) {
+          lastStratumBand = currentBand;
+          launchShootingStar(currentBand % 2 === 1);
+          nextStarCooldown = Math.max(nextStarCooldown, 3.2);
+        } else if (nextStarCooldown <= 0) {
+          launchShootingStar(starRand() > 0.5);
+          nextStarCooldown = 4.6 + starRand() * 3.4;
+        }
+        for (let i = 0; i < shootingStars.length; i++) {
+          const st = shootingStars[i]!;
+          if (!st.active) continue;
+          st.age += safeDt;
+          if (st.age >= st.life) {
+            st.active = false;
+            st.graphic.visible = false;
+            continue;
+          }
+          const env = computeShootingStarEnvelope(st.age / st.life);
+          st.graphic.x = st.startX + st.vx * env.eased;
+          st.graphic.y = st.startY + st.vy * env.eased;
+          st.graphic.alpha = env.alpha * 0.78 * themeAlphaScale;
+          st.graphic.tint = i % 2 === 0 ? palette.starColor : palette.prismColor;
         }
 
         // 2. Vertical breathing Jacob's Ladder light rungs.

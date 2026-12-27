@@ -148,7 +148,7 @@ export namespace Seo {
       "## Summary",
       "- Software engineer based in Berlin, Germany.",
       "- Focuses on TypeScript, local-first software, Linux/Omarchy ergonomics, WebGL2/PixiJS generative cinema, and quiet software design.",
-      "- Guides craft by simplicity, local sovereignty, and the balance between Grace and the Razor.",
+      "- Guides craft by simplicity, local sovereignty, and quiet human-centered software design.",
       "",
     ].join("\n");
   }

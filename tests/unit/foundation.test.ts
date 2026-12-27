@@ -110,15 +110,15 @@ describe("Core namespaces: Config, Logger, Store, Telemetry", () => {
     const observed: Store.ClientState[] = [];
     const unsubscribe = Store.subscribe((next) => observed.push(next));
 
-    const updated = Store.update({ theme: "parchment", lens: "dreamcore", ladderIndex: 6 }, storage);
-    expect(updated.theme).toBe("parchment");
+    const updated = Store.update({ theme: "day", lens: "dreamcore", ladderIndex: 6 }, storage);
+    expect(updated.theme).toBe("day");
     expect(updated.lens).toBe("dreamcore");
     expect(updated.ladderIndex).toBe(6);
     expect(observed).toHaveLength(1);
 
     Store.reset();
     const rehydrated = Store.hydrate(storage);
-    expect(rehydrated.theme).toBe("parchment");
+    expect(rehydrated.theme).toBe("day");
     expect(rehydrated.lens).toBe("dreamcore");
     expect(rehydrated.ladderIndex).toBe(6);
 
@@ -203,7 +203,7 @@ describe("Domain namespaces: Seo, Ascent, Atmosphere", () => {
     expect(nightChiaroscuro.weave).toBe(0);
     expect(nightDream.weave).toBe(0);
     expect(nightDream.dreamcoreMix).toBe(1);
-    expect(Atmosphere.toggleTheme("night")).toBe("parchment");
+    expect(Atmosphere.toggleTheme("night")).toBe("day");
     expect(Atmosphere.toggleLens("chiaroscuro")).toBe("dreamcore");
   });
 

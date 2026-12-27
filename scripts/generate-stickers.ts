@@ -824,7 +824,7 @@ const STICKERS: Record<string, string> = {
       <stop offset="100%" stop-color="#d7b8ff"/>
     </linearGradient>
   </defs>
-  <!-- Tiny black eagle crest above the antique ebony mirror (MacDonald's Lilith) -->
+  <!-- Tiny dark crest above the accountability mirror -->
   <path d="M36 28 C48 16 58 20 64 26 C70 20 80 16 92 28 C82 32 72 32 64 38 C56 32 46 32 36 28 Z" fill="#1a122e" stroke="#edc27f" stroke-width="1.6"/>
   <rect x="24" y="38" width="80" height="132" rx="38" fill="#1b142c" stroke="#edc27f" stroke-width="3.2"/>
   <rect x="33" y="47" width="62" height="114" rx="30" fill="url(#lgm)" opacity="0.88"/>
@@ -916,6 +916,179 @@ const STICKERS: Record<string, string> = {
     <path d="M30 92 L33 100 L41 103 L33 106 L30 114 L27 106 L19 103 L27 100 Z" fill="#79ff4a"/>
     <path d="M150 88 L153 96 L161 99 L153 102 L150 110 L147 102 L139 99 L147 96 Z" fill="#ffffff"/>
   </g>
+</svg>\n`,
+
+  "flaming-sword.svg": `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="164" viewBox="0 0 120 164">
+  <defs>
+    <linearGradient id="fsb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff8d6"/>
+      <stop offset="48%" stop-color="#c8d9f0"/>
+      <stop offset="100%" stop-color="#6b84b8"/>
+    </linearGradient>
+    <linearGradient id="fsf" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#ff6b3d" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#ffd466" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#fff7cc" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <path d="M60 8 C74 28 84 42 74 62 C88 74 78 96 66 106 L54 106 C42 96 32 74 46 62 C36 42 46 28 60 8 Z" fill="url(#fsf)" opacity="0.62"/>
+  <polygon points="60,16 68,36 66,112 54,112 52,36" fill="url(#fsb)" stroke="#161028" stroke-width="2.4" stroke-linejoin="round"/>
+  <line x1="60" y1="26" x2="60" y2="108" stroke="#ffffff" stroke-width="1.6" opacity="0.82"/>
+  <path d="M32 112 L88 112 L82 121 L38 121 Z" fill="#edc27f" stroke="#161028" stroke-width="2.4" stroke-linejoin="round"/>
+  <rect x="55" y="121" width="10" height="24" rx="2" fill="#4f2f24" stroke="#161028" stroke-width="2.2"/>
+  <circle cx="60" cy="150" r="7.5" fill="#edc27f" stroke="#161028" stroke-width="2.2"/>
+  <path d="M60 146 L61.5 149 L64.5 150 L61.5 151 L60 154 L58.5 151 L55.5 150 L58.5 149 Z" fill="#fff7cc"/>
+</svg>\n`,
+
+  "open-codex.svg": `<svg xmlns="http://www.w3.org/2000/svg" width="156" height="118" viewBox="0 0 156 118">
+  <defs>
+    <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbf3df"/>
+      <stop offset="100%" stop-color="#e8d5ae"/>
+    </linearGradient>
+  </defs>
+  <path d="M78 14 L81 24 L91 27 L81 30 L78 40 L75 30 L65 27 L75 24 Z" fill="#ffe68c"/>
+  <path d="M16 42 L78 52 L140 42 L144 98 L78 108 L12 98 Z" fill="#44271e" stroke="#150d24" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M22 36 C42 32 62 36 78 46 L78 98 C62 88 42 84 20 88 Z" fill="url(#pg)" stroke="#24162c" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M134 36 C114 32 94 36 78 46 L78 98 C94 88 114 84 136 88 Z" fill="url(#pg)" stroke="#24162c" stroke-width="2.2" stroke-linejoin="round"/>
+  <g stroke="#7a5b3e" stroke-width="1.8" stroke-linecap="round" opacity="0.72">
+    <line x1="32" y1="50" x2="66" y2="54"/><line x1="31" y1="60" x2="66" y2="64"/><line x1="30" y1="70" x2="64" y2="74"/>
+    <line x1="90" y1="54" x2="124" y2="50"/><line x1="90" y1="64" x2="125" y2="60"/><line x1="92" y1="74" x2="126" y2="70"/>
+  </g>
+  <path d="M78 46 L78 104" stroke="#b98944" stroke-width="2.4"/>
+  <path d="M84 96 L88 114 L82 109 L76 114 L80 96 Z" fill="#c9364e"/>
+</svg>\n`,
+
+  "radiant-cross.svg": `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="160" viewBox="0 0 128 160">
+  <g stroke="#ffe694" stroke-width="1.6" stroke-linecap="round" opacity="0.78">
+    <line x1="64" y1="8" x2="64" y2="20"/><line x1="22" y1="22" x2="36" y2="36"/><line x1="106" y1="22" x2="92" y2="36"/>
+    <line x1="14" y1="56" x2="26" y2="56"/><line x1="102" y1="56" x2="114" y2="56"/>
+    <line x1="26" y1="90" x2="38" y2="78"/><line x1="102" y1="90" x2="90" y2="78"/>
+  </g>
+  <circle cx="64" cy="56" r="26" fill="none" stroke="#edc27f" stroke-width="1.8" stroke-dasharray="3 4" opacity="0.76"/>
+  <path d="M56 22 H72 V48 H98 V64 H72 V146 H56 V64 H30 V48 H56 Z" fill="#edc27f" stroke="#18102c" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M64 28 V140 M36 56 H92" stroke="#fff7dc" stroke-width="1.8" opacity="0.78"/>
+</svg>\n`,
+
+  "chi-rho.svg": `<svg xmlns="http://www.w3.org/2000/svg" width="132" height="148" viewBox="0 0 132 148">
+  <circle cx="66" cy="74" r="56" fill="none" stroke="#edc27f" stroke-width="2" stroke-dasharray="4 5" opacity="0.65"/>
+  <g fill="none" stroke="#f7e4b4" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="66" y1="18" x2="66" y2="132"/>
+    <path d="M66 20 C96 20 96 58 66 58"/>
+    <line x1="34" y1="50" x2="98" y2="114"/>
+    <line x1="98" y1="50" x2="34" y2="114"/>
+  </g>
+  <g fill="#ffe694">
+    <circle cx="24" cy="74" r="3.2"/><circle cx="108" cy="74" r="3.2"/>
+  </g>
+</svg>\n`,
+
+  "ichthys-fish.svg": `<svg xmlns="http://www.w3.org/2000/svg" width="168" height="86" viewBox="0 0 168 86">
+  <path d="M16 43 C48 12 100 12 146 66" fill="none" stroke="#8ef7ff" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M16 43 C48 74 100 74 146 20" fill="none" stroke="#edc27f" stroke-width="4.4" stroke-linecap="round"/>
+  <circle cx="48" cy="41" r="4" fill="#fff7dc"/>
+  <path d="M150 43 L154 39 L158 43 L154 47 Z" fill="#ffe694"/>
+</svg>\n`,
+
+  "crown-of-thorns.svg": `<svg xmlns="http://www.w3.org/2000/svg" width="164" height="106" viewBox="0 0 164 106">
+  <g fill="none" stroke="#d8c39e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="82" cy="54" rx="64" ry="26"/>
+    <path d="M22 50 C52 34 112 72 142 54"/>
+    <path d="M22 58 C54 74 110 34 142 50"/>
+    <path d="M44 30 L38 14 M76 28 L82 10 M112 32 L122 16 M34 72 L24 88 M72 80 L66 96 M114 76 L124 92 M146 52 L160 44 M18 54 L4 46"/>
+  </g>
+  <circle cx="82" cy="10" r="3" fill="#ff5c7c"/>
+  <circle cx="38" cy="14" r="2.6" fill="#ff5c7c"/>
+  <circle cx="122" cy="16" r="2.6" fill="#ff5c7c"/>
+</svg>\n`,
+
+  "alpha-omega.svg": `<svg xmlns="http://www.w3.org/2000/svg" width="152" height="84" viewBox="0 0 152 84">
+  <g fill="none" stroke="#edc27f" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 66 L38 18 L58 66"/>
+    <line x1="25" y1="50" x2="51" y2="50"/>
+    <path d="M90 66 H104 C92 56 90 36 102 24 C112 15 128 15 138 24 C150 36 148 56 136 66 H150"/>
+  </g>
+  <path d="M74 32 L76 39 L83 41 L76 43 L74 50 L72 43 L65 41 L72 39 Z" fill="#8ef7ff"/>
+</svg>\n`,
+
+  "olive-dove.svg": `<svg xmlns="http://www.w3.org/2000/svg" width="152" height="118" viewBox="0 0 152 118">
+  <path d="M26 70 C44 46 68 38 96 48 C108 32 122 24 134 26 C126 42 116 54 106 60 C118 66 126 74 132 84 C106 86 84 82 68 74 C52 86 36 90 18 86 Z" fill="#f7f4ff" stroke="#1b1433" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M62 46 C48 24 38 14 24 16 C32 34 44 46 58 54" fill="#e6f0ff" stroke="#1b1433" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="112" cy="44" r="2.6" fill="#1b1433"/>
+  <path d="M126 46 L138 50 L126 52" fill="#edc27f" stroke="#1b1433" stroke-width="1.6"/>
+  <path d="M132 50 C140 60 144 72 146 84" fill="none" stroke="#62c488" stroke-width="2.4" stroke-linecap="round"/>
+  <ellipse cx="137" cy="64" rx="5.5" ry="2.8" transform="rotate(-30 137 64)" fill="#7ee0a0"/>
+  <ellipse cx="144" cy="74" rx="5.5" ry="2.8" transform="rotate(24 144 74)" fill="#7ee0a0"/>
+</svg>\n`,
+
+  "sanctuary-candle.svg": `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="156" viewBox="0 0 96 156">
+  <ellipse cx="48" cy="36" rx="22" ry="26" fill="#ffd978" opacity="0.24"/>
+  <path d="M48 14 C56 26 58 38 48 48 C38 38 40 26 48 14 Z" fill="#ffbf4d" stroke="#fff7d6" stroke-width="1.6"/>
+  <path d="M48 26 C52 32 52 38 48 44 C44 38 44 32 48 26 Z" fill="#fffbe6"/>
+  <rect x="34" y="52" width="28" height="72" rx="4" fill="#f5ecd6" stroke="#1b1433" stroke-width="2.4"/>
+  <path d="M38 54 C38 66 43 68 43 60 C43 69 49 71 49 62" fill="none" stroke="#e3d2ab" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M24 124 H72 L66 134 H30 Z" fill="#edc27f" stroke="#1b1433" stroke-width="2.4" stroke-linejoin="round"/>
+  <rect x="44" y="134" width="8" height="10" fill="#c99a52" stroke="#1b1433" stroke-width="2"/>
+  <rect x="28" y="144" width="40" height="7" rx="3" fill="#edc27f" stroke="#1b1433" stroke-width="2.2"/>
+</svg>\n`,
+
+  "shepherd-staff.svg": `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="164" viewBox="0 0 96 164">
+  <path d="M44 152 L44 46 C44 22 76 22 76 44 C76 56 64 62 56 56" fill="none" stroke="#c89a64" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M44 152 L44 46 C44 22 76 22 76 44 C76 56 64 62 56 56" fill="none" stroke="#f6dfb4" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+  <path d="M68 18 L70.5 25 L77.5 27.5 L70.5 30 L68 37 L65.5 30 L58.5 27.5 L65.5 25 Z" fill="#ffe68c"/>
+</svg>\n`,
+
+  "ancient-tree.svg": `<svg xmlns="http://www.w3.org/2000/svg" width="144" height="156" viewBox="0 0 144 156">
+  <g fill="#195240" stroke="#0d1720" stroke-width="2.4" stroke-linejoin="round">
+    <circle cx="72" cy="46" r="28"/>
+    <circle cx="46" cy="60" r="22"/>
+    <circle cx="98" cy="60" r="22"/>
+    <circle cx="72" cy="68" r="24" fill="#236b52"/>
+  </g>
+  <g stroke="#edc27f" stroke-width="1.4" opacity="0.72" fill="none" stroke-linecap="round">
+    <path d="M56 38 Q72 30 88 38"/><path d="M42 58 Q58 52 72 60"/>
+  </g>
+  <path d="M64 78 L62 118 C52 126 36 130 22 138 M68 118 C64 130 56 138 48 148 M76 118 C80 130 88 138 96 148 M80 78 L82 118 C92 126 108 130 122 138" fill="none" stroke="#7d5836" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M64 78 H80 L83 122 H61 Z" fill="#6b472a" stroke="#15101e" stroke-width="2.2"/>
+  <path d="M72 14 L74.5 20 L80.5 22 L74.5 24 L72 30 L69.5 24 L63.5 22 L69.5 20 Z" fill="#edc27f"/>
+</svg>\n`,
+
+  "bread-and-wine.svg": `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="124" viewBox="0 0 160 124">
+  <path d="M18 86 C18 58 46 46 72 52 C92 56 100 72 98 92 C72 98 34 98 18 86 Z" fill="#c98e4b" stroke="#181020" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M36 60 C44 68 50 74 52 84 M54 55 C62 64 68 72 70 84 M72 56 C78 64 82 72 84 82" fill="none" stroke="#f5dfa8" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M104 34 H140 L135 66 C133 76 111 76 109 66 Z" fill="#5e1b2c" stroke="#edc27f" stroke-width="2.6" stroke-linejoin="round"/>
+  <ellipse cx="122" cy="34" rx="18" ry="4.5" fill="#9c2942" stroke="#edc27f" stroke-width="2"/>
+  <line x1="122" y1="74" x2="122" y2="100" stroke="#edc27f" stroke-width="4.5" stroke-linecap="round"/>
+  <ellipse cx="122" cy="103" rx="16" ry="5" fill="#edc27f" stroke="#181020" stroke-width="2"/>
+</svg>\n`,
+
+  "cyber-singularity.svg": `<svg xmlns="http://www.w3.org/2000/svg" width="148" height="148" viewBox="0 0 148 148">
+  <circle cx="74" cy="74" r="60" fill="none" stroke="#64cf96" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.72"/>
+  <ellipse cx="74" cy="74" rx="58" ry="22" transform="rotate(-24 74 74)" fill="none" stroke="#edc27f" stroke-width="2" opacity="0.82"/>
+  <ellipse cx="74" cy="74" rx="58" ry="22" transform="rotate(28 74 74)" fill="none" stroke="#8ef7ff" stroke-width="1.5" opacity="0.65"/>
+  <polygon points="74,24 106,74 74,124 42,74" fill="#131c2e" stroke="#edc27f" stroke-width="2.6" stroke-linejoin="round"/>
+  <line x1="74" y1="24" x2="74" y2="124" stroke="#64cf96" stroke-width="1.6" opacity="0.78"/>
+  <line x1="42" y1="74" x2="106" y2="74" stroke="#8ef7ff" stroke-width="1.6" opacity="0.78"/>
+  <circle cx="74" cy="74" r="6.5" fill="#edc27f"/>
+</svg>\n`,
+
+  "terminal-monolith.svg": `<svg xmlns="http://www.w3.org/2000/svg" width="136" height="112" viewBox="0 0 136 112">
+  <rect x="14" y="16" width="108" height="80" rx="6" fill="#0d1522" stroke="#edc27f" stroke-width="2.6"/>
+  <line x1="14" y1="32" x2="122" y2="32" stroke="#64cf96" stroke-width="1.4" opacity="0.6"/>
+  <path d="M28 50 L42 60 L28 70" fill="none" stroke="#64cf96" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="50" y1="70" x2="74" y2="70" stroke="#edc27f" stroke-width="3.6" stroke-linecap="round"/>
+  <circle cx="104" cy="24" r="3" fill="#64cf96"/>
+  <circle cx="92" cy="24" r="3" fill="#edc27f"/>
+</svg>\n`,
+
+  "circuit-compass.svg": `<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140">
+  <circle cx="70" cy="70" r="52" fill="#0f1826" fill-opacity="0.7" stroke="#edc27f" stroke-width="2.4"/>
+  <circle cx="70" cy="70" r="38" fill="none" stroke="#64cf96" stroke-width="1.4" stroke-dasharray="3 4"/>
+  <polygon points="70,18 80,70 70,122 60,70" fill="#edc27f" stroke="#111624" stroke-width="1.8"/>
+  <polygon points="18,70 70,60 122,70 70,80" fill="#64cf96" stroke="#111624" stroke-width="1.8"/>
+  <circle cx="70" cy="70" r="7" fill="#0d1522" stroke="#fff4d6" stroke-width="2"/>
+  <circle cx="70" cy="12" r="3.5" fill="#8ef7ff"/><circle cx="128" cy="70" r="3.5" fill="#8ef7ff"/>
+  <circle cx="70" cy="128" r="3.5" fill="#8ef7ff"/><circle cx="12" cy="70" r="3.5" fill="#8ef7ff"/>
 </svg>\n`,
 };
 

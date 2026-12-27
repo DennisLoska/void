@@ -180,6 +180,19 @@ describe("Motifs namespace", () => {
     expect(Math.hypot(clamped.x / 4.2, clamped.y / 2.3)).toBeLessThanOrEqual(1.0001);
   });
 
+  test("computeShootingStarEnvelope stays bounded at edges and peaks smoothly mid-arc", () => {
+    expect(Motifs.computeShootingStarEnvelope(-0.2)).toEqual({ alpha: 0, eased: 0 });
+    expect(Motifs.computeShootingStarEnvelope(0)).toEqual({ alpha: 0, eased: 0 });
+    expect(Motifs.computeShootingStarEnvelope(1)).toEqual({ alpha: 0, eased: 1 });
+    expect(Motifs.computeShootingStarEnvelope(1.5)).toEqual({ alpha: 0, eased: 1 });
+    expect(Motifs.computeShootingStarEnvelope(Number.NaN)).toEqual({ alpha: 0, eased: 0 });
+
+    const mid = Motifs.computeShootingStarEnvelope(0.5);
+    expect(mid.alpha).toBeGreaterThan(0.7);
+    expect(mid.alpha).toBeLessThanOrEqual(1);
+    expect(mid.eased).toBeCloseTo(0.75, 5);
+  });
+
   test("generateMoteLayout spans full living canvas deterministically with mixed particle kinds", () => {
     const first = Motifs.generateMoteLayout(96, 4242);
     const second = Motifs.generateMoteLayout(96, 4242);
@@ -215,6 +228,7 @@ describe("Motifs namespace", () => {
     const layer = Motifs.createLayer(1280, 720);
     expect(layer.moteCount).toBe(Motifs.DEFAULT_MOTE_COUNT);
     expect(layer.trailCapacity).toBe(Motifs.TRAIL_POOL_SIZE);
+    expect(layer.container.children).toHaveLength(4);
 
     const ambientContainer = layer.container.children[0];
     const dreamcoreContainer = layer.container.children[1];
@@ -288,7 +302,7 @@ describe("Stage namespace lifecycle", () => {
     controller.setScrollProgress(0.65);
     controller.setPointer(0.4, -0.2);
     controller.setAtmosphere({
-      theme: "parchment",
+      theme: "day",
       lens: "dreamcore",
       reducedMotion: true,
     });

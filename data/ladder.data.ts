@@ -82,7 +82,7 @@ export namespace LadderData {
       title: "Snake of Noise",
       kind: "snake",
       targetIndex: 4,
-      message: "Traded silence for spectacle. The razor trims the vanity and sets you back at the Narrow Gate.",
+      message: "Traded silence for spectacle. Truth trims the vanity and sets you back at the Narrow Gate.",
     },
     {
       index: 8,

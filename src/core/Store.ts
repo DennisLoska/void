@@ -53,7 +53,7 @@ export namespace Store {
       }
       const parsed = JSON.parse(raw) as Partial<ClientState>;
       const theme: Atmosphere.ThemeMode =
-        parsed.theme === "parchment" || parsed.theme === "night" ? parsed.theme : defaults.theme;
+        parsed.theme === "day" || parsed.theme === "night" ? parsed.theme : defaults.theme;
       const lens: Atmosphere.LensMode =
         parsed.lens === "dreamcore" || parsed.lens === "chiaroscuro"
           ? parsed.lens

@@ -14,11 +14,9 @@ html {
   font-size: 16px;
   line-height: 1.5;
   -webkit-text-size-adjust: 100%;
+  -webkit-user-select: none;
+  user-select: none;
   overflow-x: clip;
-}
-
-html[data-theme="parchment"] {
-  color-scheme: light;
 }
 
 body {
@@ -26,6 +24,8 @@ body {
   min-height: 100vh;
   background-color: var(--bg);
   color: var(--ink);
+  -webkit-user-select: none;
+  user-select: none;
   overflow-x: clip;
   position: relative;
 }
@@ -140,11 +140,11 @@ main {
     var(--bg);
 }
 
-html[data-theme="parchment"] .stage-backdrop {
+html[data-lens="dreamcore"] .stage-backdrop {
   background:
-    radial-gradient(ellipse 74% 58% at 22% 14%, rgba(168, 212, 255, 0.36), transparent 64%),
-    radial-gradient(ellipse 64% 54% at 80% 76%, rgba(249, 200, 220, 0.38), transparent 66%),
-    radial-gradient(ellipse 50% 42% at 50% 50%, rgba(255, 232, 186, 0.24), transparent 64%),
+    radial-gradient(ellipse 74% 58% at 24% 16%, rgba(139, 92, 246, 0.24), transparent 66%),
+    radial-gradient(ellipse 68% 54% at 78% 74%, rgba(196, 165, 253, 0.18), transparent 68%),
+    radial-gradient(ellipse 54% 42% at 50% 48%, rgba(237, 194, 127, 0.1), transparent 64%),
     var(--bg);
 }
 

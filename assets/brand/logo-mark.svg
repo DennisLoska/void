@@ -1,63 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <linearGradient id="markArchGold" x1="16%" y1="0%" x2="84%" y2="100%">
-      <stop offset="0%" stop-color="#F7DF9C"/>
-      <stop offset="28%" stop-color="#E6C47A"/>
-      <stop offset="68%" stop-color="#C9963D"/>
-      <stop offset="100%" stop-color="#9A691E"/>
+    <linearGradient id="archGold" x1="16%" y1="0%" x2="84%" y2="100%">
+      <stop offset="0%" stop-color="#f7df9c"/>
+      <stop offset="50%" stop-color="#edc27f"/>
+      <stop offset="100%" stop-color="#b58336"/>
     </linearGradient>
-
-    <linearGradient id="markLadderGold" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#FFF7DC"/>
-      <stop offset="38%" stop-color="#F7DF9C"/>
-      <stop offset="100%" stop-color="#B9852E"/>
-    </linearGradient>
-
-    <radialGradient id="markStarCore" cx="50%" cy="50%" r="54%">
-      <stop offset="0%" stop-color="#F7DF9C"/>
-      <stop offset="48%" stop-color="#E6C47A"/>
-      <stop offset="86%" stop-color="#C9963D"/>
-      <stop offset="100%" stop-color="#A67422"/>
+    <radialGradient id="sunCore" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#fff4c8"/>
+      <stop offset="55%" stop-color="#edc27f"/>
+      <stop offset="100%" stop-color="#c48f3a"/>
     </radialGradient>
   </defs>
-
-  <!-- Minimal transparent vector mark: Narrow Gate arch + Jacob's Ladder + North Star -->
-  <g>
-    <!-- Pointed Narrow Gate arch -->
-    <path
-      d="M 104 440 L 104 264 C 104 170 166 112 256 88 C 346 112 408 170 408 264 L 408 440 L 368 440 L 368 264 C 368 194 322 146 256 124 C 190 146 144 194 144 264 L 144 440 Z"
-      fill="url(#markArchGold)"
-    />
-
-    <!-- Sculpted pillar capitals & base plinths -->
-    <path d="M 96 254 L 152 254 L 148 264 L 100 264 Z" fill="url(#markArchGold)"/>
-    <path d="M 360 254 L 416 254 L 412 264 L 364 264 Z" fill="url(#markArchGold)"/>
-    <rect x="92" y="424" width="64" height="16" rx="3" fill="url(#markArchGold)"/>
-    <rect x="356" y="424" width="64" height="16" rx="3" fill="url(#markArchGold)"/>
-
-    <!-- Tapered Jacob's Ladder rails -->
-    <path d="M 194 440 L 222 184 L 227 170 L 232 186 L 210 440 Z" fill="url(#markLadderGold)"/>
-    <path d="M 318 440 L 290 184 L 285 170 L 280 186 L 302 440 Z" fill="url(#markLadderGold)"/>
-
-    <!-- Beveled Jacob's Ladder rungs -->
-    <path d="M 222 214 L 290 214 L 292 226 L 220 226 Z" fill="url(#markLadderGold)"/>
-    <path d="M 216 268 L 296 268 L 298 281 L 214 281 Z" fill="url(#markLadderGold)"/>
-    <path d="M 210 324 L 302 324 L 304 338 L 208 338 Z" fill="url(#markLadderGold)"/>
-    <path d="M 204 380 L 308 380 L 310 394 L 202 394 Z" fill="url(#markLadderGold)"/>
-
-    <!-- Smooth stylized wave baseline -->
-    <path
-      d="M 74 464 C 134 444 192 446 226 458 C 238 462 246 464 256 464 C 266 464 274 462 286 458 C 320 446 378 444 438 464"
-      fill="none"
-      stroke="url(#markArchGold)"
-      stroke-width="10"
-      stroke-linecap="round"
-    />
-
-    <!-- Radiant 4-point astroid North Star crowning the summit -->
-    <path
-      d="M 256 18 Q 263 87 332 94 Q 263 101 256 178 Q 249 101 180 94 Q 249 87 256 18 Z"
-      fill="url(#markStarCore)"
-    />
-  </g>
+  <!-- Minimal transparent vector mark: Portal Arch, Crescent Moon, Spiral Sun & Water Reflection -->
+  <path d="M132 372V216C132 146 186 92 256 92C326 92 380 146 380 216V372H334V216C334 172 300 138 256 138C212 138 178 172 178 216V372Z" fill="url(#archGold)"/>
+  <path d="M252 158A28 28 0 1 0 276 196A22 22 0 1 1 252 158Z" fill="#fff4c8"/>
+  <path d="M256 210L269 256L314 236L284 274L326 298L278 302L286 348L256 314L226 348L234 302L186 298L228 274L198 236L243 256Z" fill="url(#sunCore)"/>
+  <path d="M88 374H424" stroke="url(#archGold)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M196 404H316M214 432H298M232 460H280" stroke="url(#sunCore)" stroke-width="12" stroke-linecap="round"/>
 </svg>

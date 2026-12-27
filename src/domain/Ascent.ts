@@ -102,7 +102,7 @@ export namespace Ascent {
     const clamped = Math.max(0, Math.min(1, scrollRatio));
     if (clamped < 0.14) return { code: "00", label: "THE SHORE" };
     if (clamped < 0.34) return { code: "-02", label: "RABBIT HOLE" };
-    if (clamped < 0.56) return { code: "+02", label: "GRACE & RAZOR" };
+    if (clamped < 0.56) return { code: "+02", label: "THORNY FOREST" };
     if (clamped < 0.78) return { code: "+04", label: "JACOB'S LADDER" };
     return { code: "+06", label: "THE SUMMIT" };
   }

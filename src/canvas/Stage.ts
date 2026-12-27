@@ -404,14 +404,14 @@ export namespace Stage {
         h * 0.48,
         Math.max(w * 0.28, 140),
       );
-      const ladderAlpha = (0.1 + 0.12 * breath) * (state.theme === "parchment" ? 0.55 : 1);
+      const ladderAlpha = (0.1 + 0.12 * breath) * (state.theme === "day" ? 0.55 : 1);
       colGrad.addColorStop(0, rgbToCss(current.accent, ladderAlpha));
       colGrad.addColorStop(1, rgbToCss(current.accent, 0));
       ctx.fillStyle = colGrad;
       ctx.fillRect(0, 0, w, h);
 
       const driftSpan = h * 0.18;
-      const themeAlpha = state.theme === "parchment" ? 0.65 : 1;
+      const themeAlpha = state.theme === "day" ? 0.65 : 1;
       for (let i = 0; i < motes.length; i++) {
         const s = motes[i]!;
         const rawY = s.normY * h - current.scroll * driftSpan * s.parallax - breath * 6;
@@ -692,7 +692,7 @@ export namespace Stage {
       dreamcoreMix: initialPalette.dreamcoreMix,
       breath: 0.5,
       pulse: 0,
-      isLightTheme: state.theme === "parchment",
+      isLightTheme: state.theme === "day",
     };
 
     let statsWindowStart = nowMs();
@@ -837,7 +837,7 @@ export namespace Stage {
       motifPalette.dreamcoreMix = current.dreamcoreMix;
       motifPalette.breath = living.breath;
       motifPalette.pulse = living.pulse;
-      motifPalette.isLightTheme = state.theme === "parchment";
+      motifPalette.isLightTheme = state.theme === "day";
 
       atmosphereQuad.update(shaderParams);
       if (motifsLayer.container.visible) {

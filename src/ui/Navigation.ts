@@ -112,7 +112,8 @@ export namespace Navigation {
     scheduleScrollUpdate();
 
     const clockIntervalMs = options.clockIntervalMs ?? 30_000;
-    const clockTimer = win.setInterval(updateClock, clockIntervalMs);
+    const clockTimer =
+      railClock || hudClock ? win.setInterval(updateClock, clockIntervalMs) : null;
     log.debug("Navigation controller mounted");
 
     return {
@@ -126,7 +127,9 @@ export namespace Navigation {
           win.cancelAnimationFrame(rafId);
           rafId = 0;
         }
-        win.clearInterval(clockTimer);
+        if (clockTimer !== null) {
+          win.clearInterval(clockTimer);
+        }
         doc.removeEventListener("keydown", onKeyDown);
         win.removeEventListener("scroll", scheduleScrollUpdate);
         win.removeEventListener("resize", onResize);

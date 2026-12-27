@@ -4,7 +4,7 @@ import { Atmosphere } from "../domain/Atmosphere";
 
 export namespace ThemeController {
   export interface ThemeCopy {
-    readonly label: "Night" | "Parchment";
+    readonly label: "Night" | "Day";
     readonly icon: string;
     readonly ariaLabel: string;
     readonly pressed: boolean;
@@ -41,9 +41,9 @@ export namespace ThemeController {
   }
 
   export function resolveThemeCopy(theme: Atmosphere.ThemeMode): ThemeCopy {
-    if (theme === "parchment") {
+    if (theme === "day") {
       return Object.freeze({
-        label: "Parchment",
+        label: "Day",
         icon: "\u2600",
         ariaLabel: "Switch to night theme",
         pressed: true,
@@ -52,7 +52,7 @@ export namespace ThemeController {
     return Object.freeze({
       label: "Night",
       icon: "\u263E",
-      ariaLabel: "Switch to parchment theme",
+      ariaLabel: "Switch to day theme",
       pressed: false,
     });
   }
@@ -61,13 +61,13 @@ export namespace ThemeController {
     if (lens === "dreamcore") {
       return Object.freeze({
         pressed: true,
-        ariaLabel: "Toggle dreamcore lens (active)",
-        rabbitLabel: "Return to chiaroscuro shore",
+        ariaLabel: "Toggle violet starlight veil (active)",
+        rabbitLabel: "Return to quiet night",
       });
     }
     return Object.freeze({
       pressed: false,
-      ariaLabel: "Toggle dreamcore lens",
+      ariaLabel: "Toggle violet starlight veil",
       rabbitLabel: "Follow the white rabbit",
     });
   }
@@ -85,10 +85,12 @@ export namespace ThemeController {
     );
 
     const sync = (state: Store.ClientState): void => {
-      doc.documentElement.dataset.theme = state.theme;
+      const activeTheme: Atmosphere.ThemeMode =
+        themeButtons.length > 0 ? state.theme : "night";
+      doc.documentElement.dataset.theme = activeTheme;
       doc.documentElement.dataset.lens = state.lens;
 
-      const themeCopy = resolveThemeCopy(state.theme);
+      const themeCopy = resolveThemeCopy(activeTheme);
       for (const btn of themeButtons) {
         btn.setAttribute("aria-pressed", String(themeCopy.pressed));
         btn.setAttribute("aria-label", themeCopy.ariaLabel);

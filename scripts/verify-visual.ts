@@ -28,7 +28,7 @@ interface CaptureSpec {
   readonly height: number;
   readonly mobile: boolean;
   readonly deviceScaleFactor: number;
-  readonly mode: "night" | "parchment" | "dreamcore";
+  readonly mode: "night" | "dreamcore";
   readonly scrollToSelector?: string;
 }
 
@@ -79,15 +79,6 @@ const CAPTURES: readonly CaptureSpec[] = [
     mode: "night",
   },
   {
-    filename: "desktop-parchment.png",
-    route: "/",
-    width: 1440,
-    height: 900,
-    mobile: false,
-    deviceScaleFactor: 1,
-    mode: "parchment",
-  },
-  {
     filename: "desktop-dreamcore.png",
     route: "/",
     width: 1440,
@@ -106,7 +97,7 @@ const CAPTURES: readonly CaptureSpec[] = [
     mode: "night",
   },
   {
-    filename: "desktop-act2-garden.png",
+    filename: "desktop-stratum2-eden.png",
     route: "/",
     width: 1440,
     height: 900,
@@ -116,17 +107,7 @@ const CAPTURES: readonly CaptureSpec[] = [
     scrollToSelector: "#origins",
   },
   {
-    filename: "desktop-act3-tarot.png",
-    route: "/",
-    width: 1440,
-    height: 900,
-    mobile: false,
-    deviceScaleFactor: 1,
-    mode: "night",
-    scrollToSelector: "#ethos",
-  },
-  {
-    filename: "desktop-act4-spine.png",
+    filename: "desktop-stratum3-mountain.png",
     route: "/",
     width: 1440,
     height: 900,
@@ -136,7 +117,17 @@ const CAPTURES: readonly CaptureSpec[] = [
     scrollToSelector: "#ascent",
   },
   {
-    filename: "desktop-act5-curtain.png",
+    filename: "desktop-stratum4-forest.png",
+    route: "/",
+    width: 1440,
+    height: 900,
+    mobile: false,
+    deviceScaleFactor: 1,
+    mode: "night",
+    scrollToSelector: "#ethos",
+  },
+  {
+    filename: "desktop-stratum5-desert.png",
     route: "/",
     width: 1440,
     height: 900,
@@ -144,6 +135,26 @@ const CAPTURES: readonly CaptureSpec[] = [
     deviceScaleFactor: 1,
     mode: "night",
     scrollToSelector: "#worlds",
+  },
+  {
+    filename: "desktop-stratum6-abyss.png",
+    route: "/",
+    width: 1440,
+    height: 900,
+    mobile: false,
+    deviceScaleFactor: 1,
+    mode: "night",
+    scrollToSelector: "#depths",
+  },
+  {
+    filename: "desktop-stratum6-farewell.png",
+    route: "/",
+    width: 1440,
+    height: 900,
+    mobile: false,
+    deviceScaleFactor: 1,
+    mode: "night",
+    scrollToSelector: "#contact",
   },
 ];
 
@@ -426,19 +437,8 @@ async function main(): Promise<void> {
         const root = document.documentElement;
         const mode = ${JSON.stringify(spec.mode)};
 
-        if (mode === "parchment") {
-          const btn = document.querySelector('[data-action="toggle-theme"]');
-          if (btn instanceof HTMLElement && root.dataset.theme !== "parchment") {
-            btn.click();
-          } else {
-            root.dataset.theme = "parchment";
-          }
-        } else if (mode === "dreamcore") {
-          if (root.dataset.theme === "parchment") {
-            const themeBtn = document.querySelector('[data-action="toggle-theme"]');
-            if (themeBtn instanceof HTMLElement) themeBtn.click();
-            else root.dataset.theme = "night";
-          }
+        root.dataset.theme = "night";
+        if (mode === "dreamcore") {
           const lensBtn = document.querySelector('[data-action="toggle-lens"]');
           if (lensBtn instanceof HTMLElement && root.dataset.lens !== "dreamcore") {
             lensBtn.click();
@@ -446,11 +446,6 @@ async function main(): Promise<void> {
             root.dataset.lens = "dreamcore";
           }
         } else {
-          if (root.dataset.theme === "parchment") {
-            const themeBtn = document.querySelector('[data-action="toggle-theme"]');
-            if (themeBtn instanceof HTMLElement) themeBtn.click();
-            else root.dataset.theme = "night";
-          }
           if (root.dataset.lens === "dreamcore") {
             const lensBtn = document.querySelector('[data-action="toggle-lens"]');
             if (lensBtn instanceof HTMLElement) lensBtn.click();

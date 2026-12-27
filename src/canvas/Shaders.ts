@@ -189,9 +189,20 @@ void main() {
   // Long-arc Picardy Third warmth cycle (~120s minor-to-major twilight glow).
   float picardy = 0.5 + 0.5 * sin(uTime * 0.052 - 0.8);
 
-  // Subtle vertical mist & breathing column coordinates.
-  vec2 mistCoord = p * vec2(0.74, 0.92) + vec2(uTime * 0.012 - ptr.x * 0.025, scroll * 0.48 - uTime * 0.018);
+  // Layered counter-drifting nocturnal mist & atmospheric vapor responding to scroll depth.
+  vec2 mistCoord = p * vec2(0.74, 0.92) + vec2(uTime * 0.014 - ptr.x * 0.028, scroll * 0.56 - uTime * 0.02);
+  vec2 mistCoordB = p * vec2(1.18, 0.72) + vec2(-uTime * 0.011 + ptr.x * 0.02, -scroll * 0.34 - uTime * 0.015);
   float mist = clamp(0.5 + 0.5 * fbm2(mistCoord), 0.0, 1.0);
+  float mistB = clamp(0.5 + 0.5 * fbm2(mistCoordB + vec2(4.2, 2.7)), 0.0, 1.0);
+  float veilMist = smoothstep(0.32, 0.92, mist * 0.62 + mistB * 0.38);
+
+  // Subtle twinkling atmospheric starlight glints embedded softly into dark sky regions.
+  vec2 starCell = floor(uv * vec2(54.0, 34.0) + vec2(0.0, scroll * 3.5));
+  vec2 starLocal = fract(uv * vec2(54.0, 34.0) + vec2(0.0, scroll * 3.5)) - 0.5;
+  float starSeed = hash21(starCell);
+  float starMask = step(0.955, starSeed);
+  float starTwinkle = 0.5 + 0.5 * sin(uTime * (1.4 + starSeed * 3.2) + starSeed * TAU);
+  float starSpark = starMask * exp(-dot(starLocal, starLocal) * 42.0) * starTwinkle;
 
   float edgeX = abs(uv.x - 0.5) * 2.0;
   float edgeY = abs(uv.y - 0.5) * 2.0;
@@ -277,26 +288,29 @@ void main() {
   float halo = exp(-dot(uv - ptrUv, uv - ptrUv) * 6.0) * (0.14 + 0.08 * pulse);
 
   vec3 auraColor = mix(uAccent, uPrism, 0.42 + 0.35 * picardy);
+  vec3 vaporColor = mix(vec3(0.38, 0.28, 0.62), vec3(0.78, 0.72, 0.92), mistB * 0.65 + 0.2 * picardy);
+  float mistGlow = veilMist * (0.065 + 0.045 * breath + 0.03 * sin(scroll * TAU));
   canvasCol += auraColor * (ladderGlow * 0.36 + halo * 0.45) * mix(1.0, 0.42, isLight);
+  canvasCol += vaporColor * mistGlow * mix(1.0, 0.25, isLight);
+  canvasCol += vec3(0.92, 0.90, 0.98) * starSpark * (0.28 + 0.18 * breath) * mix(1.0, 0.2, isLight);
 
-  // --- Dreamcore Pole: Iridescent Prism Swirl + 4x4 Ordered Bayer Halftone Edge ---
+  // --- Twilight Veil Pole: Luminous Amethyst Starlight Mist + Subtle 6fps 4x4 Pixel Glint (Zero Rainbow) ---
   if (dream > 0.005) {
     vec2 q = p - vec2(0.05 * ptr.x, -0.05 * ptr.y);
     float r = length(q);
-    float ang = satan(q.y, q.x);
-    vec2 swirled = rot2(0.24 * sin(uTime * 0.14) + r * 0.22) * q;
-    float n = fbm2(swirled * 1.5 + vec2(uTime * 0.04, -uTime * 0.05));
-    float phase = n * 1.2 + ang * 0.26 + scroll * 0.55 - uTime * 0.09;
-    vec3 rainbow = 0.5 + 0.5 * cos(TAU * (phase + vec3(0.0, 0.33, 0.67)));
+    vec2 swirled = rot2(0.18 * sin(uTime * 0.12) + r * 0.16) * q;
+    float n = clamp(0.5 + 0.5 * fbm2(swirled * 1.45 + vec2(uTime * 0.035, -uTime * 0.045)), 0.0, 1.0);
 
     float stepTime = floor(uTime * 6.0) / 6.0;
-    float bayer = bayer4(gl_FragCoord.xy + vec2(stepTime * 10.0, 0.0));
-    float ditherMask = step(bayer, edgeMask * (0.36 + 0.20 * breath));
-    vec3 dreamTint = mix(uPrism, rainbow, 0.58);
-    vec3 ditherHue = mix(dreamTint, vec3(0.48, 1.0, 0.32), 0.28 * smoothstep(0.56, 0.96, edgeMask));
+    float bayer = bayer4(gl_FragCoord.xy + vec2(stepTime * 8.0, 0.0));
+    float ditherGlint = step(bayer, edgeMask * (0.28 + 0.16 * breath));
 
-    canvasCol = mix(canvasCol, mix(canvasCol, ditherHue, 0.34 + 0.22 * ditherMask), dream);
-    canvasAlpha = max(canvasAlpha, dream * (0.28 + 0.2 * ditherMask));
+    vec3 violetVeil = mix(vec3(0.28, 0.18, 0.54), vec3(0.76, 0.68, 0.98), n * 0.68 + 0.18 * breath);
+    float lift = (0.055 + 0.045 * breath) * (0.45 + 0.55 * n);
+    vec3 veiledCol = canvasCol + violetVeil * (0.14 + 0.11 * ditherGlint) + vec3(lift * 0.92, lift * 0.84, lift * 1.16);
+
+    canvasCol = mix(canvasCol, clamp(veiledCol, 0.0, 1.0), dream);
+    canvasAlpha = max(canvasAlpha, dream * (0.18 + 0.14 * ditherGlint));
   }
 
   // Soft poetic vignette framing so inner artwork glows from within.

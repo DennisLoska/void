@@ -16,33 +16,33 @@ export namespace WorldsData {
       name: "Quiet Open Tooling",
       domain: "Systems & Developer Craft",
       summary:
-        "TypeScript kits, Vim-first terminal tools, and local dashboards designed for speed, clarity, and strict architectural boundaries: @pelen/kit, losql, basho, and Linux dotfiles.",
+        "Local-first tools, personal utilities, and quiet experiments built for clarity and restraint: software that stays simple so it gets out of your way.",
       href: "https://github.com/DennisLoska",
       linkLabel: "Explore on GitHub",
     },
     {
-      id: "lothendil",
+      id: "symbolic-notes",
       index: "02",
-      name: "Lothendil",
-      domain: "Formation & Practice",
+      name: "Notes, Poetry & Symbol",
+      domain: "Writing · Depth Psychology · Faith",
       summary:
-        "An offline-first bilingual companion built around daily Scripture, honest reflection, and a weekly snakes-and-ladders ascent between Grace and the Razor. No accounts, no tracking, no streaks.",
+        "Bilingual nocturnal poems, raw notebooks, and essays tracing Scripture, fairy tales, symbolic alchemy, and personal responsibility without smoothing the edges.",
     },
     {
       id: "living-cinema",
       index: "03",
       name: "Living Cinema & Shaders",
-      domain: "WebGL2 · PixiJS · Local AI",
+      domain: "Visual Art · Shaders · Local Models",
       summary:
-        "Procedural visual poetry engines blending chiaroscuro painting physics, GLSL ES 3.0 shaders, nocturnal dreamcore zine grammar, and local sovereign models into deterministic motion.",
+        "Living visual poetry blending chiaroscuro painting, nocturnal dreamcore zine layers, and sovereign local models into calm breathing motion.",
     },
     {
       id: "community",
       index: "04",
       name: "Character & Conversation",
-      domain: "Berlin · Community",
+      domain: "Faith · Community",
       summary:
-        "Gathering small circles in Berlin for honest dialogue across faith, literature, psychology, and everyday responsibility. Built offline, face to face.",
+        "Gathering small circles for honest dialogue across Christian faith, literature, psychology, and everyday responsibility. Built offline, face to face.",
     },
   ]);
 }

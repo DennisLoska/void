@@ -9,11 +9,12 @@
  * Usage:
  *   bun scripts/generate-icons.ts
  */
-import { mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const DEFAULT_BRAND_DIR = join(ROOT, "assets", "brand");
+const DEFAULT_MASTER_PNG = join(DEFAULT_BRAND_DIR, "icon-master.png");
 const DEFAULT_MASTER_SVG = join(DEFAULT_BRAND_DIR, "icon-master.svg");
 const DEFAULT_PREVIEW_PATH = join(ROOT, "docs", "media", "loska-icon-preview.png");
 
@@ -33,9 +34,10 @@ export interface GeneratedBrandAssetsReport {
 }
 
 export interface GenerateBrandIconsOptions {
+  readonly masterPngPath?: string;
   readonly masterSvgPath?: string;
   readonly previewPath?: string;
-  readonly rasterize?: (svgPath: string, pngPath: string, size: number) => void;
+  readonly rasterize?: (srcPath: string, pngPath: string, size: number) => void;
 }
 
 /**
@@ -85,6 +87,37 @@ function runChecked(cmd: string[], label: string): void {
     const stdout = result.stdout.toString().trim();
     throw new Error(`${label} failed (exit ${result.exitCode}): ${stderr || stdout}`);
   }
+}
+
+/**
+ * Deterministically downscales a painterly master PNG (or rasterizes an SVG fallback)
+ * to an optimized PNG using system /usr/bin/magick (stripping non-deterministic chunks).
+ */
+export function rasterizeMasterToPng(srcPath: string, pngPath: string, size: number): void {
+  if (srcPath.toLowerCase().endsWith(".svg")) {
+    rasterizeSvgToPng(srcPath, pngPath, size);
+    return;
+  }
+
+  const extra: string[] = size <= 32 ? ["-unsharp", "0x0.75+0.8+0.02"] : [];
+  runChecked(
+    [
+      MAGICK,
+      srcPath,
+      "-filter",
+      "Lanczos",
+      "-resize",
+      `${size}x${size}!`,
+      ...extra,
+      "-strip",
+      "-define",
+      "png:compression-level=9",
+      "-define",
+      "png:exclude-chunk=date,time",
+      pngPath,
+    ],
+    `magick resize ${size}x${size}`,
+  );
 }
 
 /**
@@ -287,8 +320,10 @@ export function generateBrandIcons(
   opts: GenerateBrandIconsOptions = {},
 ): GeneratedBrandAssetsReport {
   mkdirSync(outDir, { recursive: true });
+  const masterPngPath = opts.masterPngPath ?? join(outDir, "icon-master.png");
   const masterSvgPath = opts.masterSvgPath ?? join(outDir, "icon-master.svg");
-  const rasterize = opts.rasterize ?? rasterizeSvgToPng;
+  const masterSource = existsSync(masterPngPath) ? masterPngPath : masterSvgPath;
+  const rasterize = opts.rasterize ?? rasterizeMasterToPng;
 
   const targets: readonly (readonly [string, number])[] = [
     ["icon-512.png", 512],
@@ -300,7 +335,7 @@ export function generateBrandIcons(
   ];
 
   for (const [filename, size] of targets) {
-    rasterize(masterSvgPath, join(outDir, filename), size);
+    rasterize(masterSource, join(outDir, filename), size);
   }
 
   // Keep favicon.png byte-identical to icon-512.png
@@ -338,6 +373,7 @@ export function generateBrandIcons(
 
 if (import.meta.main) {
   const report = generateBrandIcons(DEFAULT_BRAND_DIR, {
+    masterPngPath: DEFAULT_MASTER_PNG,
     masterSvgPath: DEFAULT_MASTER_SVG,
     previewPath: DEFAULT_PREVIEW_PATH,
   });
