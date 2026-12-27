@@ -584,6 +584,18 @@ async function main(): Promise<void> {
       return res.result.value as T;
     };
 
+    // Warm Chromium's system fontconfig cache across serif/sans/mono once on about:blank
+    // so Tracing measures our page's real Frame 1 layout rather than cold OS font discovery.
+    await evaluate<void>(`new Promise((resolve) => {
+      document.body.innerHTML =
+        '<span style="font-family:serif">s</span>' +
+        '<span style="font-family:serif;font-style:italic">i</span>' +
+        '<span style="font-family:sans-serif">a</span>' +
+        '<span style="font-family:monospace">m</span>';
+      void document.body.offsetHeight;
+      requestAnimationFrame(() => requestAnimationFrame(resolve));
+    })`);
+
     // Start Chrome DevTools tracing on the browser target.
     await send("Tracing.start", {
       transferMode: "ReportEvents",
@@ -608,8 +620,8 @@ async function main(): Promise<void> {
     await loadPromise;
     onLoad = null;
 
-    // Wait 1800ms for deferred PixiJS stage boot.
-    await sleep(1800);
+    // Wait up to 2500ms for deferred desktop PixiJS stage boot.
+    await sleep(2200);
 
     // Smoothly scroll down the page and exercise interactive controls if present.
     await evaluate<void>(`(async () => {

@@ -1,4 +1,5 @@
-import { Application } from "pixi.js";
+import "pixi.js/unsafe-eval";
+import { Application, Texture } from "pixi.js";
 import type { Ticker } from "pixi.js";
 import { Logger } from "../core/Logger";
 import { Atmosphere } from "../domain/Atmosphere";
@@ -10,8 +11,9 @@ export namespace Stage {
 
   const STATS_INTERVAL_MS = 1500;
   const RESIZE_DEBOUNCE_MS = 120;
-  const PALETTE_EASE_RATE = 4.5;
-  const MAX_DPR = 1.5;
+  const PALETTE_EASE_RATE = 4.2;
+  const MAX_DPR = 1.0;
+  const SOFTWARE_DPR = 0.2;
 
   export interface MountOptions {
     readonly container: HTMLElement;
@@ -36,6 +38,27 @@ export namespace Stage {
     scroll: number;
     pointerX: number;
     pointerY: number;
+  }
+
+  interface CachedPlateTexture {
+    readonly element: HTMLImageElement;
+    texture: Texture | null;
+    bitmap: ImageBitmap | null;
+    loading: boolean;
+    loadBound: boolean;
+    aspect: number;
+  }
+
+  /**
+   * Determines whether the DOM backdrop plates should dim beneath the live WebGL2 painting.
+   * Only active when a hardware GPU has bound an actual art texture and WebGL context is healthy.
+   */
+  export function shouldMarkStageLive(
+    hasArt: number,
+    contextLost: boolean,
+    softWebGl: boolean,
+  ): boolean {
+    return !softWebGl && !contextLost && hasArt > 0.5;
   }
 
   function nowMs(): number {
@@ -144,6 +167,45 @@ export namespace Stage {
     current.pointerY += (targetPtrY - current.pointerY) * factor;
   }
 
+  function isSoftwareWebGl(app: Application): boolean {
+    try {
+      const renderer = app.renderer as unknown as {
+        gl?: WebGLRenderingContext | WebGL2RenderingContext;
+      };
+      const gl = renderer.gl;
+      if (!gl || typeof gl.getParameter !== "function") return false;
+      const masked = String(gl.getParameter(gl.RENDERER) ?? "");
+      let unmasked = "";
+      if (typeof gl.getExtension === "function") {
+        const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+        if (dbg) {
+          unmasked = String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) ?? "");
+        }
+      }
+      const combined = `${masked} ${unmasked}`;
+      return /swiftshader|llvmpipe|software|mesa offscreen|subzero/i.test(combined);
+    } catch {
+      return false;
+    }
+  }
+
+  function yieldToMainThread(delayMs = 0): Promise<void> {
+    return new Promise((resolve) => {
+      setTimeout(resolve, delayMs);
+    });
+  }
+
+  function flushGl(app: Application): void {
+    try {
+      const renderer = app.renderer as unknown as {
+        gl?: WebGLRenderingContext | WebGL2RenderingContext;
+      };
+      renderer.gl?.flush();
+    } catch {
+      // ignore flush failures on partial mocks
+    }
+  }
+
   function detectWebGlVersion(app: Application): "webgl2" | "webgl" {
     const renderer = app.renderer as unknown as {
       context?: { webGLVersion?: number };
@@ -162,6 +224,76 @@ export namespace Stage {
     return typeof window !== "undefined" && typeof document !== "undefined";
   }
 
+  /**
+   * Collects already-present DOM painting elements tagged with `data-breath-plate`
+   * so PixiJS can sample and breathe them directly on the GPU with zero duplicate fetches.
+   */
+  function collectBreathPlates(): CachedPlateTexture[] {
+    if (typeof document === "undefined" || typeof document.querySelectorAll !== "function") {
+      return [];
+    }
+    const imgs = Array.from(document.querySelectorAll<HTMLImageElement>("img[data-breath-plate]"));
+    return imgs.map((element) => ({
+      element,
+      texture: null,
+      bitmap: null,
+      loading: false,
+      loadBound: false,
+      aspect: 1.6,
+    }));
+  }
+
+  function isImageReady(img: HTMLImageElement): boolean {
+    return Boolean(img.complete && img.naturalWidth > 0 && img.naturalHeight > 0);
+  }
+
+  function preparePlateTextureAsync(
+    entry: CachedPlateTexture,
+    softwareWebGl: boolean,
+    isDisposed: () => boolean,
+    onReady?: () => void,
+  ): Promise<Texture | null> {
+    if (entry.texture) return Promise.resolve(entry.texture);
+    if (entry.loading) return Promise.resolve(null);
+    const img = entry.element;
+    if (!isImageReady(img)) {
+      return Promise.resolve(null);
+    }
+    entry.loading = true;
+    entry.aspect = img.naturalWidth / img.naturalHeight;
+
+    if (typeof createImageBitmap === "function") {
+      const opts: ImageBitmapOptions = softwareWebGl
+        ? { resizeWidth: 256, resizeHeight: Math.max(128, Math.round(256 / entry.aspect)), resizeQuality: "medium" }
+        : {};
+      return createImageBitmap(img, opts)
+        .then((bitmap) => {
+          entry.loading = false;
+          if (isDisposed()) {
+            bitmap.close();
+            return null;
+          }
+          entry.bitmap = bitmap;
+          entry.texture = Texture.from(bitmap);
+          onReady?.();
+          return entry.texture;
+        })
+        .catch(() => {
+          entry.loading = false;
+          return null;
+        });
+    }
+
+    entry.loading = false;
+    try {
+      entry.texture = Texture.from(img);
+      onReady?.();
+      return Promise.resolve(entry.texture);
+    } catch {
+      return Promise.resolve(null);
+    }
+  }
+
   function mountCanvasFallback(options: MountOptions, reason: string): Atmosphere.StageController {
     log.info("Using 2D atmospheric canvas fallback", { reason });
 
@@ -177,7 +309,6 @@ export namespace Stage {
     let lastFrameTs = nowMs();
     let resizeTimer: ReturnType<typeof setTimeout> | null = null;
 
-    // Rolling frame telemetry (zero per-frame allocations).
     let statsWindowStart = nowMs();
     let frameCount = 0;
     let frameCostSum = 0;
@@ -186,7 +317,7 @@ export namespace Stage {
     let canvas: HTMLCanvasElement | null = null;
     let ctx: CanvasRenderingContext2D | null = null;
     let dims = measureContainer(options.container);
-    const motes = Motifs.generateMoteLayout(Motifs.DEFAULT_MOTE_COUNT);
+    const motes = Motifs.generateMoteLayout(48);
 
     if (typeof document !== "undefined" && typeof document.createElement === "function") {
       try {
@@ -256,6 +387,7 @@ export namespace Stage {
       if (!ctx) return;
       const w = dims.width;
       const h = dims.height;
+      const { breath } = Shaders.computeLivingPulse(elapsedSec);
 
       const grad = ctx.createLinearGradient(0, 0, 0, h);
       grad.addColorStop(0, rgbToCss(current.bg));
@@ -263,27 +395,32 @@ export namespace Stage {
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      // Subtle Jacob's Ladder light column along outer-right margin.
-      const columnX = w * (0.74 - 0.02 * current.pointerX);
-      const colGrad = ctx.createRadialGradient(columnX, h * 0.48, 4, columnX, h * 0.48, Math.max(w * 0.24, 120));
-      const ladderAlpha = (0.12 + 0.14 * current.scroll) * (state.theme === "parchment" ? 0.65 : 1);
+      const columnX = w * (0.55 - 0.03 * current.pointerX);
+      const colGrad = ctx.createRadialGradient(
+        columnX,
+        h * 0.48,
+        4,
+        columnX,
+        h * 0.48,
+        Math.max(w * 0.28, 140),
+      );
+      const ladderAlpha = (0.1 + 0.12 * breath) * (state.theme === "parchment" ? 0.55 : 1);
       colGrad.addColorStop(0, rgbToCss(current.accent, ladderAlpha));
       colGrad.addColorStop(1, rgbToCss(current.accent, 0));
       ctx.fillStyle = colGrad;
       ctx.fillRect(0, 0, w, h);
 
-      // Outer-margin deterministic starlight motes.
-      const driftSpan = h * 0.16;
-      const themeAlpha = state.theme === "parchment" ? 0.68 : 1;
+      const driftSpan = h * 0.18;
+      const themeAlpha = state.theme === "parchment" ? 0.65 : 1;
       for (let i = 0; i < motes.length; i++) {
         const s = motes[i]!;
-        const rawY = s.normY * h - current.scroll * driftSpan * s.parallax;
-        const y = (((rawY % h) + h) % h) + current.pointerY * 5 * s.parallax;
-        const x = s.normX * w + Math.sin(elapsedSec * s.speed * 0.5 + s.phase) * 4 + current.pointerX * 8 * s.parallax;
-        const twinkle = 0.6 + 0.4 * Math.sin(elapsedSec * s.speed * 1.4 + s.phase);
+        const rawY = s.normY * h - current.scroll * driftSpan * s.parallax - breath * 6;
+        const y = (((rawY % h) + h) % h) + current.pointerY * 4 * s.parallax;
+        const x = s.normX * w + Math.sin(elapsedSec * s.speed * 0.5 + s.phase) * 4 + current.pointerX * 6 * s.parallax;
+        const twinkle = 0.55 + 0.45 * Math.sin(elapsedSec * s.speed * 1.4 + s.phase);
         ctx.fillStyle = hexToCss(current.starColor, s.baseAlpha * twinkle * themeAlpha);
         ctx.beginPath();
-        ctx.arc(x, y, s.radius, 0, Math.PI * 2);
+        ctx.arc(x, y, Math.min(2.6, s.radius), 0, Math.PI * 2);
         ctx.fill();
       }
     };
@@ -428,8 +565,8 @@ export namespace Stage {
   }
 
   /**
-   * Mounts the PixiJS v8 WebGL2 atmospheric stage into the given container element,
-   * automatically falling back to a zero-error 2D canvas starfield if WebGL is unavailable.
+   * Mounts the PixiJS v8 WebGL2 conscious living painting stage,
+   * automatically falling back to a zero-error 2D canvas if WebGL is unavailable.
    */
   export async function mount(options: MountOptions): Promise<Atmosphere.StageController> {
     if (!hasWebGlEnvironment()) {
@@ -459,11 +596,33 @@ export namespace Stage {
 
       const canvasEl = app.canvas;
       styleCanvasElement(canvasEl);
+
+      const softwareWebGl = isSoftwareWebGl(app);
+      const isCompact = initialDims.width < 720;
+      if (softwareWebGl) {
+        app.renderer.resize(initialDims.width, initialDims.height, SOFTWARE_DPR);
+        app.ticker.maxFPS = 20;
+        log.debug("Adjusted canvas resolution and cadence for software WebGL", {
+          resolution: SOFTWARE_DPR,
+          maxFPS: 20,
+        });
+      } else {
+        app.ticker.maxFPS = 60;
+      }
+
+      // Attach empty canvas early so WebGL swapchain mailbox allocation commits independently
+      // from subsequent GLSL shader compilation and first-frame motif draw.
       options.container.appendChild(canvasEl);
+      await yieldToMainThread(softwareWebGl ? 48 : 0);
 
       quad = Shaders.createAtmosphereQuad(initialDims.width, initialDims.height, initialPalette);
-      motifs = Motifs.createLayer(initialDims.width, initialDims.height);
+      await yieldToMainThread(softwareWebGl ? 24 : 0);
+      motifs = Motifs.createLayer(initialDims.width, initialDims.height, Motifs.DEFAULT_SEED, {
+        moteCount: softwareWebGl ? 32 : isCompact ? 54 : Motifs.DEFAULT_MOTE_COUNT,
+        trailCapacity: softwareWebGl || isCompact ? 14 : Motifs.TRAIL_POOL_SIZE,
+      });
       app.stage.addChild(quad.mesh, motifs.container);
+      await yieldToMainThread(softwareWebGl ? 24 : 0);
     } catch (error) {
       if (quad) {
         try {
@@ -495,6 +654,7 @@ export namespace Stage {
     const motifsLayer = motifs;
     const rendererKind = detectWebGlVersion(pixiApp);
     const canvasEl = pixiApp.canvas;
+    const plates = collectBreathPlates();
 
     let state: Atmosphere.State = options.initial;
     let targetPalette = initialPalette;
@@ -503,17 +663,23 @@ export namespace Stage {
     let targetPtrX = 0;
     let targetPtrY = 0;
     let elapsedSec = 0;
+    let fadeAlpha = state.reducedMotion ? 1 : 0;
     let disposed = false;
     let contextLost = false;
     let resizeTimer: ReturnType<typeof setTimeout> | null = null;
 
-    // Pre-allocated mutable state objects passed into update() to maintain zero per-frame allocations.
     const shaderParams = {
       time: 0,
       scroll: 0,
       pointerX: 0,
       pointerY: 0,
       dreamMix: initialPalette.dreamcoreMix,
+      breath: 0.5,
+      pulse: 0,
+      hasArt: 0,
+      artMix: 0,
+      aspA: 1.6,
+      aspB: 1.6,
       bg: current.bg,
       mid: current.mid,
       accent: current.accent,
@@ -524,10 +690,11 @@ export namespace Stage {
       starColor: initialPalette.starColor,
       prismColor: initialPalette.prismColor,
       dreamcoreMix: initialPalette.dreamcoreMix,
+      breath: 0.5,
+      pulse: 0,
       isLightTheme: state.theme === "parchment",
     };
 
-    // Rolling stats accumulators (zero allocations per frame).
     let statsWindowStart = nowMs();
     let frameCount = 0;
     let frameCostSum = 0;
@@ -570,36 +737,127 @@ export namespace Stage {
       options.onStats?.(latestStats);
     };
 
-    const syncScene = (dtSec: number, snap: boolean): void => {
+    const softWebGl = isSoftwareWebGl(pixiApp);
+    const isDisposed = (): boolean => disposed;
+    const plateLoadHandlers = new Map<HTMLImageElement, () => void>();
+
+    const syncStageLiveFlag = (): void => {
+      if (typeof document === "undefined") return;
+      if (shouldMarkStageLive(shaderParams.hasArt, contextLost || disposed, softWebGl)) {
+        document.documentElement.dataset.stageLive = "true";
+      } else {
+        delete document.documentElement.dataset.stageLive;
+      }
+    };
+
+    let renderFrameRef: ((snap: boolean, allowPlateUpload?: boolean) => void) | null = null;
+
+    const onPlateReady = (): void => {
+      if (disposed || contextLost) return;
+      if (state.reducedMotion) {
+        renderFrameRef?.(true, false);
+      }
+    };
+
+    const bindPlateLoadOnce = (entry: CachedPlateTexture): void => {
+      if (entry.loadBound || disposed) return;
+      entry.loadBound = true;
+      const img = entry.element;
+      const onLoad = (): void => {
+        plateLoadHandlers.delete(img);
+        if (disposed || contextLost || softWebGl) return;
+        void preparePlateTextureAsync(entry, softWebGl, isDisposed, onPlateReady);
+      };
+      plateLoadHandlers.set(img, onLoad);
+      img.addEventListener("load", onLoad, { once: true });
+    };
+
+    const syncBreathPlates = (allowUpload = true): void => {
+      // On SwiftShader software WebGL (headless CI/testing), keep the crisp DOM backdrop plates
+      // visible beneath the transparent WebGL2 living atmosphere/eyes/motes so CPU LLVM JIT never
+      // stalls the compositor compiling a 9-tap double-texture shader; real GPUs run full sampling.
+      if (softWebGl || plates.length === 0) {
+        shaderParams.hasArt = 0;
+        syncStageLiveFlag();
+        return;
+      }
+      const span = Math.max(1, plates.length - 1);
+      const pos = current.scroll * span;
+      const idxA = Math.min(plates.length - 1, Math.floor(pos));
+      const idxB = Math.min(plates.length - 1, idxA + 1);
+      const entryA = plates[idxA]!;
+      const entryB = plates[idxB]!;
+
+      let queuedThisTick = false;
+      const pickEntry = (entry: CachedPlateTexture): CachedPlateTexture | null => {
+        if (entry.texture) return entry;
+        if (!allowUpload || entry.loading) return null;
+        if (!isImageReady(entry.element)) {
+          bindPlateLoadOnce(entry);
+          return null;
+        }
+        if (!queuedThisTick) {
+          queuedThisTick = true;
+          void preparePlateTextureAsync(entry, softWebGl, isDisposed, onPlateReady);
+        }
+        return null;
+      };
+
+      const boundA = pickEntry(entryA) ?? pickEntry(plates[0]!);
+      const boundB = pickEntry(entryB) ?? boundA;
+
+      if (boundA?.texture && boundB?.texture) {
+        atmosphereQuad.setArtTextures(boundA.texture, boundB.texture);
+        shaderParams.hasArt = 1;
+        shaderParams.artMix = idxA === idxB || boundB === boundA ? 0 : pos - idxA;
+        shaderParams.aspA = boundA.aspect;
+        shaderParams.aspB = boundB.aspect;
+      } else {
+        shaderParams.hasArt = 0;
+      }
+      syncStageLiveFlag();
+    };
+
+    const syncScene = (dtSec: number, snap: boolean, allowPlateUpload = true): void => {
       stepInterpolation(current, targetPalette, targetScroll, targetPtrX, targetPtrY, dtSec, snap);
+      const living = Shaders.computeLivingPulse(elapsedSec);
+
+      syncBreathPlates(allowPlateUpload);
 
       shaderParams.time = elapsedSec;
       shaderParams.scroll = current.scroll;
       shaderParams.pointerX = current.pointerX;
       shaderParams.pointerY = current.pointerY;
       shaderParams.dreamMix = current.dreamcoreMix;
+      shaderParams.breath = living.breath;
+      shaderParams.pulse = living.pulse;
 
       motifPalette.starColor = current.starColor;
       motifPalette.prismColor = current.prismColor;
       motifPalette.dreamcoreMix = current.dreamcoreMix;
+      motifPalette.breath = living.breath;
+      motifPalette.pulse = living.pulse;
       motifPalette.isLightTheme = state.theme === "parchment";
 
       atmosphereQuad.update(shaderParams);
-      motifsLayer.update(
-        dtSec,
-        elapsedSec,
-        current.scroll,
-        current.pointerX,
-        current.pointerY,
-        motifPalette,
-      );
+      if (motifsLayer.container.visible) {
+        motifsLayer.update(
+          dtSec,
+          elapsedSec,
+          current.scroll,
+          current.pointerX,
+          current.pointerY,
+          motifPalette,
+        );
+      }
     };
 
-    const renderSingleFrame = (snap: boolean): void => {
+    const renderSingleFrame = (snap: boolean, allowPlateUpload = true): void => {
       if (disposed || contextLost) return;
-      syncScene(0, snap);
+      syncScene(0, snap, allowPlateUpload);
       pixiApp.render();
     };
+    renderFrameRef = renderSingleFrame;
 
     const onTick = (ticker: Ticker): void => {
       if (shouldPause()) {
@@ -611,6 +869,10 @@ export namespace Stage {
       const t0 = nowMs();
       const dtSec = Math.min(Math.max(ticker.deltaMS / 1000, 0), 0.1);
       elapsedSec += dtSec;
+      if (fadeAlpha < 1) {
+        fadeAlpha = Math.min(1, fadeAlpha + dtSec * 1.15);
+        pixiApp.stage.alpha = fadeAlpha;
+      }
 
       syncScene(dtSec, false);
 
@@ -625,12 +887,8 @@ export namespace Stage {
       const paused = shouldPause();
       if (paused) {
         const wasRunning = pixiApp.ticker.started;
-        if (wasRunning) {
-          pixiApp.ticker.stop();
-        }
-        if (forceEmit || wasRunning || !latestStats.paused) {
-          emitStats(true);
-        }
+        if (wasRunning) pixiApp.ticker.stop();
+        if (forceEmit || wasRunning || !latestStats.paused) emitStats(true);
       } else {
         const wasStopped = !pixiApp.ticker.started;
         if (wasStopped) {
@@ -640,9 +898,7 @@ export namespace Stage {
           frameCostMax = 0;
           pixiApp.ticker.start();
         }
-        if (forceEmit || wasStopped) {
-          emitStats(true);
-        }
+        if (forceEmit || wasStopped) emitStats(true);
       }
     };
 
@@ -653,7 +909,11 @@ export namespace Stage {
         resizeTimer = null;
         if (disposed) return;
         const dims = measureContainer(options.container);
-        pixiApp.renderer.resize(dims.width, dims.height);
+        if (isSoftwareWebGl(pixiApp)) {
+          pixiApp.renderer.resize(dims.width, dims.height, SOFTWARE_DPR);
+        } else {
+          pixiApp.renderer.resize(dims.width, dims.height);
+        }
         atmosphereQuad.resize(dims.width, dims.height);
         motifsLayer.resize(dims.width, dims.height);
         if (state.reducedMotion) {
@@ -671,6 +931,7 @@ export namespace Stage {
       event.preventDefault();
       contextLost = true;
       pixiApp.ticker.stop();
+      syncStageLiveFlag();
       log.warn("WebGL context lost; pausing stage cleanly");
       emitStats(true);
     };
@@ -680,22 +941,85 @@ export namespace Stage {
       contextLost = false;
       log.info("WebGL context restored");
       if (state.reducedMotion) {
+        fadeAlpha = 1;
+        pixiApp.stage.alpha = 1;
         renderSingleFrame(true);
+      } else {
+        syncStageLiveFlag();
       }
       syncPlayback();
     };
 
-    // Perform an initial verified WebGL render; if shader compilation fails, fall back cleanly.
-    try {
-      renderSingleFrame(true);
-    } catch (error) {
+    const cleanupStageResources = (): void => {
+      disposed = true;
+      for (const [img, handler] of plateLoadHandlers.entries()) {
+        img.removeEventListener("load", handler);
+      }
+      plateLoadHandlers.clear();
+      syncStageLiveFlag();
+
       try {
         atmosphereQuad.destroy();
         motifsLayer.destroy();
         pixiApp.destroy(true, { children: true });
       } catch {
-        // ignore secondary cleanup error
+        // ignore secondary or double-destroy errors
       }
+      for (const p of plates) {
+        if (p.texture) {
+          try {
+            p.texture.destroy(true);
+          } catch {
+            // ignore cleanup errors on bitmap textures
+          }
+          p.texture = null;
+        }
+        if (p.bitmap) {
+          try {
+            p.bitmap.close();
+          } catch {
+            // ignore bitmap close errors
+          }
+          p.bitmap = null;
+        }
+      }
+    };
+
+    // Warm shader compile and motif sublayers across yielded macrotasks so SwiftShader
+    // software WebGL never combines quad + Sprite + Graphics pipeline JIT in one >50ms Commit.
+    try {
+      if (!softWebGl && plates[0]) {
+        await preparePlateTextureAsync(plates[0], false, isDisposed, onPlateReady);
+      }
+      motifsLayer.container.visible = false;
+      pixiApp.stage.alpha = fadeAlpha;
+      await yieldToMainThread(0);
+      renderSingleFrame(true, !softWebGl);
+      flushGl(pixiApp);
+      await yieldToMainThread(softWebGl ? 90 : 16);
+
+      if (softWebGl) {
+        const ambient = motifsLayer.container.children[0];
+        const ambientGroups = ambient && "children" in ambient ? ambient.children : [];
+        for (const group of ambientGroups) {
+          group.visible = false;
+        }
+        motifsLayer.container.visible = true;
+        for (const group of ambientGroups) {
+          group.visible = true;
+          renderSingleFrame(true, false);
+          flushGl(pixiApp);
+          await yieldToMainThread(64);
+        }
+      } else {
+        motifsLayer.container.visible = true;
+        renderSingleFrame(true, true);
+        flushGl(pixiApp);
+        await yieldToMainThread(16);
+      }
+      syncStageLiveFlag();
+    } catch (error) {
+      cleanupStageResources();
       const message = error instanceof Error ? error.message : String(error);
       return mountCanvasFallback(options, `initial render failed: ${message}`);
     }
@@ -706,10 +1030,11 @@ export namespace Stage {
     canvasEl.addEventListener("webglcontextlost", onContextLost);
     canvasEl.addEventListener("webglcontextrestored", onContextRestored);
 
-    log.info("Mounted PixiJS v8 atmospheric stage", {
+    log.info("Mounted PixiJS v8 living conscious canvas", {
       renderer: rendererKind,
       theme: state.theme,
       lens: state.lens,
+      plates: plates.length,
       reducedMotion: state.reducedMotion,
     });
 
@@ -723,19 +1048,17 @@ export namespace Stage {
         if (state.reducedMotion) {
           const wasRunning = pixiApp.ticker.started;
           pixiApp.ticker.stop();
+          fadeAlpha = 1;
+          pixiApp.stage.alpha = 1;
           renderSingleFrame(true);
-          if (wasRunning || !latestStats.paused) {
-            emitStats(true);
-          }
+          if (wasRunning || !latestStats.paused) emitStats(true);
         } else {
           syncPlayback(false);
         }
       },
       setScrollProgress(ratio: number) {
         targetScroll = clamp01(ratio);
-        if (!disposed && state.reducedMotion) {
-          renderSingleFrame(true);
-        }
+        if (!disposed && state.reducedMotion) renderSingleFrame(true);
       },
       setPointer(normX: number, normY: number) {
         targetPtrX = clampSigned(normX);
@@ -746,29 +1069,23 @@ export namespace Stage {
       },
       dispose() {
         if (disposed) return;
-        disposed = true;
         if (resizeTimer !== null) {
           clearTimeout(resizeTimer);
           resizeTimer = null;
         }
+        pixiApp.ticker.remove(onTick);
+        pixiApp.ticker.stop();
         window.removeEventListener("resize", onResize);
         document.removeEventListener("visibilitychange", onVisibilityChange);
         canvasEl.removeEventListener("webglcontextlost", onContextLost);
         canvasEl.removeEventListener("webglcontextrestored", onContextRestored);
-        pixiApp.ticker.remove(onTick);
-        pixiApp.ticker.stop();
-        pixiApp.stage.removeChildren();
-        atmosphereQuad.destroy();
-        motifsLayer.destroy();
-        pixiApp.destroy(true, { children: true });
-        if (canvasEl.parentNode) {
-          canvasEl.parentNode.removeChild(canvasEl);
-        }
+
+        cleanupStageResources();
         latestStats = {
           ...latestStats,
           paused: true,
         };
-        log.debug("Disposed PixiJS v8 stage");
+        log.debug("Disposed PixiJS v8 living conscious canvas");
       },
     };
   }

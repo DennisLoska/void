@@ -294,6 +294,7 @@ export function generateBrandIcons(
     ["icon-512.png", 512],
     ["icon-192.png", 192],
     ["apple-touch-icon.png", 180],
+    ["icon-64.png", 64],
     ["favicon-32x32.png", 32],
     ["favicon-16x16.png", 16],
   ];
@@ -326,6 +327,7 @@ export function generateBrandIcons(
       "favicon.png",
       "icon-192.png",
       "apple-touch-icon.png",
+      "icon-64.png",
       "favicon-32x32.png",
       "favicon-16x16.png",
       "favicon.ico",

@@ -20,21 +20,26 @@ export default defineConfig({
     minify: "esbuild",
     cssMinify: true,
     sourcemap: false,
-    modulePreload: { polyfill: false },
+    modulePreload: false,
     rollupOptions: {
       input: {
         main: resolve(import.meta.dirname, "src/main.ts"),
       },
       output: {
         entryFileNames: "assets/[name]-[hash].js",
-        chunkFileNames: "assets/[name]-[hash].js",
+        chunkFileNames(chunkInfo) {
+          if (chunkInfo.name === "Stage") {
+            return "assets/canvas-stage-[hash].js";
+          }
+          return "assets/[name]-[hash].js";
+        },
         assetFileNames: "assets/[name]-[hash][extname]",
         manualChunks(id) {
+          if (id.includes("vite/preload-helper")) {
+            return "preload-helper";
+          }
           if (id.includes("node_modules/pixi.js") || id.includes("node_modules/@pixi")) {
             return "pixi-vendor";
-          }
-          if (id.includes("/src/canvas/")) {
-            return "canvas-stage";
           }
           return undefined;
         },

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140">
+  <defs>
+    <linearGradient id="pl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff7ae5"/>
+      <stop offset="50%" stop-color="#7ef2ff"/>
+      <stop offset="100%" stop-color="#fff287"/>
+    </linearGradient>
+    <linearGradient id="pr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a584ff"/>
+      <stop offset="55%" stop-color="#4dfce0"/>
+      <stop offset="100%" stop-color="#ffa8ba"/>
+    </linearGradient>
+    <linearGradient id="pb" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff8ee8"/>
+      <stop offset="50%" stop-color="#c9ff7a"/>
+      <stop offset="100%" stop-color="#6cf0ff"/>
+    </linearGradient>
+  </defs>
+  <polygon points="70,10 22,94 70,80" fill="url(#pl)" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+  <polygon points="70,10 118,94 70,80" fill="url(#pr)" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+  <polygon points="22,94 70,80 118,94 70,126" fill="url(#pb)" opacity="0.93" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="70" y1="10" x2="70" y2="126" stroke="#ffffff" stroke-width="1.6" opacity="0.8"/>
+  <path d="M70 3 L73.5 16 L86 19.5 L73.5 23 L70 36 L66.5 23 L54 19.5 L66.5 16 Z" fill="#ffffff"/>
+</svg>

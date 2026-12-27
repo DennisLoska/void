@@ -1,4 +1,5 @@
 import { Mesh, MeshGeometry, Shader, Texture, UniformGroup } from "pixi.js";
+import type { TextureSource } from "pixi.js";
 import type { Atmosphere } from "../domain/Atmosphere";
 
 export namespace Shaders {
@@ -13,6 +14,12 @@ export namespace Shaders {
     readonly pointerX: number;
     readonly pointerY: number;
     readonly dreamMix: number;
+    readonly breath: number;
+    readonly pulse: number;
+    readonly hasArt?: number;
+    readonly artMix?: number;
+    readonly aspA?: number;
+    readonly aspB?: number;
     readonly bg: readonly [number, number, number];
     readonly mid: readonly [number, number, number];
     readonly accent: readonly [number, number, number];
@@ -26,6 +33,12 @@ export namespace Shaders {
     uScroll: { value: number; type: "f32" };
     uPointer: { value: Float32Array; type: "vec2<f32>" };
     uDreamMix: { value: number; type: "f32" };
+    uBreath: { value: number; type: "f32" };
+    uPulse: { value: number; type: "f32" };
+    uHasArt: { value: number; type: "f32" };
+    uArtMix: { value: number; type: "f32" };
+    uAspA: { value: number; type: "f32" };
+    uAspB: { value: number; type: "f32" };
     uBg: { value: Float32Array; type: "vec3<f32>" };
     uMid: { value: Float32Array; type: "vec3<f32>" };
     uAccent: { value: Float32Array; type: "vec3<f32>" };
@@ -36,12 +49,13 @@ export namespace Shaders {
     readonly mesh: Mesh<MeshGeometry, Shader>;
     readonly uniformGroup: UniformGroup<AtmosphereUniformSpec>;
     resize(width: number, height: number): void;
+    setArtTextures(texA: Texture | null, texB: Texture | null): void;
     update(params: AtmosphereUpdateParams): void;
     destroy(): void;
   }
 
   /**
-   * PixiJS v8 compatible GLSL ES 3.00 vertex shader for the full-viewport atmosphere quad.
+   * PixiJS v8 compatible GLSL ES 3.00 vertex shader for the full-viewport living canvas.
    */
   export const VERTEX_SOURCE = /* glsl */ `#version 300 es
 precision highp float;
@@ -63,11 +77,13 @@ void main() {
 `;
 
   /**
-   * Original dual-pole GLSL ES 3.00 fragment shader:
-   * - Pole A (uDreamMix = 0): Sacred Chiaroscuro void with fbm mist, vignette, and Jacob's Ladder light column.
-   * - Pole B (uDreamMix = 1): Looking-Glass Dreamcore cobalt/indigo portal swirl, iridescent prism caustics,
-   *   and subtle stepped scan-shimmer with strict center reading-corridor calm.
-   * Zero synthetic camera shake (strict weave = 0 invariant).
+   * Conscious living, breathing painting shader (GLSL ES 3.00):
+   * - Samples and crossfades curated benchmark watercolor backdrops (uArtTexA -> uArtTexB)
+   *   with luminance-derived 2.5D vertical chest respiration, subtle mirrored double-exposure
+   *   echo on inhale, warm rim luminescence, and 120s Picardy-third twilight warmth shift.
+   * - Layered optical mist, golden Jacob's Ladder vertical pulse shaft, soft pointer moonlight,
+   *   and branchless 4x4 ordered Bayer pixel-dither aura in Dreamcore lens.
+   * - Strictly zero synthetic camera shake (weave = 0 invariant).
    */
   export const FRAGMENT_SOURCE = /* glsl */ `#version 300 es
 precision highp float;
@@ -75,11 +91,20 @@ precision highp float;
 in vec2 vUV;
 out vec4 fragColor;
 
+uniform sampler2D uArtTexA;
+uniform sampler2D uArtTexB;
+
 uniform float uTime;
 uniform vec2 uRes;
 uniform float uScroll;
 uniform vec2 uPointer;
 uniform float uDreamMix;
+uniform float uBreath;
+uniform float uPulse;
+uniform float uHasArt;
+uniform float uArtMix;
+uniform float uAspA;
+uniform float uAspB;
 uniform vec3 uBg;
 uniform vec3 uMid;
 uniform vec3 uAccent;
@@ -103,36 +128,21 @@ float hash21(vec2 p) {
   return fract((p3.x + p3.y) * p3.z);
 }
 
-vec2 hash22(vec2 p) {
-  vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
-  p3 += dot(p3, p3.yzx + 33.33);
-  return fract((p3.xx + p3.yz) * p3.zy);
-}
-
-float gnoise(vec2 p) {
+float vnoise(vec2 p) {
   vec2 i = floor(p);
   vec2 f = fract(p);
-  vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
-  vec2 ga = hash22(i) * 2.0 - 1.0;
-  vec2 gb = hash22(i + vec2(1.0, 0.0)) * 2.0 - 1.0;
-  vec2 gc = hash22(i + vec2(0.0, 1.0)) * 2.0 - 1.0;
-  vec2 gd = hash22(i + vec2(1.0, 1.0)) * 2.0 - 1.0;
-  float va = dot(ga, f);
-  float vb = dot(gb, f - vec2(1.0, 0.0));
-  float vc = dot(gc, f - vec2(0.0, 1.0));
-  float vd = dot(gd, f - vec2(1.0, 1.0));
-  return va + u.x * (vb - va) + u.y * (vc - va) + u.x * u.y * (va - vb - vc + vd);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  float a = hash21(i);
+  float b = hash21(i + vec2(1.0, 0.0));
+  float c = hash21(i + vec2(0.0, 1.0));
+  float d = hash21(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y) * 2.0 - 1.0;
 }
 
-float fbm4(vec2 p) {
-  float value = 0.0;
-  float amp = 0.5;
+float fbm2(vec2 p) {
+  float value = 0.62 * vnoise(p);
   mat2 rotMat = mat2(0.8, 0.6, -0.6, 0.8);
-  for (int i = 0; i < 4; i++) {
-    value += amp * gnoise(p);
-    p = rotMat * p * 2.02 + vec2(13.7, 9.2);
-    amp *= 0.5;
-  }
+  value += 0.38 * vnoise(rotMat * p * 2.04 + vec2(11.3, 7.9));
   return value;
 }
 
@@ -146,6 +156,25 @@ float luma(vec3 c) {
   return dot(c, vec3(0.2126, 0.7152, 0.0722));
 }
 
+// Cover UV mapping so paintings never stretch regardless of portrait/landscape viewport.
+vec2 coverUv(vec2 uv, float screenAsp, float texAsp) {
+  float safeTex = max(texAsp, 0.1);
+  vec2 scale = screenAsp > safeTex
+    ? vec2(1.0, safeTex / screenAsp)
+    : vec2(screenAsp / safeTex, 1.0);
+  return (uv - 0.5) * scale + 0.5;
+}
+
+// Branchless 4x4 ordered Bayer threshold matrix for Dreamcore halftone aura.
+float bayer4(vec2 fragCoord) {
+  vec2 p = mod(floor(fragCoord / 3.0), 4.0);
+  vec2 lo = mod(p, 2.0);
+  vec2 hi = floor(p * 0.5);
+  float b0 = mod(lo.x * 2.0 + lo.y * 3.0, 4.0);
+  float b1 = mod(hi.x * 2.0 + hi.y * 0.0 + hi.y * 3.0, 4.0);
+  return (b0 * 4.0 + b1) / 16.0;
+}
+
 void main() {
   vec2 uv = vUV;
   float aspect = uRes.x / max(uRes.y, 1.0);
@@ -153,99 +182,136 @@ void main() {
   vec2 ptr = clamp(uPointer, -1.0, 1.0);
   float scroll = clamp(uScroll, 0.0, 1.0);
   float dream = clamp(uDreamMix, 0.0, 1.0);
-
-  // Detect light vs dark ground from uBg so both Night and Parchment preserve >= 7:1 text contrast.
+  float breath = clamp(uBreath, 0.0, 1.0);
+  float pulse = clamp(uPulse, 0.0, 1.0);
   float isLight = smoothstep(0.45, 0.65, luma(uBg));
 
-  // Center reading corridor mask: 0 in the sanctuary column, 1 toward outer margins.
+  // Long-arc Picardy Third warmth cycle (~120s minor-to-major twilight glow).
+  float picardy = 0.5 + 0.5 * sin(uTime * 0.052 - 0.8);
+
+  // Subtle vertical mist & breathing column coordinates.
+  vec2 mistCoord = p * vec2(0.74, 0.92) + vec2(uTime * 0.012 - ptr.x * 0.025, scroll * 0.48 - uTime * 0.018);
+  float mist = clamp(0.5 + 0.5 * fbm2(mistCoord), 0.0, 1.0);
+
   float edgeX = abs(uv.x - 0.5) * 2.0;
-  float marginWeight = smoothstep(0.22, 0.84, edgeX);
-  float centerCalm = 1.0 - marginWeight;
+  float edgeY = abs(uv.y - 0.5) * 2.0;
+  float edgeMask = smoothstep(0.24, 0.96, max(edgeX, edgeY * 0.88));
 
-  // --- Pole A: Sacred Chiaroscuro ---
-  vec2 mistCoord = p * vec2(0.85, 1.1) + vec2(uTime * 0.018 - ptr.x * 0.04, scroll * 0.65 - uTime * 0.012);
-  float mistA = fbm4(mistCoord);
-  float mistB = fbm4(mistCoord * 1.7 - vec2(uTime * 0.014, scroll * 0.35));
-  float mistField = clamp(0.5 + 0.5 * (mistA * 0.65 + mistB * 0.35), 0.0, 1.0);
+  vec3 canvasCol = mix(uBg, uMid, 0.35 + 0.3 * mist);
+  float canvasAlpha = 0.0;
 
-  // Subtle vertical atmospheric gradient from ground to midtone.
-  float verticalTone = smoothstep(1.05, -0.05, uv.y) * (0.28 + 0.24 * scroll);
-  vec3 chiaroscuro = mix(uBg, uMid, clamp(verticalTone * 0.45 + mistField * (0.14 + 0.22 * marginWeight), 0.0, 0.55));
+  // --- Living Breathing Painting Layer (when benchmark textures are bound) ---
+  if (uHasArt > 0.5) {
+    vec2 baseA = coverUv(uv, aspect, uAspA);
+    float mixAB = smoothstep(0.0, 1.0, clamp(uArtMix, 0.0, 1.0));
+    bool blendB = mixAB > 0.002;
 
-  // Luminous vertical Jacob's Ladder column near center-right horizon, warming with ascent.
-  float columnX = 0.74 - 0.025 * ptr.x;
+    // Sample luminance once for organic 2.5D depth-relief respiration (skip uArtTexB when resting on plate A).
+    vec3 rawMix = texture(uArtTexA, clamp(baseA, 0.002, 0.998)).rgb;
+    vec2 baseB = baseA;
+    if (blendB) {
+      baseB = coverUv(uv, aspect, uAspB);
+      vec3 rawB = texture(uArtTexB, clamp(baseB, 0.002, 0.998)).rgb;
+      rawMix = mix(rawMix, rawB, mixAB);
+    }
+    float depth = clamp(0.28 + 0.72 * luma(rawMix), 0.0, 1.0);
+
+    // Calm vertical ribcage inhalation + flowing vertical breath wave (zero lateral camera shake).
+    float verticalWave = sin(uv.y * 5.2 - uTime * 0.88 + mist * 1.45) * 0.0046 * (0.45 + 0.55 * breath);
+    float chestExpand = (uv.y - 0.54) * -0.016 * breath;
+    vec2 ptrParallax = vec2(ptr.x * 0.008, ptr.y * 0.006) * depth;
+    vec2 offset = vec2(0.0, verticalWave + chestExpand) * depth - ptrParallax;
+
+    vec2 uvA = clamp(baseA + offset, 0.002, 0.998);
+    // Subtle analog RGB chromatic breathing fringe (expands slightly on inhale for gritty void-vision depth).
+    float chroma = (0.0014 + 0.0018 * breath + 0.0024 * dream) * (0.4 + 0.6 * edgeMask);
+    vec3 colA = vec3(
+      texture(uArtTexA, clamp(uvA + vec2(chroma, 0.0), 0.002, 0.998)).r,
+      texture(uArtTexA, uvA).g,
+      texture(uArtTexA, clamp(uvA - vec2(chroma, 0.0), 0.002, 0.998)).b
+    );
+    vec3 artCol = colA;
+    if (blendB) {
+      vec2 uvB = clamp(baseB + offset, 0.002, 0.998);
+      vec3 colB = vec3(
+        texture(uArtTexB, clamp(uvB + vec2(chroma, 0.0), 0.002, 0.998)).r,
+        texture(uArtTexB, uvB).g,
+        texture(uArtTexB, clamp(uvB - vec2(chroma, 0.0), 0.002, 0.998)).b
+      );
+      artCol = mix(colA, colB, mixAB);
+    }
+
+    // Ethereal mirrored double-exposure ghost echo gently breathing on inhale.
+    vec2 echoUv = clamp(vec2(0.98 - uvA.x * 0.94, uvA.y + 0.008 * breath), 0.002, 0.998);
+    vec3 echoCol = texture(uArtTexA, echoUv).rgb;
+    float echoMask = (0.06 + 0.08 * breath) * smoothstep(0.12, 0.88, mist);
+    artCol = mix(artCol, max(artCol, echoCol), echoMask);
+
+    // Subtle persistent CRT raster + ordered 4x4 halftone tooth so the painting feels raw, tactile, never sterile.
+    float bayerTooth = bayer4(gl_FragCoord.xy);
+    float scanline = 0.965 + 0.035 * cos(gl_FragCoord.y * PI * 0.65);
+    artCol *= scanline;
+    artCol = mix(artCol, artCol * (0.86 + 0.24 * step(bayerTooth, luma(artCol))), 0.14 + 0.18 * dream);
+
+    // Soft internal bioluminescent pulse + Picardy Third candle warmth.
+    float lum = luma(artCol);
+    vec3 warmTint = mix(uAccent, vec3(0.98, 0.68, 0.78), picardy * 0.45);
+    artCol += warmTint * spow(lum, 2.0) * (0.11 + 0.15 * breath + 0.09 * pulse);
+
+    // In Parchment / Angelcore light mode, wash the painting strongly toward pale vellum
+    // so dark foreground ink and accents always preserve WCAG AA readability.
+    vec3 lightWash = mix(uBg, artCol * 0.42 + vec3(0.58, 0.56, 0.62), 0.24);
+    canvasCol = mix(artCol * 0.86 + uBg * 0.14, lightWash, isLight);
+    canvasAlpha = 0.96;
+  }
+
+  // --- Vertical Jacob's Ladder Light Pulse & Pointer Moonlight Halo ---
+  float columnX = 0.52 - 0.04 * ptr.x + 0.12 * sin(scroll * PI);
   float dx = (uv.x - columnX) * aspect;
-  float columnWidth = mix(0.22, 0.36, smoothstep(0.0, 1.0, 1.0 - uv.y));
-  float columnCore = exp(-(dx * dx) / max(columnWidth * columnWidth * 0.14, 1e-4));
-  float columnHalo = exp(-(dx * dx) / max(columnWidth * columnWidth * 0.95, 1e-4));
-  float horizonRise = smoothstep(1.02, 0.18 - 0.15 * scroll, uv.y);
-  float ascentWarmth = 0.36 + 0.64 * scroll;
-  float rungs = 0.84 + 0.16 * sin((uv.y * 18.0 - scroll * 6.0 - uTime * 0.18) * PI);
-  float breath = 0.92 + 0.08 * sin(uTime * 0.55 + scroll * 3.0);
-  float ladderEnergy = (columnCore * 0.52 + columnHalo * 0.28) * horizonRise * ascentWarmth * rungs * breath;
-  // Keep ladder glow graceful inside the center corridor.
-  ladderEnergy *= mix(0.28, 1.0, marginWeight);
+  float shaft = exp(-(dx * dx) / 0.095) * smoothstep(1.06, 0.06, uv.y);
+  float rungs = 0.76 + 0.24 * sin((uv.y * 14.0 - uTime * 0.34 - scroll * 4.5) * PI);
+  float ladderGlow = shaft * rungs * (0.16 + 0.16 * breath + 0.12 * pulse);
 
-  vec3 ladderTint = mix(uAccent, mix(uAccent, vec3(1.0, 0.96, 0.86), 0.35), scroll);
-  if (isLight < 0.5) {
-    chiaroscuro += ladderTint * ladderEnergy * 0.42;
-  } else {
-    chiaroscuro = mix(chiaroscuro, mix(uBg, ladderTint, 0.32), clamp(ladderEnergy * 0.55, 0.0, 0.34));
+  // Screen-aligned pointer moonlight bloom (normalized [-1, 1] with +Y downward matching UV +Y).
+  vec2 ptrUv = vec2(0.5 + ptr.x * 0.46, 0.5 + ptr.y * 0.46);
+  float halo = exp(-dot(uv - ptrUv, uv - ptrUv) * 6.0) * (0.14 + 0.08 * pulse);
+
+  vec3 auraColor = mix(uAccent, uPrism, 0.42 + 0.35 * picardy);
+  canvasCol += auraColor * (ladderGlow * 0.36 + halo * 0.45) * mix(1.0, 0.42, isLight);
+
+  // --- Dreamcore Pole: Iridescent Prism Swirl + 4x4 Ordered Bayer Halftone Edge ---
+  if (dream > 0.005) {
+    vec2 q = p - vec2(0.05 * ptr.x, -0.05 * ptr.y);
+    float r = length(q);
+    float ang = satan(q.y, q.x);
+    vec2 swirled = rot2(0.24 * sin(uTime * 0.14) + r * 0.22) * q;
+    float n = fbm2(swirled * 1.5 + vec2(uTime * 0.04, -uTime * 0.05));
+    float phase = n * 1.2 + ang * 0.26 + scroll * 0.55 - uTime * 0.09;
+    vec3 rainbow = 0.5 + 0.5 * cos(TAU * (phase + vec3(0.0, 0.33, 0.67)));
+
+    float stepTime = floor(uTime * 6.0) / 6.0;
+    float bayer = bayer4(gl_FragCoord.xy + vec2(stepTime * 10.0, 0.0));
+    float ditherMask = step(bayer, edgeMask * (0.36 + 0.20 * breath));
+    vec3 dreamTint = mix(uPrism, rainbow, 0.58);
+    vec3 ditherHue = mix(dreamTint, vec3(0.48, 1.0, 0.32), 0.28 * smoothstep(0.56, 0.96, edgeMask));
+
+    canvasCol = mix(canvasCol, mix(canvasCol, ditherHue, 0.34 + 0.22 * ditherMask), dream);
+    canvasAlpha = max(canvasAlpha, dream * (0.28 + 0.2 * ditherMask));
   }
 
-  // Quiet outer vignette framing the typography without encroaching on center contrast.
-  float vigDist = length(vec2((uv.x - 0.5) * 1.35, (uv.y - 0.5) * 1.15));
-  float vignette = smoothstep(0.45, 1.28, vigDist);
-  vec3 vigTarget = mix(uBg * 0.52, uMid * 0.92, isLight);
-  chiaroscuro = mix(chiaroscuro, vigTarget, vignette * mix(0.42, 0.24, isLight));
+  // Soft poetic vignette framing so inner artwork glows from within.
+  float vig = smoothstep(1.38, 0.35, length(p * vec2(0.62, 0.78)));
+  canvasCol *= mix(0.76 + 0.24 * vig, 0.92 + 0.08 * vig, isLight);
 
-  // --- Pole B: Looking-Glass Dreamcore ---
-  // Double-exposure cobalt/indigo portal swirl confined primarily to outer margins.
-  vec2 portalCenter = vec2(0.06 * ptr.x, -0.05 * ptr.y + (scroll - 0.5) * 0.14);
-  vec2 q = p - portalCenter;
-  float r = length(q);
-  float ang = satan(q.y, q.x);
-  float swirlAngle = ang + 0.42 * r - uTime * 0.09 + scroll * 0.8;
-  vec2 swirled = rot2(0.32 * sin(uTime * 0.12) + r * 0.24) * q;
-  float portalNoise = fbm4(swirled * 1.85 + vec2(uTime * 0.04, -uTime * 0.03));
-  float echoNoise = fbm4(rot2(-0.55) * swirled * 1.45 + vec2(-uTime * 0.035, scroll * 0.5));
-  float portalRing = exp(-spow(abs(r - (0.92 + 0.08 * sin(uTime * 0.35))), 1.7) * 5.2);
+  // Subtle organic paper/film micro-grain.
+  float grain = (hash21(floor(uv * uRes)) - 0.5) * 0.015;
+  canvasCol = clamp(canvasCol + grain, 0.0, 1.0);
 
-  // Delicate iridescent prism caustics orbiting the outer margins.
-  float causticPhase = portalNoise * 1.4 + echoNoise * 0.9 + swirlAngle * 0.32 - uTime * 0.06;
-  vec3 prismSpectrum = 0.5 + 0.5 * cos(TAU * (causticPhase + vec3(0.0, 0.33, 0.67)));
-  vec3 iridescent = mix(uPrism, mix(uAccent, prismSpectrum, 0.45), 0.55);
-  float causticRibbon = smoothstep(0.08, 0.68, abs(sin(causticPhase * PI))) * (0.45 + 0.55 * portalRing);
+  float finalAlpha = uHasArt > 0.5
+    ? canvasAlpha
+    : clamp(mist * 0.22 * edgeMask + ladderGlow * 0.34 + halo * 0.58 + dream * 0.26, 0.0, 0.55);
 
-  vec3 dreamCol = mix(uBg, uMid, clamp(0.18 + 0.44 * (0.5 + 0.5 * portalNoise) * marginWeight, 0.0, 0.62));
-  float doubleExposure = smoothstep(-0.22, 0.46, echoNoise) * marginWeight;
-  dreamCol = mix(dreamCol, mix(uMid, uAccent, 0.42), doubleExposure * mix(0.28, 0.18, isLight));
-
-  float causticStrength = causticRibbon * marginWeight * mix(0.26, 0.16, isLight);
-  if (isLight < 0.5) {
-    dreamCol += iridescent * causticStrength;
-    dreamCol += uPrism * portalRing * marginWeight * 0.14;
-  } else {
-    dreamCol = mix(dreamCol, mix(uBg, iridescent, 0.48), clamp(causticStrength * 1.25, 0.0, 0.28));
-  }
-
-  // Faint stepped 6fps scan-shimmer in outer margins only so foreground copy remains crisp.
-  float stepTime = floor(uTime * 6.0) / 6.0;
-  float scanWave = 0.986 + 0.014 * cos(uv.y * uRes.y * 0.95 + stepTime * 3.14159);
-  dreamCol *= mix(1.0, scanWave, marginWeight * 0.85);
-
-  // Calm sanctuary clamp in the central reading corridor.
-  vec3 sanctuaryTarget = mix(uBg, mix(uBg, uMid, 0.16), 0.35);
-  dreamCol = mix(dreamCol, sanctuaryTarget, centerCalm * mix(0.76, 0.84, isLight));
-
-  // Blend Sacred Chiaroscuro and Looking-Glass Dreamcore smoothly.
-  vec3 color = mix(chiaroscuro, dreamCol, dream);
-
-  // Subtle filmic micro-grain to eliminate 8-bit gradient banding.
-  float grain = (hash21(floor(uv * uRes)) - 0.5) * 0.012;
-  color = clamp(color + grain, 0.0, 1.0);
-
-  fragColor = vec4(color, 1.0);
+  fragColor = vec4(canvasCol * finalAlpha, finalAlpha);
 }
 `;
 
@@ -313,12 +379,8 @@ void main() {
         break;
       }
     }
-    if (braceBalance > 0) {
-      errors.push("Unbalanced opening brace '{' in GLSL source.");
-    }
-    if (parenBalance > 0) {
-      errors.push("Unbalanced opening parenthesis '(' in GLSL source.");
-    }
+    if (braceBalance > 0) errors.push("Unbalanced opening brace '{' in GLSL source.");
+    if (parenBalance > 0) errors.push("Unbalanced opening parenthesis '(' in GLSL source.");
 
     if (!/\bvoid\s+main\s*\(\s*(?:void)?\s*\)/.test(cleaned)) {
       errors.push("Missing 'void main()' entry point in GLSL source.");
@@ -334,7 +396,9 @@ void main() {
       const openIdx = cleaned.indexOf("(", match.index);
       const firstArg = extractFirstArgument(cleaned, openIdx);
       if (!isSafePowBase(firstArg)) {
-        errors.push(`Potentially unsafe negative-base pow() argument: "${firstArg}". Use spow() or guard with max/abs/clamp.`);
+        errors.push(
+          `Potentially unsafe negative-base pow() argument: "${firstArg}". Use spow() or guard with max/abs/clamp.`,
+        );
       }
       match = powPattern.exec(cleaned);
     }
@@ -346,8 +410,31 @@ void main() {
   }
 
   /**
-   * Creates a PixiJS v8 full-viewport shader Mesh backed by pre-allocated Float32Array uniforms
-   * for zero per-frame heap allocations.
+   * Computes Dennis's non-locking polymetric breathing envelope [0, 1] and subtle heartbeat pulse [0, 1]:
+   * - 0.07 Hz Macro Oceanic Tide (asymmetric 40% inhale / 60% cathedral exhale)
+   * - 0.158 Hz Primary Resting Respiration (Tsukushi 76 BPM 2-bar breath)
+   * - 0.246 Hz Counterpoint Breath (Donnie Darko 118 BPM 2-bar breath)
+   * - 0.633 Hz Gentle Heartbeat Luminescence (never strobing)
+   */
+  export function computeLivingPulse(timeSec: number): {
+    readonly breath: number;
+    readonly pulse: number;
+  } {
+    const t = Number.isFinite(timeSec) ? timeSec : 0;
+    const tidePhase = t * 0.44; // ~0.07 Hz
+    const tide = 0.5 + 0.5 * Math.sin(tidePhase - 0.35 * Math.cos(tidePhase));
+    const rest = 0.5 + 0.5 * Math.sin(t * 0.993 - 0.28 * Math.cos(t * 0.993)); // 0.158 Hz
+    const counter = 0.5 + 0.5 * Math.sin(t * 1.546); // 0.246 Hz
+    const breath = Math.max(0, Math.min(1, tide * 0.45 + rest * 0.4 + counter * 0.15));
+
+    const beatCos = Math.max(0, Math.cos(Math.PI * t * 0.633));
+    const pulse = beatCos * beatCos * beatCos * beatCos * beatCos * beatCos;
+    return { breath, pulse };
+  }
+
+  /**
+   * Creates a PixiJS v8 full-viewport living painting shader Mesh backed by pre-allocated
+   * Float32Array uniforms for zero per-frame heap allocations.
    */
   export function createAtmosphereQuad(
     width: number,
@@ -384,6 +471,12 @@ void main() {
       uScroll: { value: 0, type: "f32" },
       uPointer: { value: uPointer, type: "vec2<f32>" },
       uDreamMix: { value: initialPalette.dreamcoreMix, type: "f32" },
+      uBreath: { value: 0.5, type: "f32" },
+      uPulse: { value: 0, type: "f32" },
+      uHasArt: { value: 0, type: "f32" },
+      uArtMix: { value: 0, type: "f32" },
+      uAspA: { value: 1.6, type: "f32" },
+      uAspB: { value: 1.6, type: "f32" },
       uBg: { value: uBg, type: "vec3<f32>" },
       uMid: { value: uMid, type: "vec3<f32>" },
       uAccent: { value: uAccent, type: "vec3<f32>" },
@@ -394,10 +487,12 @@ void main() {
       gl: {
         vertex: VERTEX_SOURCE,
         fragment: FRAGMENT_SOURCE,
-        name: "loska-atmosphere",
+        name: "loska-living-organism",
       },
       resources: {
         atmosphereUniforms: uniformGroup,
+        uArtTexA: Texture.WHITE.source,
+        uArtTexB: Texture.WHITE.source,
       },
     });
 
@@ -409,6 +504,9 @@ void main() {
     });
     mesh.scale.set(safeWidth, safeHeight);
 
+    let boundSrcA: TextureSource = Texture.WHITE.source;
+    let boundSrcB: TextureSource = Texture.WHITE.source;
+
     return {
       mesh,
       uniformGroup,
@@ -419,10 +517,29 @@ void main() {
         uRes[0] = w;
         uRes[1] = h;
       },
+      setArtTextures(texA: Texture | null, texB: Texture | null) {
+        const nextA = texA ? texA.source : Texture.WHITE.source;
+        const nextB = texB ? texB.source : nextA;
+        const res = shader.resources as Record<string, unknown>;
+        if (nextA !== boundSrcA) {
+          res.uArtTexA = nextA;
+          boundSrcA = nextA;
+        }
+        if (nextB !== boundSrcB) {
+          res.uArtTexB = nextB;
+          boundSrcB = nextB;
+        }
+      },
       update(params: AtmosphereUpdateParams) {
         uniformGroup.uniforms.uTime = params.time;
         uniformGroup.uniforms.uScroll = params.scroll;
         uniformGroup.uniforms.uDreamMix = params.dreamMix;
+        uniformGroup.uniforms.uBreath = params.breath;
+        uniformGroup.uniforms.uPulse = params.pulse;
+        if (typeof params.hasArt === "number") uniformGroup.uniforms.uHasArt = params.hasArt;
+        if (typeof params.artMix === "number") uniformGroup.uniforms.uArtMix = params.artMix;
+        if (typeof params.aspA === "number") uniformGroup.uniforms.uAspA = params.aspA;
+        if (typeof params.aspB === "number") uniformGroup.uniforms.uAspB = params.aspB;
         uPointer[0] = params.pointerX;
         uPointer[1] = params.pointerY;
         uBg[0] = params.bg[0];

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150">
+  <g fill="#faf2e6" stroke="#22182b" stroke-width="2.6" stroke-linejoin="round">
+    <polygon points="75,8 82,31 104,17 97,39 123,38 106,54 134,65 111,74 134,89 107,91 122,115 96,106 101,132 80,115 75,140 70,115 49,132 54,106 28,115 43,91 16,89 39,74 16,65 44,54 27,38 53,39 46,17 68,31"/>
+    <circle cx="75" cy="74" r="35"/>
+  </g>
+  <ellipse cx="63" cy="70" rx="5.5" ry="3.6" fill="#22182b"/>
+  <ellipse cx="87" cy="70" rx="5.5" ry="3.6" fill="#22182b"/>
+  <circle cx="61.5" cy="69" r="1.5" fill="#ffffff"/>
+  <circle cx="85.5" cy="69" r="1.5" fill="#ffffff"/>
+  <path d="M68 85 Q75 90 82 85" fill="none" stroke="#22182b" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M62 78 C58 87 58 93 62 96 C66 93 66 87 62 78 Z" fill="#e1261c" stroke="#22182b" stroke-width="1.8"/>
+  <path d="M88 78 C84 87 84 93 88 96 C92 93 92 87 88 78 Z" fill="#e1261c" stroke="#22182b" stroke-width="1.8"/>
+</svg>

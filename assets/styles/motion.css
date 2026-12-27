@@ -1,59 +1,106 @@
-/* GPU-composited motion & living canvas stage host */
-.stage-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(62% 48% at 78% 18%, var(--glow-primary), transparent 72%),
-    radial-gradient(54% 46% at 16% 84%, var(--glow-secondary), transparent 70%);
+/*
+ * Living, breathing, conscious organism rhythms (100% compositor-only: zero CSS custom properties
+ * inside @keyframes so Blink runs every animation off the main thread with zero UpdateLayoutTree).
+ * Tuned to Dennis's musical polymetric periods:
+ *   - Macro Oceanic Tide:        14.3s (0.07 Hz, 40% inhale / 60% cathedral exhale)
+ *   - Primary Resting Breath:     6.32s (0.158 Hz, Tsukushi 76 BPM 2-bar breath)
+ *   - Secondary Counterpoint:     4.07s (0.246 Hz, Donnie Darko 118 BPM 2-bar breath)
+ *   - Zero chaotic bouncing; pure vertical chest-rise, pulsing luminescence, and quiet poise.
+ */
+
+@keyframes breathe-vertical {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+  40% {
+    transform: translate3d(0, -3px, 0) scaleY(1.018);
+  }
 }
 
-.stage-host {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.9s ease;
+@keyframes breathe-plate {
+  0%,
+  100% {
+    transform: scale3d(1.002, 1.002, 1);
+  }
+  42% {
+    transform: scale3d(1.012, 1.022, 1);
+  }
 }
 
-.stage-host.is-ready {
-  opacity: 1;
+@keyframes pulse-aura {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale3d(1, 1, 1);
+  }
+  44% {
+    opacity: 1;
+    transform: scale3d(1.028, 1.028, 1);
+  }
 }
 
-.btn,
-.control-pill,
-.filter-btn,
-.curiosity-card,
-.pillar-card,
-.ladder-tile,
-.pilgrim-dot,
-.rail-marker,
-.skip-link {
-  transition:
-    transform 0.22s ease,
-    opacity 0.22s ease;
+@keyframes step-pulse {
+  0%,
+  100% {
+    transform: scale3d(1, 1, 1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale3d(1.04, 1.04, 1);
+    opacity: 1;
+  }
 }
 
-.curiosity-card:hover,
-.pillar-card:hover {
-  transform: translateY(-2px);
+@keyframes slow-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-.btn:active,
-.control-pill:active,
-.filter-btn:active {
-  transform: scale(0.98);
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
 }
 
-html[data-lens="dreamcore"] .pillar-card,
-html[data-lens="dreamcore"] .curiosity-card,
-html[data-lens="dreamcore"] .facts-panel,
-html[data-lens="dreamcore"] .ladder-shell {
-  box-shadow:
-    inset 0 0 0 1px var(--border-subtle),
-    var(--shadow-card);
+.breath-plate {
+  animation: breathe-plate 14.3s ease-in-out infinite;
+  transform-origin: center 54%;
+}
+
+/* Once the GPU WebGL2 stage is live, pause duplicate CSS backdrop scale layers */
+html[data-stage-live="true"] .breath-plate {
+  animation: none;
+}
+
+.charm-float {
+  animation: breathe-vertical 6.32s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.charm-pulse {
+  animation: pulse-aura 4.07s ease-in-out infinite;
+}
+
+.charm-stepped {
+  animation: step-pulse 1.5s steps(2, end) infinite;
+}
+
+.spiral-orbit {
+  animation: slow-orbit 68s linear infinite;
+}
+
+.cursor-blink {
+  animation: cursor-blink 1.2s steps(1, end) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -61,24 +108,18 @@ html[data-lens="dreamcore"] .ladder-shell {
     scroll-behavior: auto;
   }
 
-  .stage-host,
-  .btn,
-  .control-pill,
-  .filter-btn,
-  .curiosity-card,
-  .pillar-card,
-  .ladder-tile,
-  .pilgrim-dot,
-  .rail-marker,
-  .skip-link {
-    transition: none;
+  .breath-plate,
+  .charm-float,
+  .charm-pulse,
+  .charm-stepped,
+  .spiral-orbit,
+  .cursor-blink {
+    animation: none;
   }
 
-  .curiosity-card:hover,
-  .pillar-card:hover,
-  .btn:active,
-  .control-pill:active,
-  .filter-btn:active {
-    transform: none;
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }

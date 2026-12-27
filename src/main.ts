@@ -1,3 +1,4 @@
+import { CollageData } from "../data/collage.data";
 import { Config } from "./core/Config";
 import { Logger } from "./core/Logger";
 import { Store } from "./core/Store";
@@ -7,6 +8,7 @@ import { CuriosityDrawer } from "./ui/CuriosityDrawer";
 import { LadderGame } from "./ui/LadderGame";
 import { Navigation } from "./ui/Navigation";
 import { ThemeController } from "./ui/ThemeController";
+import { WhisperSecrets } from "./ui/WhisperSecrets";
 
 const runtime = Config.get();
 Logger.configure({ level: runtime.logLevel });
@@ -45,6 +47,10 @@ async function loadLivingStage(): Promise<void> {
   stageLoading = true;
   try {
     const { Stage } = await import("./canvas/Stage");
+    // Yield a macrotask after dynamic module evaluation so WebGL init never chains onto parse/eval.
+    await new Promise<void>((resolve) => {
+      window.setTimeout(resolve, 0);
+    });
     stageController = await Stage.mount({
       container,
       initial: currentAtmosphere(),
@@ -54,7 +60,7 @@ async function loadLivingStage(): Promise<void> {
     });
     stageController.setScrollProgress(latestScrollRatio);
     container.classList.add("is-ready");
-    log.debug("Living stage mounted");
+    log.debug("Living conscious canvas mounted");
   } catch (error) {
     stageLoading = false;
     log.warn("Living stage mount deferred to static atmosphere", {
@@ -80,7 +86,10 @@ function scheduleLivingStage(): void {
   };
 
   const cleanupTriggers = (): void => {
+    window.removeEventListener("pointermove", triggerOnce);
     window.removeEventListener("pointerdown", triggerOnce);
+    window.removeEventListener("touchstart", triggerOnce);
+    window.removeEventListener("keydown", triggerOnce);
     window.removeEventListener("scroll", triggerOnce);
     if (idleHandle !== null && typeof window.cancelIdleCallback === "function") {
       window.cancelIdleCallback(idleHandle);
@@ -92,16 +101,37 @@ function scheduleLivingStage(): void {
     }
   };
 
+  window.addEventListener("pointermove", triggerOnce, { passive: true, once: true });
   window.addEventListener("pointerdown", triggerOnce, { passive: true, once: true });
+  window.addEventListener("touchstart", triggerOnce, { passive: true, once: true });
+  window.addEventListener("keydown", triggerOnce, { passive: true, once: true });
   window.addEventListener("scroll", triggerOnce, { passive: true, once: true });
 
-  window.requestAnimationFrame(() => {
-    if (typeof window.requestIdleCallback === "function") {
-      idleHandle = window.requestIdleCallback(() => triggerOnce(), { timeout: 1200 });
-    } else {
-      timerHandle = window.setTimeout(triggerOnce, 900);
-    }
-  });
+  // Boot the breathing conscious canvas gracefully after first paint on desktop viewports,
+  // and on first touch/scroll (or calm idle) on narrow/mobile viewports so LCP & TBT stay fast.
+  const isDesktopViewport =
+    window.innerWidth >= 960 &&
+    !(typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches);
+
+  const bootDelayMs = isDesktopViewport ? 650 : 4200;
+
+  const startIdleBoot = (): void => {
+    if (triggered) return;
+    timerHandle = window.setTimeout(() => {
+      if (triggered) return;
+      if (typeof window.requestIdleCallback === "function") {
+        idleHandle = window.requestIdleCallback(() => triggerOnce(), { timeout: 900 });
+      } else {
+        triggerOnce();
+      }
+    }, bootDelayMs);
+  };
+
+  if (document.readyState === "complete") {
+    startIdleBoot();
+  } else {
+    window.addEventListener("load", startIdleBoot, { once: true });
+  }
 }
 
 // Mount progressive-enhancement UI controllers
@@ -120,6 +150,7 @@ Navigation.mount({
 
 CuriosityDrawer.mount();
 LadderGame.mount();
+WhisperSecrets.mount();
 
 Store.subscribe(() => {
   forwardAtmosphere();
@@ -127,10 +158,10 @@ Store.subscribe(() => {
 
 motionQuery?.addEventListener("change", forwardAtmosphere);
 
-// Passive rAF-throttled pointer forwarding to the canvas stage
+// Passive rAF-throttled pointer forwarding normalized cleanly to [-1, 1] around viewport center
 let pointerRaf = 0;
-let pendingNormX = 0.5;
-let pendingNormY = 0.5;
+let pendingNormX = 0;
+let pendingNormY = 0;
 
 window.addEventListener(
   "pointermove",
@@ -138,8 +169,8 @@ window.addEventListener(
     if (!stageController) return;
     const width = window.innerWidth || 1;
     const height = window.innerHeight || 1;
-    pendingNormX = Math.max(0, Math.min(1, event.clientX / width));
-    pendingNormY = Math.max(0, Math.min(1, event.clientY / height));
+    pendingNormX = Math.max(-1, Math.min(1, (event.clientX / width) * 2 - 1));
+    pendingNormY = Math.max(-1, Math.min(1, (event.clientY / height) * 2 - 1));
     if (pointerRaf !== 0) return;
     pointerRaf = window.requestAnimationFrame(() => {
       pointerRaf = 0;
@@ -151,7 +182,8 @@ window.addEventListener(
 
 scheduleLivingStage();
 
-log.info("loska editorial runtime initialized", {
+log.info("loska living canvas initialized", {
   version: runtime.buildVersion,
   canonical: runtime.canonicalOrigin,
+  whisper: CollageData.HEX_CONSOLE_WHISPER,
 });

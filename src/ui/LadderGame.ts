@@ -100,7 +100,7 @@ export namespace LadderGame {
 
     const doDescend = (): Ascent.State => {
       const next = Ascent.descendIntoDeep(state);
-      log.debug("Pilgrim descended into the deep");
+      log.debug("Pilgrim entered the deep");
       return commit(next);
     };
 
@@ -120,6 +120,27 @@ export namespace LadderGame {
       doReset();
     };
 
+    // Clicking directly on painted rungs along the organic spine lets visitors touch the art itself.
+    const tileHandlers = new Map<HTMLElement, () => void>();
+    for (const tileEl of tiles) {
+      const idx = Number.parseInt(tileEl.dataset.ladderTile ?? "-1", 10);
+      if (Number.isNaN(idx) || idx < 0) continue;
+      const handler = (): void => {
+        if (idx === 0) {
+          doDescend();
+        } else if (idx === LadderData.INITIAL_TILE_INDEX && state.reachedSummit) {
+          doReset();
+        } else if (idx > state.tileIndex) {
+          const delta = Math.max(1, Math.min(3, idx - state.tileIndex));
+          doStep(delta);
+        } else {
+          doStep();
+        }
+      };
+      tileHandlers.set(tileEl, handler);
+      tileEl.addEventListener("click", handler);
+    }
+
     stepBtn?.addEventListener("click", onStepClick);
     deepBtn?.addEventListener("click", onDeepClick);
     resetBtn?.addEventListener("click", onResetClick);
@@ -137,6 +158,10 @@ export namespace LadderGame {
         stepBtn?.removeEventListener("click", onStepClick);
         deepBtn?.removeEventListener("click", onDeepClick);
         resetBtn?.removeEventListener("click", onResetClick);
+        for (const [tileEl, handler] of tileHandlers.entries()) {
+          tileEl.removeEventListener("click", handler);
+        }
+        tileHandlers.clear();
       },
     };
   }

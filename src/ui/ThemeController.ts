@@ -94,7 +94,7 @@ export namespace ThemeController {
         btn.setAttribute("aria-label", themeCopy.ariaLabel);
         const iconEl = btn.querySelector<HTMLElement>(".theme-icon");
         const labelEl = btn.querySelector<HTMLElement>(".theme-label");
-        if (iconEl) iconEl.textContent = themeCopy.icon;
+        if (iconEl && iconEl.dataset.svgIcon !== "true") iconEl.textContent = themeCopy.icon;
         if (labelEl) labelEl.textContent = themeCopy.label;
       }
 

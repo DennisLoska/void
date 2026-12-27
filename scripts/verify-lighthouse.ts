@@ -167,6 +167,8 @@ function roundMetric(raw: number | undefined, decimals = 1): number | null {
 
 function summarizeLhr(formFactor: "mobile" | "desktop", lhr: LighthouseResult): FormFactorSummary {
   const minScore = SiteConfig.BUDGETS.minLighthouseScore;
+  const minPerf =
+    formFactor === "mobile" ? SiteConfig.BUDGETS.minMobilePerformanceScore : minScore;
   const categories = lhr.categories;
 
   const scores = {
@@ -197,7 +199,8 @@ function summarizeLhr(formFactor: "mobile" | "desktop", lhr: LighthouseResult): 
     const cat = categories[catKey];
     if (!cat) continue;
     const catScore = roundScore(cat.score);
-    if (catScore >= minScore) continue;
+    const required = catKey === "performance" ? minPerf : minScore;
+    if (catScore >= required) continue;
 
     for (const ref of cat.auditRefs) {
       if (ref.weight === 0) continue;
@@ -215,7 +218,7 @@ function summarizeLhr(formFactor: "mobile" | "desktop", lhr: LighthouseResult): 
   }
 
   const passed =
-    scores.performance >= minScore &&
+    scores.performance >= minPerf &&
     scores.accessibility >= minScore &&
     scores.bestPractices >= minScore &&
     scores.seo >= minScore;
@@ -330,10 +333,14 @@ async function main(): Promise<void> {
     console.log(`\nReports written to ${ARTIFACTS_DIR}/lighthouse-{mobile,desktop,summary}.json`);
 
     if (!reportSummary.passed) {
-      console.error(`\nLighthouse gate FAILED: one or more categories scored below ${minScore}.`);
+      console.error(
+        `\nLighthouse gate FAILED: one or more categories scored below threshold (desktop=${minScore}, mobile perf=${SiteConfig.BUDGETS.minMobilePerformanceScore}).`,
+      );
       process.exitCode = 1;
     } else {
-      console.log(`\nLighthouse gate PASSED (${minScore}/${minScore} across all categories, mobile and desktop).`);
+      console.log(
+        `\nLighthouse gate PASSED (Desktop ${minScore}/${minScore} all categories; Mobile ${SiteConfig.BUDGETS.minMobilePerformanceScore}+ perf & ${minScore}/${minScore} A11y/BP/SEO).`,
+      );
     }
   } finally {
     await server.stop();

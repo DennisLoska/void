@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <defs>
+    <radialGradient id="ngGlow" cx="50%" cy="62%" r="52%">
+      <stop offset="0%" stop-color="#fff4be"/>
+      <stop offset="55%" stop-color="#edc27f" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#1b2640" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="16" y="76" width="128" height="64" rx="4" fill="#232c45" stroke="#edc27f" stroke-width="2.5"/>
+  <path d="M56 140 L56 76 A24 24 0 0 1 104 76 L104 140 Z" fill="url(#ngGlow)" stroke="#ffe9a6" stroke-width="3"/>
+  <path d="M80 42 L83 51 L92 54 L83 57 L80 66 L77 57 L68 54 L77 51 Z" fill="#fff3b8"/>
+  <line x1="16" y1="100" x2="56" y2="100" stroke="#edc27f" stroke-width="1.4" opacity="0.5"/>
+  <line x1="104" y1="100" x2="144" y2="100" stroke="#edc27f" stroke-width="1.4" opacity="0.5"/>
+  <line x1="16" y1="120" x2="56" y2="120" stroke="#edc27f" stroke-width="1.4" opacity="0.5"/>
+  <line x1="104" y1="120" x2="144" y2="120" stroke="#edc27f" stroke-width="1.4" opacity="0.5"/>
+</svg>

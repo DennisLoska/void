@@ -29,6 +29,7 @@ interface CaptureSpec {
   readonly mobile: boolean;
   readonly deviceScaleFactor: number;
   readonly mode: "night" | "parchment" | "dreamcore";
+  readonly scrollToSelector?: string;
 }
 
 const CAPTURES: readonly CaptureSpec[] = [
@@ -103,6 +104,46 @@ const CAPTURES: readonly CaptureSpec[] = [
     mobile: false,
     deviceScaleFactor: 1,
     mode: "night",
+  },
+  {
+    filename: "desktop-act2-garden.png",
+    route: "/",
+    width: 1440,
+    height: 900,
+    mobile: false,
+    deviceScaleFactor: 1,
+    mode: "night",
+    scrollToSelector: "#origins",
+  },
+  {
+    filename: "desktop-act3-tarot.png",
+    route: "/",
+    width: 1440,
+    height: 900,
+    mobile: false,
+    deviceScaleFactor: 1,
+    mode: "night",
+    scrollToSelector: "#ethos",
+  },
+  {
+    filename: "desktop-act4-spine.png",
+    route: "/",
+    width: 1440,
+    height: 900,
+    mobile: false,
+    deviceScaleFactor: 1,
+    mode: "night",
+    scrollToSelector: "#ascent",
+  },
+  {
+    filename: "desktop-act5-curtain.png",
+    route: "/",
+    width: 1440,
+    height: 900,
+    mobile: false,
+    deviceScaleFactor: 1,
+    mode: "night",
+    scrollToSelector: "#worlds",
   },
 ];
 
@@ -415,6 +456,15 @@ async function main(): Promise<void> {
             if (lensBtn instanceof HTMLElement) lensBtn.click();
             else root.dataset.lens = "chiaroscuro";
           }
+        }
+
+        const scrollSel = ${JSON.stringify(spec.scrollToSelector ?? "")};
+        if (scrollSel) {
+          const target = document.querySelector(scrollSel);
+          if (target instanceof HTMLElement) {
+            target.scrollIntoView({ behavior: "instant", block: "start" });
+          }
+          await new Promise((r) => setTimeout(r, 250));
         }
 
         await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));

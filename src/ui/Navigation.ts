@@ -1,6 +1,7 @@
 import { SiteConfig } from "../../config/site.config";
 import { Logger } from "../core/Logger";
 import { Ascent } from "../domain/Ascent";
+import { ThemeController } from "./ThemeController";
 
 export namespace Navigation {
   export interface MountOptions {
@@ -49,44 +50,25 @@ export namespace Navigation {
     const railLabel = doc.querySelector<HTMLElement>("[data-rail-label]");
     const railMarker = doc.querySelector<HTMLElement>("[data-rail-marker]");
     const railClock = doc.querySelector<HTMLElement>("[data-rail-clock]");
-
-    const header = doc.querySelector<HTMLElement>(".site-header");
-    const navToggle = doc.querySelector<HTMLButtonElement>('[data-action="toggle-nav"]');
-    const navLinks = Array.from(doc.querySelectorAll<HTMLAnchorElement>(".site-nav a"));
+    const hudClock = doc.querySelector<HTMLElement>("[data-hud-clock]");
 
     let rafId = 0;
     let lastRatio = -1;
 
-    const closeNav = (): void => {
-      if (!header || !navToggle) return;
-      header.dataset.navOpen = "false";
-      navToggle.setAttribute("aria-expanded", "false");
-    };
-
-    const toggleNav = (): void => {
-      if (!header || !navToggle) return;
-      const isOpen = header.dataset.navOpen === "true";
-      const next = !isOpen;
-      header.dataset.navOpen = String(next);
-      navToggle.setAttribute("aria-expanded", String(next));
-    };
-
-    const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.key === "Escape" && header?.dataset.navOpen === "true") {
-        closeNav();
-        navToggle?.focus();
-      }
-    };
-
     const updateClock = (): void => {
-      if (!railClock) return;
-      railClock.textContent = `${formatBerlinTime()} BER`;
+      const hhmm = formatBerlinTime();
+      if (railClock) railClock.textContent = `${hhmm} BER`;
+      if (hudClock) hudClock.textContent = hhmm;
     };
 
     const updateScroll = (): void => {
       rafId = 0;
-      const docEl = doc.documentElement;
-      const ratio = computeScrollRatio(win.scrollY, docEl.scrollHeight, win.innerHeight);
+      const scrollY = win.scrollY;
+      // Avoid forcing synchronous full-document scrollHeight layout on Frame 1 at scrollY === 0.
+      const ratio =
+        scrollY <= 0
+          ? 0
+          : computeScrollRatio(scrollY, doc.documentElement.scrollHeight, win.innerHeight);
       if (ratio === lastRatio) return;
       lastRatio = ratio;
 
@@ -107,22 +89,27 @@ export namespace Navigation {
     };
 
     const onResize = (): void => {
-      if (win.innerWidth > 640 && header?.dataset.navOpen === "true") {
-        closeNav();
-      }
       scheduleScrollUpdate();
     };
 
-    navToggle?.addEventListener("click", toggleNav);
-    for (const link of navLinks) {
-      link.addEventListener("click", closeNav);
-    }
+    // Quiet Vim-motion easter egg: j/k drifts down/up the living painting, respecting reduced motion.
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (ThemeController.isEditableTarget(event.target)) return;
+      if (event.key !== "j" && event.key !== "k") return;
+      const prefersReduced =
+        typeof win.matchMedia === "function" &&
+        win.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const behavior: ScrollBehavior = prefersReduced ? "auto" : "smooth";
+      win.scrollBy({ top: event.key === "j" ? 180 : -180, behavior });
+    };
+
     doc.addEventListener("keydown", onKeyDown);
     win.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
     win.addEventListener("resize", onResize, { passive: true });
 
     updateClock();
-    updateScroll();
+    scheduleScrollUpdate();
 
     const clockIntervalMs = options.clockIntervalMs ?? 30_000;
     const clockTimer = win.setInterval(updateClock, clockIntervalMs);
@@ -140,10 +127,6 @@ export namespace Navigation {
           rafId = 0;
         }
         win.clearInterval(clockTimer);
-        navToggle?.removeEventListener("click", toggleNav);
-        for (const link of navLinks) {
-          link.removeEventListener("click", closeNav);
-        }
         doc.removeEventListener("keydown", onKeyDown);
         win.removeEventListener("scroll", scheduleScrollUpdate);
         win.removeEventListener("resize", onResize);

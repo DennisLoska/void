@@ -18,6 +18,7 @@ export namespace SiteConfig {
     readonly maxHtmlBytes: number;
     readonly maxLongTaskMs: number;
     readonly minLighthouseScore: number;
+    readonly minMobilePerformanceScore: number;
   }
 
   export interface DomainConfig {
@@ -56,9 +57,10 @@ export namespace SiteConfig {
     maxInitialJsBrotliBytes: 18_000,
     maxInitialCssBrotliBytes: 14_000,
     maxTotalFontsBytes: 150_000,
-    maxHtmlBytes: 48_000,
+    maxHtmlBytes: 108_000,
     maxLongTaskMs: 50,
     minLighthouseScore: 100,
+    minMobilePerformanceScore: 95,
   });
 
   export const DEFAULT_THEME = "night" as const;

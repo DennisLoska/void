@@ -23,7 +23,7 @@ function createFakeContainer(width = 1280, height = 720): HTMLElement {
 }
 
 describe("Shaders namespace", () => {
-  test("VERTEX_SOURCE and FRAGMENT_SOURCE pass GLSL validation and declare required uniforms", () => {
+  test("VERTEX_SOURCE and FRAGMENT_SOURCE pass GLSL validation and declare living-canvas uniforms", () => {
     const vertResult = Shaders.validateGlslSource(Shaders.VERTEX_SOURCE);
     expect(vertResult.valid).toBe(true);
     expect(vertResult.errors).toEqual([]);
@@ -38,6 +38,10 @@ describe("Shaders namespace", () => {
       "uScroll",
       "uPointer",
       "uDreamMix",
+      "uBreath",
+      "uPulse",
+      "uHasArt",
+      "uArtMix",
       "uBg",
       "uMid",
       "uAccent",
@@ -50,6 +54,16 @@ describe("Shaders namespace", () => {
     expect(Shaders.FRAGMENT_SOURCE).not.toMatch(/\buWeave\b/i);
     expect(Shaders.VERTEX_SOURCE.includes("\u2014")).toBe(false);
     expect(Shaders.FRAGMENT_SOURCE.includes("\u2014")).toBe(false);
+  });
+
+  test("computeLivingPulse returns smooth bounded polymetric breath and heartbeat values", () => {
+    for (const t of [0, 1.5, 4.2, 12.7, 99.9, Number.NaN]) {
+      const { breath, pulse } = Shaders.computeLivingPulse(t);
+      expect(breath).toBeGreaterThanOrEqual(0);
+      expect(breath).toBeLessThanOrEqual(1);
+      expect(pulse).toBeGreaterThanOrEqual(0);
+      expect(pulse).toBeLessThanOrEqual(1);
+    }
   });
 
   test("validateGlslSource rejects unbalanced braces, missing main, uWeave, and unsafe pow()", () => {
@@ -79,7 +93,7 @@ describe("Shaders namespace", () => {
     expect(safePow.valid).toBe(true);
   });
 
-  test("createAtmosphereQuad updates uniforms in place and resizes cleanly", () => {
+  test("createAtmosphereQuad updates living uniforms in place and resizes cleanly", () => {
     const prevDocument = globalThis.document;
     (globalThis as { document?: unknown }).document = {
       createElement() {
@@ -121,6 +135,10 @@ describe("Shaders namespace", () => {
         pointerX: 0.25,
         pointerY: -0.5,
         dreamMix: 1.0,
+        breath: 0.82,
+        pulse: 0.35,
+        hasArt: 0,
+        artMix: 0.5,
         bg: dreamPalette.bg,
         mid: dreamPalette.mid,
         accent: dreamPalette.accent,
@@ -131,6 +149,8 @@ describe("Shaders namespace", () => {
       expect(quad.uniformGroup.uniforms.uTime).toBe(3.5);
       expect(quad.uniformGroup.uniforms.uScroll).toBe(0.75);
       expect(quad.uniformGroup.uniforms.uDreamMix).toBe(1.0);
+      expect(quad.uniformGroup.uniforms.uBreath).toBeCloseTo(0.82, 5);
+      expect(quad.uniformGroup.uniforms.uPulse).toBeCloseTo(0.35, 5);
       expect(bgRef[2]).toBeCloseTo(dreamPalette.bg[2], 5);
 
       quad.destroy();
@@ -151,72 +171,84 @@ describe("Motifs namespace", () => {
     expect(Motifs.stepQuantize(Number.NaN, 6)).toBe(0);
   });
 
-  test("generateMoteLayout is deterministic via mulberry32 and keeps center reading sanctuary clear", () => {
-    const first = Motifs.generateMoteLayout(34, 4242);
-    const second = Motifs.generateMoteLayout(34, 4242);
+  test("computeBlinkScale and clampGazeOffset keep living eyes smooth and bounded", () => {
+    expect(Motifs.computeBlinkScale(0.13, 6.0, 0)).toBeLessThan(0.12);
+    expect(Motifs.computeBlinkScale(2.5, 6.0, 0)).toBe(1);
+    expect(Motifs.computeBlinkScale(Number.NaN, 6.0, 0)).toBe(1);
+
+    const clamped = Motifs.clampGazeOffset(2, 2, 4.2, 2.3);
+    expect(Math.hypot(clamped.x / 4.2, clamped.y / 2.3)).toBeLessThanOrEqual(1.0001);
+  });
+
+  test("generateMoteLayout spans full living canvas deterministically with mixed particle kinds", () => {
+    const first = Motifs.generateMoteLayout(96, 4242);
+    const second = Motifs.generateMoteLayout(96, 4242);
     expect(first).toEqual(second);
-    expect(first).toHaveLength(34);
+    expect(first).toHaveLength(96);
 
-    let leftCount = 0;
-    let rightCount = 0;
+    const kinds = new Set(first.map((m) => m.kind));
+    expect(kinds.has("firefly")).toBe(true);
+    expect(kinds.has("sparkle")).toBe(true);
+    expect(kinds.has("orb")).toBe(true);
+    expect(kinds.has("feather")).toBe(true);
+
+    const hasCenterMotes = first.some((m) => m.normX > 0.3 && m.normX < 0.7);
+    expect(hasCenterMotes).toBe(true);
     for (const mote of first) {
-      if (mote.side === "left") {
-        leftCount += 1;
-        expect(mote.normX).toBeLessThanOrEqual(Motifs.SANCTUARY_MIN_X);
-      } else {
-        rightCount += 1;
-        expect(mote.normX).toBeGreaterThanOrEqual(Motifs.SANCTUARY_MAX_X);
-      }
-      expect(mote.normY).toBeGreaterThanOrEqual(0.04);
-      expect(mote.normY).toBeLessThanOrEqual(0.96);
+      expect(mote.normX).toBeGreaterThanOrEqual(0.02);
+      expect(mote.normX).toBeLessThanOrEqual(0.98);
+      expect(mote.normY).toBeGreaterThanOrEqual(0.02);
+      expect(mote.normY).toBeLessThanOrEqual(0.98);
     }
-
-    expect(leftCount).toBe(17);
-    expect(rightCount).toBe(17);
   });
 
-  test("generateDreamcoreSeeds keeps sparkles and prism diamonds strictly in outer margins", () => {
+  test("generateDreamcoreSeeds builds rich full-canvas stepped motifs", () => {
     const seeds = Motifs.generateDreamcoreSeeds(999);
-    expect(seeds.length).toBeGreaterThanOrEqual(10);
+    expect(seeds.length).toBeGreaterThanOrEqual(20);
     for (const item of seeds) {
-      const outsideSanctuary =
-        item.normX <= Motifs.SANCTUARY_MIN_X || item.normX >= Motifs.SANCTUARY_MAX_X;
-      expect(outsideSanctuary).toBe(true);
+      expect(item.normX).toBeGreaterThanOrEqual(0.03);
+      expect(item.normX).toBeLessThanOrEqual(0.97);
     }
   });
 
-  test("createLayer pools motes and toggles dreamcore sublayer visibility cleanly", () => {
+  test("createLayer pools living motes, blinking eyes, pointer trail, and dreamcore sublayer", () => {
     const layer = Motifs.createLayer(1280, 720);
-    expect(layer.moteCount).toBeGreaterThanOrEqual(28);
-    expect(layer.moteCount).toBeLessThanOrEqual(40);
+    expect(layer.moteCount).toBe(Motifs.DEFAULT_MOTE_COUNT);
+    expect(layer.trailCapacity).toBe(Motifs.TRAIL_POOL_SIZE);
 
-    const chiaroscuroContainer = layer.container.children[0];
+    const ambientContainer = layer.container.children[0];
     const dreamcoreContainer = layer.container.children[1];
-    expect(chiaroscuroContainer).toBeDefined();
+    expect(ambientContainer).toBeDefined();
     expect(dreamcoreContainer).toBeDefined();
 
     layer.update(0.016, 0.5, 0.2, 0.1, -0.1, {
       starColor: 0xe6c47a,
       prismColor: 0x8df4ff,
       dreamcoreMix: 0,
+      breath: 0.65,
+      pulse: 0.2,
       isLightTheme: false,
     });
     expect(dreamcoreContainer?.visible).toBe(false);
 
-    layer.update(0.016, 0.5, 0.2, 0.1, -0.1, {
+    layer.update(0.016, 0.7, 0.3, 0.45, -0.35, {
       starColor: 0xf5b8fa,
       prismColor: 0x8ef7ff,
       dreamcoreMix: 1,
+      breath: 0.8,
+      pulse: 0.5,
       isLightTheme: false,
     });
     expect(dreamcoreContainer?.visible).toBe(true);
     expect(dreamcoreContainer?.alpha).toBeGreaterThan(0.5);
 
     layer.resize(640, 800);
-    layer.update(0.016, 0.5, 0.2, 0, 0, {
+    layer.update(0.016, 0.9, 0.4, 0, 0, {
       starColor: 0xd63c8b,
       prismColor: 0x4b74eb,
       dreamcoreMix: 0.85,
+      breath: 0.4,
+      pulse: 0.1,
       isLightTheme: true,
     });
     expect(dreamcoreContainer?.visible).toBe(true);
@@ -262,16 +294,21 @@ describe("Stage namespace lifecycle", () => {
     });
     expect(controller.getStats().paused).toBe(true);
 
-    // Switching reducedMotion off updates controller cleanly even in headless fallback.
     controller.setAtmosphere({
       theme: "night",
       lens: "dreamcore",
       reducedMotion: false,
     });
 
-    // Dispose must be clean and idempotent.
     controller.dispose();
     controller.dispose();
     expect(controller.getStats().paused).toBe(true);
+  });
+
+  test("shouldMarkStageLive requires hardware GPU, healthy context, and bound art texture", () => {
+    expect(Stage.shouldMarkStageLive(1, false, false)).toBe(true);
+    expect(Stage.shouldMarkStageLive(0, false, false)).toBe(false);
+    expect(Stage.shouldMarkStageLive(1, true, false)).toBe(false);
+    expect(Stage.shouldMarkStageLive(1, false, true)).toBe(false);
   });
 });

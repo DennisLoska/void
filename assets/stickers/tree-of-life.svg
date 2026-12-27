@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="164" height="176" viewBox="0 0 164 176">
+  <path d="M68 158 C74 134 74 106 72 86 L92 86 C90 106 90 134 96 158 Z" fill="#4f3524" stroke="#edc27f" stroke-width="2"/>
+  <ellipse cx="82" cy="66" rx="56" ry="44" fill="#143e3d" stroke="#edc27f" stroke-width="2.4"/>
+  <path d="M82 90 L82 44 M82 72 L52 54 M82 72 L112 54 M82 58 L62 40 M82 58 L102 40" stroke="#edc27f" stroke-width="2" stroke-linecap="round"/>
+  <!-- 1 golden summit fruit + 6 pomegranate fruits -->
+  <circle cx="82" cy="36" r="8.5" fill="#ffd970" stroke="#fff9df" stroke-width="1.8"/>
+  <circle cx="52" cy="54" r="6.5" fill="#d93848" stroke="#edc27f" stroke-width="1.4"/>
+  <circle cx="112" cy="54" r="6.5" fill="#d93848" stroke="#edc27f" stroke-width="1.4"/>
+  <circle cx="44" cy="76" r="6.2" fill="#d93848" stroke="#edc27f" stroke-width="1.4"/>
+  <circle cx="120" cy="76" r="6.2" fill="#d93848" stroke="#edc27f" stroke-width="1.4"/>
+  <circle cx="64" cy="82" r="6" fill="#d93848" stroke="#edc27f" stroke-width="1.4"/>
+  <circle cx="100" cy="82" r="6" fill="#d93848" stroke="#edc27f" stroke-width="1.4"/>
+  <circle cx="24" cy="24" r="8" fill="#ffe285" opacity="0.88"/>
+  <path d="M138 16 A10 10 0 1 0 148 30 A8 8 0 1 1 138 16 Z" fill="#f6eedb"/>
+</svg>

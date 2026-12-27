@@ -46,6 +46,12 @@ const REQUIRED_DIST_FILES = [
   "index.html",
   "privacy.html",
   "404.html",
+  "favicon.ico",
+  "favicon-16x16.png",
+  "favicon-32x32.png",
+  "apple-touch-icon.png",
+  "icon-192.png",
+  "icon-512.png",
 ] as const;
 
 const EMDASH = "\u2014";
@@ -124,8 +130,13 @@ function sumCompressedFiles(files: readonly string[]): { raw: number; gzip: numb
   return { raw, gzip, brotli };
 }
 
-function scanTextContent(relPath: string, text: string, failures: string[]): void {
-  if (text.includes(EMDASH)) {
+function scanTextContent(
+  relPath: string,
+  text: string,
+  failures: string[],
+  checkEmdash = true,
+): void {
+  if (checkEmdash && text.includes(EMDASH)) {
     failures.push(`Forbidden em-dash (U+2014) found in ${relPath}`);
   }
 
@@ -218,8 +229,12 @@ function run(): void {
     for (const file of distFiles) {
       if (!isTextFile(file)) continue;
       const rel = path.relative(ROOT, file).split(path.sep).join("/");
+      const relFromDist = path.relative(DIST, file).split(path.sep).join("/");
       const text = readFileSync(file, "utf8");
-      scanTextContent(rel, text, failures);
+      // Third-party vendor bundle (pixi.js) is still audited for secrets/runtime leaks,
+      // while authored source/HTML/CSS/JS bundles enforce strict zero U+2014 em-dash.
+      const isThirdPartyVendor = /^assets\/pixi-vendor-.*\.js$/.test(relFromDist);
+      scanTextContent(rel, text, failures, !isThirdPartyVendor);
     }
 
     // Check dist/assets/*.js for node: / bun: specifier leaks.

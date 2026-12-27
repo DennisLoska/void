@@ -2,12 +2,14 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { CuriositiesData } from "../../data/curiosities.data";
+import { WhispersData } from "../../data/whispers.data";
 import { Ascent } from "../../src/domain/Ascent";
 import { Atmosphere } from "../../src/domain/Atmosphere";
 import { CuriosityDrawer } from "../../src/ui/CuriosityDrawer";
 import { LadderGame } from "../../src/ui/LadderGame";
 import { Navigation } from "../../src/ui/Navigation";
 import { ThemeController } from "../../src/ui/ThemeController";
+import { WhisperSecrets } from "../../src/ui/WhisperSecrets";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 
@@ -48,6 +50,48 @@ describe("Navigation helpers", () => {
     expect(Navigation.computeScrollRatio(1500, 2000, 1000)).toBe(1);
     expect(Navigation.computeScrollRatio(-40, 2000, 1000)).toBe(0);
     expect(Navigation.computeScrollRatio(200, 800, 1000)).toBe(0);
+  });
+
+  test("j/k Vim scroll bindings respect prefers-reduced-motion", () => {
+    let reduced = false;
+    const scrollCalls: Array<{ top?: number; behavior?: ScrollBehavior }> = [];
+    const docListeners = new Map<string, (e: unknown) => void>();
+
+    const fakeWin = {
+      scrollY: 0,
+      innerHeight: 900,
+      matchMedia: () => ({ matches: reduced }),
+      scrollBy: (opts: { top?: number; behavior?: ScrollBehavior }) => {
+        scrollCalls.push(opts);
+      },
+      requestAnimationFrame: () => 1,
+      cancelAnimationFrame: () => {},
+      setInterval: () => 1,
+      clearInterval: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    };
+
+    const fakeDoc = {
+      defaultView: fakeWin,
+      documentElement: { scrollHeight: 4000 },
+      querySelector: () => null,
+      addEventListener: (type: string, fn: (e: unknown) => void) => docListeners.set(type, fn),
+      removeEventListener: (type: string) => docListeners.delete(type),
+    } as unknown as Document;
+
+    const ctrl = Navigation.mount({ root: fakeDoc });
+    const onKey = docListeners.get("keydown");
+    expect(onKey).toBeDefined();
+
+    onKey?.({ key: "j", altKey: false, ctrlKey: false, metaKey: false, target: null });
+    expect(scrollCalls[0]).toEqual({ top: 180, behavior: "smooth" });
+
+    reduced = true;
+    onKey?.({ key: "k", altKey: false, ctrlKey: false, metaKey: false, target: null });
+    expect(scrollCalls[1]).toEqual({ top: -180, behavior: "auto" });
+
+    ctrl.dispose();
   });
 });
 
@@ -129,13 +173,139 @@ describe("LadderGame helpers", () => {
   });
 });
 
+describe("WhispersData hidden painting charms", () => {
+  test("defines valid em-dash-free secret charms resolvable by id", () => {
+    expect(WhispersData.WHISPERS.length).toBeGreaterThanOrEqual(6);
+    for (const item of WhispersData.WHISPERS) {
+      expect(item.sticker.startsWith("/stickers/")).toBe(true);
+      expect(item.body.includes("\u2014")).toBe(false);
+      expect(WhispersData.findById(item.id)?.caption).toBe(item.caption);
+    }
+    expect(WhispersData.findById("nonexistent")).toBeUndefined();
+  });
+
+  test("WhisperSecrets.mount opens before live-region text mutation and restores focus before hiding", () => {
+    const events: string[] = [];
+    const attrs = new Map<string, string>([
+      ["aria-hidden", "true"],
+      ["inert", ""],
+    ]);
+    const classSet = new Set<string>();
+    const triggerListeners = new Map<string, () => void>();
+    const closeListeners = new Map<string, () => void>();
+    const docListeners = new Map<string, (e: unknown) => void>();
+
+    const triggerBtn = {
+      dataset: { whisperId: "portal-bunny" },
+      classList: {
+        contains: (c: string) => classSet.has(c),
+        toggle: (c: string, force?: boolean) => {
+          if (force) classSet.add(c);
+          else classSet.delete(c);
+        },
+      },
+      setAttribute: (k: string, v: string) => {
+        events.push(`trigger:${k}=${v}`);
+      },
+      focus: () => {
+        events.push("focus:trigger");
+        fakeDoc.activeElement = triggerBtn;
+      },
+      addEventListener: (t: string, fn: () => void) => triggerListeners.set(t, fn),
+      removeEventListener: (t: string) => triggerListeners.delete(t),
+    };
+
+    const closeBtn = {
+      tabIndex: -1,
+      addEventListener: (t: string, fn: () => void) => closeListeners.set(t, fn),
+      removeEventListener: (t: string) => closeListeners.delete(t),
+    };
+
+    const bodyEl = {
+      _text: "",
+      set textContent(v: string) {
+        this._text = v;
+        events.push(`body:set:${attrs.get("aria-hidden")}`);
+      },
+      get textContent() {
+        return this._text;
+      },
+    };
+
+    const drawer = {
+      dataset: { open: "false" },
+      setAttribute: (k: string, v: string) => {
+        attrs.set(k, v);
+        events.push(`drawer:set:${k}=${v}`);
+      },
+      removeAttribute: (k: string) => {
+        attrs.delete(k);
+        events.push(`drawer:rm:${k}`);
+      },
+      contains: (node: unknown) => node === closeBtn,
+    };
+
+    const fakeDoc: {
+      activeElement: unknown;
+      querySelectorAll: (sel: string) => unknown[];
+      querySelector: (sel: string) => unknown;
+      addEventListener: (t: string, fn: (e: unknown) => void) => void;
+      removeEventListener: (t: string) => void;
+    } = {
+      activeElement: triggerBtn,
+      querySelectorAll: (sel: string) => (sel === "[data-whisper-id]" ? [triggerBtn] : []),
+      querySelector: (sel: string) => {
+        if (sel === "[data-whisper-drawer]") return drawer;
+        if (sel === "[data-whisper-body]") return bodyEl;
+        if (sel === '[data-action="close-whisper"]') return closeBtn;
+        return null;
+      },
+      addEventListener: (t: string, fn: (e: unknown) => void) => docListeners.set(t, fn),
+      removeEventListener: (t: string) => docListeners.delete(t),
+    };
+
+    const ctrl = WhisperSecrets.mount({ root: fakeDoc as unknown as Document });
+
+    // Open via trigger click: drawer must unhide BEFORE body text mutates
+    triggerListeners.get("click")?.();
+    expect(ctrl.activeId()).toBe("portal-bunny");
+    expect(closeBtn.tabIndex).toBe(0);
+    expect(attrs.has("inert")).toBe(false);
+    expect(attrs.get("aria-hidden")).toBe("false");
+    expect(events.indexOf("drawer:set:aria-hidden=false")).toBeLessThan(
+      events.indexOf("body:set:false"),
+    );
+
+    // Simulate focus moved onto closeBtn, then click closeBtn: focus MUST leave BEFORE aria-hidden="true"
+    events.length = 0;
+    fakeDoc.activeElement = closeBtn;
+    closeListeners.get("click")?.();
+    expect(ctrl.activeId()).toBeNull();
+    expect(closeBtn.tabIndex).toBe(-1);
+    expect(attrs.get("aria-hidden")).toBe("true");
+    expect(attrs.has("inert")).toBe(true);
+    expect(events.indexOf("focus:trigger")).toBeLessThan(events.indexOf("drawer:set:aria-hidden=true"));
+
+    // Escape closes cleanly and restores focus before hiding
+    triggerListeners.get("click")?.();
+    events.length = 0;
+    fakeDoc.activeElement = closeBtn;
+    docListeners.get("keydown")?.({ key: "Escape" });
+    expect(ctrl.activeId()).toBeNull();
+    expect(events.indexOf("focus:trigger")).toBeLessThan(events.indexOf("drawer:set:aria-hidden=true"));
+
+    ctrl.dispose();
+  });
+});
+
 describe("Accessibility & design token contrast invariants", () => {
   test("body and secondary ink achieve strictly >= 7:1 contrast in all theme/lens combinations", () => {
     const palettes = [
-      { name: "night", bg: "#090d16", surface: "#0f1623", ink: "#f4ede0", secondary: "#c8c0b2" },
-      { name: "parchment", bg: "#faf6ee", surface: "#f2ebdd", ink: "#142225", secondary: "#3c4b4e" },
-      { name: "night+dreamcore", bg: "#0d0a3d", surface: "#131144", ink: "#f7f2ff", secondary: "#d5cef0" },
-      { name: "parchment+dreamcore", bg: "#f4effa", surface: "#eae2f5", ink: "#161238", secondary: "#37305e" },
+      { name: "night", bg: "#0c0e24", surface: "#111530", ink: "#f8f4ff", secondary: "#d8d3ec" },
+      { name: "parchment", bg: "#f3eff9", surface: "#faf7ff", ink: "#17122b", secondary: "#383056" },
+      { name: "night+dreamcore", bg: "#0f083b", surface: "#160f4a", ink: "#faf5ff", secondary: "#ded6f7" },
+      { name: "parchment+dreamcore", bg: "#f9eaf2", surface: "#fff7fc", ink: "#1a1033", secondary: "#3c2b5c" },
+      { name: "torn-paper", bg: "#f6f1e8", surface: "#fffdf9", ink: "#1a162b", secondary: "#3f3857" },
     ];
 
     for (const p of palettes) {
@@ -146,12 +316,13 @@ describe("Accessibility & design token contrast invariants", () => {
     }
   });
 
-  test("tokens.css declares all 4 self-hosted WOFF2 fonts with font-display: swap", () => {
+  test("tokens.css declares all 5 self-hosted expressive WOFF2 fonts with font-display: swap", () => {
     const tokensCss = readFileSync(path.join(ROOT, "assets/styles/tokens.css"), "utf8");
+    expect(tokensCss).toContain("/fonts/gaegu-normal-latin.woff2");
     expect(tokensCss).toContain("/fonts/cormorant-garamond-normal-latin.woff2");
     expect(tokensCss).toContain("/fonts/cormorant-garamond-italic-latin.woff2");
-    expect(tokensCss).toContain("/fonts/plus-jakarta-sans-latin.woff2");
+    expect(tokensCss).toContain("/fonts/silkscreen-normal-latin.woff2");
     expect(tokensCss).toContain("/fonts/space-mono-normal-latin.woff2");
-    expect(tokensCss.match(/font-display:\s*swap/g)?.length).toBe(4);
+    expect(tokensCss.match(/font-display:\s*swap/g)?.length).toBe(5);
   });
 });

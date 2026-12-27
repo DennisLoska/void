@@ -1,10 +1,24 @@
-/* Self-hosted SIL OFL font faces */
+/* Self-hosted SIL OFL expressive fonts (zero local() probes for fast first-frame layout) */
+@font-face {
+  font-family: "Gaegu";
+  src: url("/fonts/gaegu-normal-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  ascent-override: 96%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
 @font-face {
   font-family: "Cormorant Garamond";
   src: url("/fonts/cormorant-garamond-normal-latin.woff2") format("woff2");
   font-weight: 300 600;
   font-style: normal;
   font-display: swap;
+  ascent-override: 92%;
+  descent-override: 26%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -13,14 +27,20 @@
   font-weight: 300 600;
   font-style: italic;
   font-display: swap;
+  ascent-override: 92%;
+  descent-override: 26%;
+  line-gap-override: 0%;
 }
 
 @font-face {
-  font-family: "Plus Jakarta Sans";
-  src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
-  font-weight: 200 800;
+  font-family: "Silkscreen";
+  src: url("/fonts/silkscreen-normal-latin.woff2") format("woff2");
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -29,133 +49,164 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+  ascent-override: 100%;
+  descent-override: 32%;
+  line-gap-override: 0%;
 }
 
-/* Metric-matched fallbacks to prevent font-swap CLS */
+/* Metric-matched fallback fonts to prevent Cumulative Layout Shift during font swap */
 @font-face {
-  font-family: "Cormorant Fallback";
-  src: local("Georgia"), local("Times New Roman"), local("DejaVu Serif");
-  size-adjust: 92%;
+  font-family: "Gaegu Fallback";
+  src: local("Arial"), local("DejaVu Sans"), local("Liberation Sans");
+  size-adjust: 99%;
   ascent-override: 96%;
   descent-override: 26%;
   line-gap-override: 0%;
 }
 
 @font-face {
-  font-family: "Jakarta Fallback";
-  src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans"), local("DejaVu Sans");
-  size-adjust: 101%;
-  ascent-override: 97%;
-  descent-override: 25%;
+  font-family: "Cormorant Fallback";
+  src: local("Georgia"), local("DejaVu Serif"), local("Liberation Serif");
+  size-adjust: 97.5%;
+  ascent-override: 92%;
+  descent-override: 26%;
   line-gap-override: 0%;
 }
 
-/* Default theme: Night Chiaroscuro */
+@font-face {
+  font-family: "Silkscreen Fallback";
+  src: local("DejaVu Sans Mono"), local("Liberation Mono"), local("Courier New");
+  size-adjust: 110.8%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Space Mono Fallback";
+  src: local("DejaVu Sans Mono"), local("Liberation Mono"), local("Courier New");
+  size-adjust: 102%;
+  ascent-override: 100%;
+  descent-override: 32%;
+  line-gap-override: 0%;
+}
+
+/* Default theme: Void-Vision Cobalt Twilight */
 :root,
 html[data-theme="night"] {
-  --font-display: "Cormorant Garamond", "Cormorant Fallback", Georgia, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", "Jakarta Fallback", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-hand: "Gaegu", "Gaegu Fallback", sans-serif;
+  --font-display: "Cormorant Garamond", "Cormorant Fallback", serif;
+  --font-pixel: "Silkscreen", "Silkscreen Fallback", monospace;
+  --font-mono: "Space Mono", "Space Mono Fallback", monospace;
+  --font-sans: "Gaegu", "Gaegu Fallback", sans-serif;
 
-  --bg: #090d16;
-  --bg-bar: rgba(9, 13, 22, 0.84);
-  --surface: #0f1623;
-  --surface-elevated: #151f31;
-  --ink: #f4ede0;
-  --ink-secondary: #c8c0b2;
-  --accent: #e6c47a;
-  --accent-text: #e6c47a;
-  --accent-ink: #090d16;
-  --accent-prism: #8df4ff;
-  --border: rgba(230, 196, 122, 0.18);
-  --border-strong: rgba(230, 196, 122, 0.44);
-  --border-subtle: rgba(244, 237, 224, 0.1);
-  --focus-ring: #e6c47a;
-  --glow-primary: rgba(230, 196, 122, 0.14);
-  --glow-secondary: rgba(74, 120, 190, 0.14);
-  --badge-snake-bg: rgba(214, 114, 114, 0.16);
-  --badge-snake-ink: #f7b8b8;
-  --badge-ladder-bg: rgba(230, 196, 122, 0.18);
-  --badge-ladder-ink: #f2d79a;
-  --shadow-card: 0 18px 40px -28px rgba(0, 0, 0, 0.75);
+  --bg: #0c0e24;
+  --bg-deep: #070818;
+  --surface: rgba(15, 19, 44, 0.84);
+  --surface-solid: #111530;
+  --paper-bg: #f6f1e8;
+  --paper-ink: #1a162b;
+  --paper-secondary: #3f3857;
+  --ink: #f8f4ff;
+  --ink-secondary: #d8d3ec;
+  --accent: #ffe094;
+  --accent-text: #ffe094;
+  --accent-ink: #0c0e24;
+  --accent-prism: #8ef7ff;
+  --accent-rose: #f8b4ec;
+  --accent-crimson: #e03a48;
+  --border: rgba(248, 244, 255, 0.24);
+  --border-strong: rgba(142, 247, 255, 0.56);
+  --border-subtle: rgba(248, 244, 255, 0.12);
+  --focus-ring: #8ef7ff;
+  --veil-scrim: rgba(9, 11, 29, 0.72);
+  --veil-scrim-strong: rgba(8, 10, 26, 0.86);
+  --afk-bg: rgba(255, 192, 234, 0.92);
+  --afk-ink: #1e1238;
+  --badge-snake-bg: rgba(224, 58, 72, 0.22);
+  --badge-snake-ink: #ffc2c9;
+  --badge-ladder-bg: rgba(255, 224, 148, 0.22);
+  --badge-ladder-ink: #ffebb8;
+  --shadow-scrap: 0 18px 42px -18px rgba(4, 4, 18, 0.78);
+  --shadow-tarot: 0 24px 54px -20px rgba(4, 4, 18, 0.86);
 
-  --container-max: 72rem;
-  --gutter: clamp(1rem, 3.5vw, 2.5rem);
+  --container-max: 76rem;
+  --gutter: clamp(1rem, 3.2vw, 2.4rem);
   --radius-sm: 4px;
-  --radius-md: 8px;
+  --radius-md: 12px;
   --radius-pill: 999px;
 }
 
-/* Light theme: Warm Antique Parchment */
+/* Light theme: Angelcore Pearl & Toned Paper Zine */
 html[data-theme="parchment"] {
-  --bg: #faf6ee;
-  --bg-bar: rgba(250, 246, 238, 0.88);
-  --surface: #f2ebdd;
-  --surface-elevated: #e8dec9;
-  --ink: #142225;
-  --ink-secondary: #3c4b4e;
-  --accent: #865414;
-  --accent-text: #6f430b;
-  --accent-ink: #faf6ee;
-  --accent-prism: #245b73;
-  --border: rgba(20, 34, 37, 0.14);
-  --border-strong: rgba(134, 84, 20, 0.48);
-  --border-subtle: rgba(20, 34, 37, 0.08);
-  --focus-ring: #865414;
-  --glow-primary: rgba(134, 84, 20, 0.1);
-  --glow-secondary: rgba(48, 99, 124, 0.09);
-  --badge-snake-bg: rgba(153, 43, 43, 0.12);
-  --badge-snake-ink: #7a1c1c;
-  --badge-ladder-bg: rgba(134, 84, 20, 0.14);
-  --badge-ladder-ink: #633c09;
-  --shadow-card: 0 18px 36px -28px rgba(20, 34, 37, 0.22);
+  --bg: #f3eff9;
+  --bg-deep: #e7e1f4;
+  --surface: rgba(250, 247, 255, 0.88);
+  --surface-solid: #faf7ff;
+  --paper-bg: #fffdf9;
+  --paper-ink: #19142b;
+  --paper-secondary: #3f3857;
+  --ink: #17122b;
+  --ink-secondary: #383056;
+  --accent: #6c38a8;
+  --accent-text: #56258e;
+  --accent-ink: #faf7ff;
+  --accent-prism: #1c5f80;
+  --accent-rose: #a3266d;
+  --accent-crimson: #b81d2b;
+  --border: rgba(23, 18, 43, 0.2);
+  --border-strong: rgba(108, 56, 168, 0.55);
+  --border-subtle: rgba(23, 18, 43, 0.1);
+  --focus-ring: #6c38a8;
+  --veil-scrim: rgba(246, 242, 252, 0.82);
+  --veil-scrim-strong: rgba(248, 245, 255, 0.92);
+  --afk-bg: rgba(255, 228, 246, 0.95);
+  --afk-ink: #1c1136;
+  --badge-snake-bg: rgba(184, 29, 43, 0.14);
+  --badge-snake-ink: #7d111c;
+  --badge-ladder-bg: rgba(108, 56, 168, 0.14);
+  --badge-ladder-ink: #461c78;
+  --shadow-scrap: 0 18px 38px -18px rgba(32, 22, 64, 0.28);
+  --shadow-tarot: 0 22px 48px -18px rgba(32, 22, 64, 0.34);
 }
 
-/* Looking-Glass Dreamcore lens overlay on Night */
+/* Hyper-Dream / Acid-Bayer Dreamcore Lens on Night */
 html[data-lens="dreamcore"],
 html[data-theme="night"][data-lens="dreamcore"] {
-  --bg: #0d0a3d;
-  --bg-bar: rgba(13, 10, 61, 0.86);
-  --surface: #131144;
-  --surface-elevated: #1b185c;
-  --ink: #f7f2ff;
-  --ink-secondary: #d5cef0;
+  --bg: #0f083b;
+  --bg-deep: #090426;
+  --surface: rgba(20, 14, 68, 0.86);
+  --surface-solid: #160f4a;
+  --ink: #faf5ff;
+  --ink-secondary: #ded6f7;
   --accent: #8ef7ff;
   --accent-text: #8ef7ff;
-  --accent-ink: #0d0a3d;
+  --accent-ink: #0f083b;
   --accent-prism: #f5b8fa;
-  --border: rgba(142, 247, 255, 0.24);
-  --border-strong: rgba(245, 184, 250, 0.56);
-  --border-subtle: rgba(245, 184, 250, 0.14);
+  --accent-rose: #79ff4a;
+  --border: rgba(142, 247, 255, 0.32);
+  --border-strong: rgba(245, 184, 250, 0.65);
   --focus-ring: #8ef7ff;
-  --glow-primary: rgba(142, 247, 255, 0.16);
-  --glow-secondary: rgba(245, 184, 250, 0.18);
-  --badge-snake-bg: rgba(245, 184, 250, 0.18);
-  --badge-snake-ink: #f9cdfc;
-  --badge-ladder-bg: rgba(142, 247, 255, 0.18);
-  --badge-ladder-ink: #b2faff;
+  --veil-scrim: rgba(15, 8, 59, 0.72);
+  --veil-scrim-strong: rgba(13, 6, 52, 0.86);
 }
 
-/* Looking-Glass Dreamcore lens overlay on Parchment */
+/* Hyper-Dream / Pastel Insomnia Lens on Parchment */
 html[data-theme="parchment"][data-lens="dreamcore"] {
-  --bg: #f4effa;
-  --bg-bar: rgba(244, 239, 250, 0.9);
-  --surface: #eae2f5;
-  --surface-elevated: #dfd4ee;
-  --ink: #161238;
-  --ink-secondary: #37305e;
-  --accent: #5e239d;
-  --accent-text: #4f1c86;
-  --accent-ink: #faf6ff;
-  --accent-prism: #9d1780;
-  --border: rgba(94, 35, 157, 0.22);
-  --border-strong: rgba(157, 23, 128, 0.48);
-  --border-subtle: rgba(22, 18, 56, 0.1);
-  --focus-ring: #5e239d;
-  --glow-primary: rgba(142, 247, 255, 0.24);
-  --glow-secondary: rgba(245, 184, 250, 0.24);
-  --badge-snake-bg: rgba(157, 23, 128, 0.12);
-  --badge-snake-ink: #76115f;
-  --badge-ladder-bg: rgba(94, 35, 157, 0.14);
-  --badge-ladder-ink: #471879;
+  --bg: #f9eaf2;
+  --bg-deep: #f4d8e8;
+  --surface: rgba(255, 247, 252, 0.9);
+  --surface-solid: #fff7fc;
+  --ink: #1a1033;
+  --ink-secondary: #3c2b5c;
+  --accent: #9c1a6e;
+  --accent-text: #7d1258;
+  --accent-ink: #fff7fc;
+  --accent-prism: #1f5c8f;
+  --accent-rose: #c7206c;
+  --border: rgba(156, 26, 110, 0.26);
+  --border-strong: rgba(156, 26, 110, 0.58);
+  --focus-ring: #9c1a6e;
+  --veil-scrim: rgba(252, 241, 248, 0.84);
+  --veil-scrim-strong: rgba(255, 246, 252, 0.92);
 }

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160">
+  <defs>
+    <radialGradient id="seIris" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#191042"/>
+      <stop offset="48%" stop-color="#7ef2ff"/>
+      <stop offset="82%" stop-color="#f5b8fa"/>
+      <stop offset="100%" stop-color="#2a1b54"/>
+    </radialGradient>
+  </defs>
+  <g fill="#f7f2ff" fill-opacity="0.18" stroke="#f7f2ff" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M98 76 C70 50 38 26 14 26 C26 48 44 68 78 80 Z"/>
+    <path d="M92 84 C58 76 26 78 8 92 C32 98 62 96 86 89 Z"/>
+    <path d="M100 94 C72 110 48 130 34 148 C58 140 82 122 104 102 Z"/>
+    <path d="M142 76 C170 50 202 26 226 26 C214 48 196 68 162 80 Z"/>
+    <path d="M148 84 C182 76 214 78 232 92 C208 98 178 96 154 89 Z"/>
+    <path d="M140 94 C168 110 192 130 206 148 C182 140 158 122 136 102 Z"/>
+  </g>
+  <ellipse cx="120" cy="24" rx="22" ry="6" fill="none" stroke="#ffe787" stroke-width="2"/>
+  <path d="M72 80 Q120 42 168 80 Q120 118 72 80 Z" fill="#faf4ff" stroke="#1e1342" stroke-width="3"/>
+  <circle cx="120" cy="80" r="20" fill="url(#seIris)" stroke="#1e1342" stroke-width="2.2"/>
+  <circle cx="120" cy="80" r="8.5" fill="#130a30"/>
+  <path d="M120 71 L122 78 L129 80 L122 82 L120 89 L118 82 L111 80 L118 78 Z" fill="#ffffff"/>
+</svg>

@@ -18,8 +18,8 @@ export namespace CloudflareConfig {
 
   export function buildHeaders(inlineScriptHash?: string): string {
     const scriptSrc = inlineScriptHash
-      ? `'self' '${inlineScriptHash}' 'unsafe-eval'`
-      : "'self' 'unsafe-inline' 'unsafe-eval'";
+      ? `'self' '${inlineScriptHash}'`
+      : "'self' 'unsafe-inline'";
 
     const csp = [
       "default-src 'self'",
@@ -49,6 +49,12 @@ export namespace CloudflareConfig {
       "  Cache-Control: public, max-age=31536000, immutable",
       "",
       "/fonts/*",
+      "  Cache-Control: public, max-age=31536000, immutable",
+      "",
+      "/paintings/*",
+      "  Cache-Control: public, max-age=31536000, immutable",
+      "",
+      "/stickers/*",
       "  Cache-Control: public, max-age=31536000, immutable",
       "",
       "/icons/*",

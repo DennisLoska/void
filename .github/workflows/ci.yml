@@ -111,17 +111,7 @@ jobs:
         run: bun run build
 
       - name: Verify Lighthouse 100/100/100/100
-        run: |
-          if [ -f scripts/verify-lighthouse.ts ]; then
-            bun run verify:lighthouse
-          else
-            echo "Lighthouse script pending Issue #5"
-          fi
+        run: bun run verify:lighthouse
 
       - name: Verify Chrome DevTools flame graph & frame budgets
-        run: |
-          if [ -f scripts/verify-flamegraph.ts ]; then
-            bun run verify:flamegraph
-          else
-            echo "Flame graph script pending Issue #5"
-          fi
+        run: bun run verify:flamegraph

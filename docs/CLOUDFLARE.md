@@ -64,6 +64,34 @@ curl -I https://www.dennisloska.com/
 curl -I https://www.loska.dev/
 ```
 
+## 3.5. Zone Security, DDoS & Performance Hardening (`cf` CLI)
+
+Cloudflare's unmetered L3/L4/L7 DDoS protection, `brotli: on`, `http3: on`, `tls_1_3: on`, `rocket_loader: off`, and `universal_ssl: enabled` are active by default on both `dennisloska.com` and `loska.dev`. Before going live, harden the weak Cloudflare default zone settings discovered during the audit:
+
+```bash
+for z in dennisloska.com loska.dev; do
+  # Critical: disable Scrape Shield email obfuscation so Cloudflare does not inject
+  # /cdn-cgi/scripts/.../email-decode.min.js (which conflicts with strict CSP).
+  cf zones settings edit email_obfuscation -z "$z" --value off
+
+  # Transport & TLS hardening
+  cf zones settings edit always_use_https -z "$z" --value on
+  cf zones settings edit ssl -z "$z" --value strict
+  cf zones settings edit min_tls_version -z "$z" --value 1.2
+  cf zones settings edit early_hints -z "$z" --value on
+done
+```
+
+Additional one-time dashboard hardening for both zones:
+
+1. **HSTS (`SSL/TLS -> Edge Certificates -> HTTP Strict Transport Security`):** Enable with `max_age: 31536000` (12 months), `includeSubDomains: true`, `nosniff: true` (enable `preload` after verifying HTTPS across all subdomains).
+2. **DNSSEC (`DNS -> Settings -> DNSSEC`):** Enable DNSSEC on both zones.
+3. **Prevent `*.pages.dev` duplicate indexing:** Add a Cloudflare Response Header Transform Rule (`http.host ends_with ".pages.dev"` -> set `X-Robots-Tag: noindex`) or gate preview deployments behind Cloudflare Access.
+4. **Anti-spoofing DNS records (only if you do not send email from these domains):**
+   - `@ TXT "v=spf1 -all"`
+   - `_dmarc TXT "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s;"`
+5. **Bot Fight Mode:** Keep **off** for this static site. Automatic DDoS protection stays active regardless, while leaving Bot Fight Mode off avoids accidentally blocking `/llms.txt` readers, link preview unfurlers, and lightweight clients.
+
 ## 4. Registering the `flux` Self-Hosted GitHub Runner
 
 To run CI and headless Chromium verification gates on `flux`:
