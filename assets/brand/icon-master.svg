@@ -1,25 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Dennis Loska nocturnal star and eclipse ring emblem">
   <defs>
-    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#2c3152"/>
-      <stop offset="56%" stop-color="#191d38"/>
-      <stop offset="100%" stop-color="#0b1024"/>
-    </linearGradient>
-    <linearGradient id="archGold" x1="16%" y1="0%" x2="84%" y2="100%">
-      <stop offset="0%" stop-color="#f7df9c"/>
-      <stop offset="50%" stop-color="#edc27f"/>
-      <stop offset="100%" stop-color="#b58336"/>
-    </linearGradient>
-    <radialGradient id="sunCore" cx="50%" cy="50%" r="55%">
-      <stop offset="0%" stop-color="#fff4c8"/>
-      <stop offset="58%" stop-color="#edc27f"/>
-      <stop offset="100%" stop-color="#c48f3a"/>
+    <radialGradient id="voidBg" cx="50%" cy="48%" r="54%">
+      <stop offset="0%" stop-color="#312052"/>
+      <stop offset="48%" stop-color="#141430"/>
+      <stop offset="100%" stop-color="#070816"/>
     </radialGradient>
+    <linearGradient id="ringSilver" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#f7f9ff"/>
+      <stop offset="55%" stop-color="#d7deee"/>
+      <stop offset="100%" stop-color="#a6b0cc"/>
+    </linearGradient>
+    <linearGradient id="starGold" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#fff8e6"/>
+      <stop offset="48%" stop-color="#f3dca8"/>
+      <stop offset="100%" stop-color="#c6a56b"/>
+    </linearGradient>
   </defs>
-  <rect x="4" y="4" width="504" height="504" rx="108" fill="url(#skyGrad)" stroke="#edc27f" stroke-opacity="0.48" stroke-width="8"/>
-  <rect x="4" y="340" width="504" height="168" rx="0" fill="#0d132b" opacity="0.72"/>
-  <path d="M138 352V208C138 142 190 92 256 92C322 92 374 142 374 208V352H330V208C330 166 297 134 256 134C215 134 182 166 182 208V352Z" fill="#2d3354" stroke="url(#archGold)" stroke-width="6"/>
-  <path d="M252 154A22 22 0 1 0 272 184A18 18 0 1 1 252 154Z" fill="#fff4c8"/>
-  <path d="M256 202L268 244L310 226L282 260L320 282L276 286L284 328L256 296L228 328L236 286L192 282L230 260L202 226L244 244Z" fill="url(#sunCore)"/>
-  <path d="M188 378H324M206 404H306M222 430H290M238 456H274" stroke="url(#sunCore)" stroke-width="11" stroke-linecap="round"/>
+  <rect width="512" height="512" rx="108" fill="url(#voidBg)"/>
+  <circle cx="256" cy="248" r="126" fill="none" stroke="url(#ringSilver)" stroke-width="15" stroke-opacity="0.9"/>
+  <circle cx="258" cy="248" r="124" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.45"/>
+  <path d="M256 44L269 229L366 248L269 267L256 434L243 267L146 248L243 229Z" fill="url(#starGold)"/>
+  <circle cx="256" cy="248" r="12" fill="#fffdf5"/>
+  <line x1="156" y1="460" x2="356" y2="460" stroke="#e9d29f" stroke-opacity="0.72" stroke-width="5" stroke-linecap="round"/>
 </svg>

@@ -1,9 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Dennis Loska portal emblem">
-  <rect width="64" height="64" rx="14" fill="#181c36"/>
-  <rect x="2.5" y="2.5" width="59" height="59" rx="12" fill="none" stroke="#edc27f" stroke-opacity="0.42" stroke-width="1.4"/>
-  <path d="M18 46V27C18 19 24.2 13 32 13C39.8 13 46 19 46 27V46H40V27C40 22.4 36.4 18.8 32 18.8C27.6 18.8 24 22.4 24 27V46Z" fill="#2c3356" stroke="#edc27f" stroke-opacity="0.55" stroke-width="1.2"/>
-  <path d="M31.5 22A3.6 3.6 0 1 0 34.4 26.8A2.8 2.8 0 1 1 31.5 22Z" fill="#f7e3a1"/>
-  <path d="M32 28L33.8 33.4L39.5 34.2L34.6 37L36.2 42.4L32 39L27.8 42.4L29.4 37L24.5 34.2L30.2 33.4Z" fill="#edc27f"/>
-  <path d="M10 46H54" stroke="#64cf96" stroke-opacity="0.45" stroke-width="1.2"/>
-  <path d="M25 50H39M27 54H37M29 58H35" stroke="#f7e3a1" stroke-width="1.8" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Dennis Loska nocturnal star emblem">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#2c1e4a"/>
+      <stop offset="55%" stop-color="#11122b"/>
+      <stop offset="100%" stop-color="#070816"/>
+    </radialGradient>
+    <linearGradient id="s" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff8e1"/>
+      <stop offset="50%" stop-color="#f3d9a4"/>
+      <stop offset="100%" stop-color="#c9a86a"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#g)"/>
+  <circle cx="32" cy="31" r="15.5" fill="none" stroke="#e6eaf5" stroke-opacity="0.88" stroke-width="2.1"/>
+  <path d="M32 6L33.9 28.6L46 31L33.9 33.4L32 54L30.1 33.4L18 31L30.1 28.6Z" fill="url(#s)"/>
+  <line x1="20" y1="57.5" x2="44" y2="57.5" stroke="#e8cf9a" stroke-opacity="0.72" stroke-width="1.2" stroke-linecap="round"/>
 </svg>

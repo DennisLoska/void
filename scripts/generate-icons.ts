@@ -16,7 +16,7 @@ const ROOT = resolve(import.meta.dirname, "..");
 const DEFAULT_BRAND_DIR = join(ROOT, "assets", "brand");
 const DEFAULT_MASTER_PNG = join(DEFAULT_BRAND_DIR, "icon-master.png");
 const DEFAULT_MASTER_SVG = join(DEFAULT_BRAND_DIR, "icon-master.svg");
-const DEFAULT_PREVIEW_PATH = join(ROOT, "docs", "media", "loska-icon-preview.png");
+const DEFAULT_PREVIEW_PATH = join(ROOT, "artifacts", "loska-icon-preview.png");
 
 const RSVG_CONVERT = "/usr/bin/rsvg-convert";
 const MAGICK = "/usr/bin/magick";
@@ -372,16 +372,17 @@ export function generateBrandIcons(
 }
 
 if (import.meta.main) {
+  const includePreview = process.argv.includes("--preview");
   const report = generateBrandIcons(DEFAULT_BRAND_DIR, {
     masterPngPath: DEFAULT_MASTER_PNG,
     masterSvgPath: DEFAULT_MASTER_SVG,
-    previewPath: DEFAULT_PREVIEW_PATH,
+    ...(includePreview ? { previewPath: DEFAULT_PREVIEW_PATH } : {}),
   });
   console.log(`Generated ${report.files.length} brand icon assets in ${report.outDir}:`);
   for (const file of report.files) {
     console.log(`  - assets/brand/${file}`);
   }
   if (report.previewPath) {
-    console.log(`Generated contact sheet: docs/media/loska-icon-preview.png`);
+    console.log(`Generated contact sheet: ${report.previewPath}`);
   }
 }

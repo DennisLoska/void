@@ -5,7 +5,6 @@ import { buildIcoBuffer } from "../../scripts/generate-icons";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const BRAND_DIR = path.join(ROOT, "assets", "brand");
-const PREVIEW_PATH = path.join(ROOT, "docs", "media", "loska-icon-preview.png");
 
 const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const ICO_HEADER_PREFIX = Buffer.from([0x00, 0x00, 0x01, 0x00]);
@@ -139,12 +138,13 @@ describe("Generated brand icon assets", () => {
     }
   });
 
-  test("dark/light inspection contact sheet exists and is a valid 1200x620 PNG", () => {
-    expect(existsSync(PREVIEW_PATH)).toBe(true);
-    const preview = readFileSync(PREVIEW_PATH);
-    expect(preview.length).toBeGreaterThan(0);
-    const dims = parsePngIhdr(preview);
-    expect(dims.width).toBe(1200);
-    expect(dims.height).toBe(620);
+  test("master icon PNG exists as a valid 1024x1024 PNG", () => {
+    const masterPng = path.join(BRAND_DIR, "icon-master.png");
+    expect(existsSync(masterPng)).toBe(true);
+    const data = readFileSync(masterPng);
+    expect(data.length).toBeGreaterThan(0);
+    const dims = parsePngIhdr(data);
+    expect(dims.width).toBe(1024);
+    expect(dims.height).toBe(1024);
   });
 });
