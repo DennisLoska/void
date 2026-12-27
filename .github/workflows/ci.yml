@@ -1,0 +1,127 @@
+name: CI Verification Matrix
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  bun-verify:
+    name: Bun (Typecheck, Lint, Build, Hygiene, Tests)
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER_LABELS || '["ubuntu-latest"]') }}
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.9
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck (browser + scripts)
+        run: bun run typecheck
+
+      - name: Lint (ESLint + namespace & logger guards)
+        run: bun run lint
+
+      - name: Build static site
+        run: bun run build
+
+      - name: Verify hygiene, SEO & compression budgets
+        run: bun run verify:hygiene
+
+      - name: Run unit & integration tests
+        run: bun run test
+
+      - name: Verify Cloudflare Build Output v1 packaging
+        run: bun run build:cf
+
+  node-matrix:
+    name: Node.js ${{ matrix.node-version }} (Typecheck & Lint)
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER_LABELS || '["ubuntu-latest"]') }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [22, 24]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.9
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck under Node ${{ matrix.node-version }}
+        run: npx tsc --noEmit && npx tsc -p tsconfig.scripts.json --noEmit
+
+      - name: Lint under Node ${{ matrix.node-version }}
+        run: npx eslint .
+
+  lighthouse-and-devtools:
+    name: Chromium Lighthouse 100 & DevTools Flame Graph
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER_LABELS || '["ubuntu-latest"]') }}
+    timeout-minutes: 20
+    needs: bun-verify
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.9
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build static site
+        run: bun run build
+
+      - name: Verify Lighthouse 100/100/100/100
+        run: |
+          if [ -f scripts/verify-lighthouse.ts ]; then
+            bun run verify:lighthouse
+          else
+            echo "Lighthouse script pending Issue #5"
+          fi
+
+      - name: Verify Chrome DevTools flame graph & frame budgets
+        run: |
+          if [ -f scripts/verify-flamegraph.ts ]; then
+            bun run verify:flamegraph
+          else
+            echo "Flame graph script pending Issue #5"
+          fi

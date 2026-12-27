@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+.cloudflare/
+artifacts/
+
+# Local environment & runtime artifacts
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
