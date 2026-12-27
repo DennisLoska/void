@@ -1,0 +1,339 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #060711;
+  color: #f2f0f7;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#movie-stage {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  background: #070814;
+}
+
+.mv-gl-host,
+.mv-dom-layer,
+.mv-cinema-veil {
+  position: absolute;
+  inset: 0;
+}
+
+/* Keep gl-host and dom-layer un-isolated (no z-index stacking context!) so mix-blend-mode: lighten/screen blends straight into the WebGL2 backdrop */
+.mv-dom-layer {
+  pointer-events: none;
+}
+
+.mv-cinema-veil {
+  z-index: 40;
+  background: #05060e;
+  pointer-events: none;
+  opacity: 1;
+}
+
+/* ==================== MULTI-PLATE RADIAL-MIST / XEROX / SCREEN COMPOSITING ==================== */
+.mv-plate {
+  position: absolute;
+  display: block;
+  height: auto;
+  transform-origin: center center;
+  -webkit-mask-image: var(--mask-soft);
+  mask-image: var(--mask-soft);
+}
+
+.mv-plate--mist {
+  mix-blend-mode: lighten;
+  filter: saturate(0.84) brightness(0.88) contrast(1.04);
+}
+
+.mv-plate--mist-solid {
+  mix-blend-mode: normal;
+  filter: saturate(0.88) brightness(0.92) contrast(1.05);
+}
+
+.mv-plate--portrait {
+  -webkit-mask-image: radial-gradient(ellipse 46% 46% at 50% 44%, rgba(0, 0, 0, 0.94) 12%, rgba(0, 0, 0, 0.48) 42%, transparent 82%);
+  mask-image: radial-gradient(ellipse 46% 46% at 50% 44%, rgba(0, 0, 0, 0.94) 12%, rgba(0, 0, 0, 0.48) 42%, transparent 82%);
+  mix-blend-mode: screen;
+  filter: saturate(0.74) contrast(1.08);
+}
+
+.mv-plate--xerox {
+  mix-blend-mode: screen;
+  filter: contrast(1.14) brightness(0.9) sepia(0.14) hue-rotate(210deg);
+}
+
+.mv-plate--screen {
+  mix-blend-mode: screen;
+  filter: contrast(1.08) saturate(1.02);
+}
+
+/* ==================== DETERMINISTIC STEPPED VORTEX SPRITES ==================== */
+.mv-sprite {
+  position: absolute;
+  display: block;
+  height: auto;
+  transform-origin: center center;
+}
+
+.mv-sprite--gif {
+  image-rendering: auto;
+  filter: drop-shadow(0 2px 10px rgba(8, 6, 22, 0.45));
+}
+
+/* ==================== ACT I SPIRAL SANCTUARY & ASCII RABBIT SIGN ==================== */
+.mv-hero-spiral {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.mv-spiral-sanctuary {
+  position: relative;
+  width: 310px;
+  height: 310px;
+  display: grid;
+  place-items: center;
+}
+
+.mv-spiral-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mv-spiral-ring--inner {
+  inset: 14%;
+  width: 72%;
+  height: 72%;
+}
+
+.mv-spiral-ring text {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  fill: rgba(242, 240, 247, 0.64);
+}
+
+.mv-spiral-core {
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0 18px rgba(158, 200, 255, 0.55));
+}
+
+.mv-spiral-mantra {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: #f4f1fa;
+  text-shadow: 0 2px 18px rgba(5, 6, 18, 0.92);
+}
+
+.mv-abc-stamp {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: rgba(242, 240, 247, 0.62);
+  text-shadow: 0 2px 12px rgba(5, 6, 18, 0.9);
+}
+
+.mv-ascii-card {
+  position: absolute;
+  left: 5.5%;
+  bottom: 11%;
+  z-index: 10;
+  padding: 16px 20px;
+  background: #f6f1e8;
+  color: #191529;
+  border: 1.5px dashed rgba(25, 21, 41, 0.35);
+  box-shadow: 0 12px 34px rgba(5, 6, 18, 0.55);
+}
+
+.mv-ascii-box {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.45;
+  white-space: pre;
+}
+
+.mv-ascii-hint {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-hand);
+  font-size: 19px;
+  font-weight: 700;
+  color: #7d1d46;
+}
+
+/* ==================== ACT III MOUNTAIN PATH SPLINE ==================== */
+.mv-mountain-path {
+  position: absolute;
+  left: 11%;
+  top: 41%;
+  width: 310px;
+  height: 500px;
+  z-index: 7;
+}
+
+.mv-path-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mv-path-rungs {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+}
+
+.mv-path-station {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 22px;
+  letter-spacing: 0.14em;
+}
+
+.mv-path-station--white {
+  color: #f4f1fa;
+  text-shadow: 0 2px 16px rgba(6, 7, 18, 0.92);
+}
+
+.mv-path-station--black {
+  color: #08070d;
+  font-weight: 600;
+  text-shadow: 0 0 13px rgba(242, 240, 247, 0.44);
+}
+
+/* ==================== 5-REGISTER TYPOGRAPHIC VOICES ==================== */
+.mv-scatter-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.mv-glyph {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.2em;
+}
+
+.mv-glyph--white {
+  color: rgba(242, 240, 247, 0.44);
+}
+
+.mv-glyph--black {
+  color: rgba(8, 7, 13, 0.64);
+  text-shadow: 0 0 8px rgba(242, 240, 247, 0.28);
+}
+
+.mv-glyph--up {
+  transform: rotate(180deg);
+}
+
+.mv-voice {
+  position: absolute;
+  line-height: 1.5;
+  transform-origin: center center;
+}
+
+.mv-font--display { font-family: var(--font-display); }
+.mv-font--display-italic { font-family: var(--font-display); font-style: italic; }
+.mv-font--hand { font-family: var(--font-hand); }
+.mv-font--mono { font-family: var(--font-mono); }
+.mv-font--pixel { font-family: var(--font-pixel); }
+
+.mv-tone--white {
+  color: #f4f1fa;
+  text-shadow: 0 2px 18px rgba(5, 6, 18, 0.94), 0 0 6px rgba(5, 6, 18, 0.78);
+}
+
+.mv-tone--silver {
+  color: #e6e0f5;
+  letter-spacing: 0.14em;
+  text-shadow: 0 2px 16px rgba(5, 6, 18, 0.92);
+}
+
+.mv-tone--muted {
+  color: rgba(235, 230, 248, 0.85);
+  letter-spacing: 0.12em;
+  text-shadow: 0 2px 14px rgba(5, 6, 18, 0.86);
+}
+
+.mv-tone--black {
+  color: #09080f;
+  font-weight: 600;
+  text-shadow: 0 0 12px rgba(242, 240, 247, 0.56), 0 0 26px rgba(242, 240, 247, 0.3);
+}
+
+.mv-voice--vertical-manifesto {
+  writing-mode: vertical-rl;
+  letter-spacing: 0.18em;
+  white-space: nowrap;
+}
+
+.mv-voice--epigraph {
+  border-left: 1.5px dashed rgba(242, 240, 247, 0.32);
+  padding-left: 20px;
+}
+
+.mv-voice cite {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  opacity: 0.72;
+}
+
+/* Zero-CLS deterministic typewriter */
+.mv-tw-box {
+  position: relative;
+  display: block;
+}
+
+.mv-tw-ghost {
+  display: block;
+  opacity: 0;
+}
+
+.mv-tw-live {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.mv-voice[data-typing="true"] .mv-tw-live::after {
+  content: "|";
+  margin-left: 3px;
+  opacity: 0.76;
+}

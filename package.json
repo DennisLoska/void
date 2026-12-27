@@ -20,7 +20,8 @@
     "verify:visual": "bun scripts/verify-visual.ts",
     "verify:quick": "bun run typecheck && bun run lint && bun run test:unit",
     "verify:full": "bun run typecheck && bun run lint && bun run build && bun run verify:hygiene && bun run test",
-    "serve:local": "bun scripts/serve-local.ts"
+    "serve:local": "bun scripts/serve-local.ts",
+    "movie:render": "bun scripts/render-movie.ts"
   },
   "dependencies": {
     "pixi.js": "^8.10.2"

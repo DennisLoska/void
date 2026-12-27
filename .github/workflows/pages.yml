@@ -47,6 +47,7 @@ jobs:
 
       - name: Upload Cloudflare Pages artifact
         uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
         with:
           name: loska-dist
           path: dist

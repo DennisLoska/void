@@ -28,6 +28,30 @@ The Narrow Gate, Jacob's Ladder, and North Star emblem is generated deterministi
 
 ---
 
+## Living Film Adaptation (4D Time Axis)
+
+The website also compiles into a standalone, deterministic **78-second, 6-Act, 1920x1080 24fps living film** driven by a decoupled Hybrid WebGL2 + DOM/CSS + `ImageDecoder` engine ([src/movie/](src/movie/), [assets/styles/movie.css](assets/styles/movie.css), [scripts/render-movie.ts](scripts/render-movie.ts)). It adds zero bytes to the production site bundle (`dist/`) and reuses the website's shaders, paintings, engravings, sprites, and typography read-only.
+
+<p align="center">
+  <a href="https://github.com/DennisLoska/loska/releases/download/v1.1/loska-living-film.mp4">
+    <img src="docs/media/loska-film-preview.jpg" alt="loska 6-Act living film peaks and crossfades (click to watch/download 1080p MP4)" width="96%" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/DennisLoska/loska/releases/tag/v1.1"><strong>Watch / Download 1080p 24fps MP4 (Release v1.1)</strong></a>
+  &nbsp;|&nbsp;
+  <a href="docs/telos-vortex-living-mural-blueprint.md">Architecture Blueprint</a>
+</p>
+
+Re-render locally on GPU (`gl-egl` WebGL2 + FFmpeg; ambient audio synthesis requires Python 3 + NumPy, or pass `--silent` to skip audio):
+
+```bash
+bun run movie:render
+```
+
+---
+
 ## Quick Start
 
 ```bash
@@ -60,7 +84,8 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full 12-factor design a
 - `src/core/`: Runtime config, single console sink `Logger` with secret redaction, local `Store`, and local-only `Telemetry`.
 - `src/ui/`: Progressive-enhancement DOM controllers (`Navigation`, `ThemeController`, `CuriosityDrawer`, `LadderGame`, `WhisperSecrets`).
 - `src/canvas/`: Lazy-loaded PixiJS v8 WebGL2 conscious breathing stage (`Shaders`, `Motifs`, `Stage`), strict `weave: 0`, CSP-safe (`pixi.js/unsafe-eval`).
-- `scripts/`: Pre-renderer, icon generator, sticker generator, Brotli/Gzip local server, Cloudflare v1 packager, hygiene checks, Lighthouse runner, raw CDP flame-graph profiler, and multi-viewport visual verifier.
+- `src/movie/`: Decoupled 4D time-axis living film engine (`LivingFilmSpec`, `MovieEngine`, `loskaFilmSpec`, `movieEntry`), compiled only on `bun run movie:render` with zero footprint in `dist/`.
+- `scripts/`: Pre-renderer, icon generator, sticker generator, GPU offline film renderer (`render-movie.ts`), Brotli/Gzip local server, Cloudflare v1 packager, hygiene checks, Lighthouse runner, raw CDP flame-graph profiler, and multi-viewport visual verifier.
 
 ## Verification Matrix
 
