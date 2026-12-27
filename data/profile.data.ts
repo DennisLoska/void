@@ -109,12 +109,6 @@ export namespace ProfileData {
       handle: "linkedin.com/in/dennisloska",
       external: true,
     },
-    {
-      label: "Instagram",
-      href: "https://www.instagram.com/dennis.loska",
-      handle: "@dennis.loska",
-      external: true,
-    },
   ]);
 
   export const CONTACT = Object.freeze({

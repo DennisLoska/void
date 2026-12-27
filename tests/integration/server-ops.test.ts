@@ -267,7 +267,12 @@ describe("prepare-cloudflare Build Output v1 packager", () => {
       assets: { htmlHandling: string; notFoundHandling: string };
     };
     expect(workerConfig.name).toBe("loska");
-    expect(workerConfig.domains).toEqual(["dennisloska.com", "loska.dev"]);
+    expect(workerConfig.domains).toEqual([
+      "dennisloska.com",
+      "www.dennisloska.com",
+      "loska.dev",
+      "www.loska.dev",
+    ]);
     expect(workerConfig.assets.htmlHandling).toBe("auto-trailing-slash");
     expect(workerConfig.assets.notFoundHandling).toBe("404-page");
 

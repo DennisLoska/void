@@ -3,6 +3,7 @@ import {
   existsSync,
   lstatSync,
   mkdirSync,
+  readFileSync,
   realpathSync,
   rmSync,
   statSync,
@@ -142,6 +143,23 @@ export function prepareCloudflare(options: PrepareCloudflareOptions = {}): Prepa
   );
 
   cpSync(distDir, assetsDir, { recursive: true });
+
+  // Workers Static Assets rejects absolute source URLs in _redirects ([100324]);
+  // retain only relative redirect lines while host-level www redirects run at the edge.
+  const workerRedirectsPath = path.join(assetsDir, "_redirects");
+  if (existsSync(workerRedirectsPath)) {
+    const relativeLines = readFileSync(workerRedirectsPath, "utf8")
+      .split(/\r?\n/)
+      .filter((line) => {
+        const trimmed = line.trim();
+        return trimmed.length === 0 || trimmed.startsWith("#") || trimmed.startsWith("/");
+      });
+    const sanitized =
+      relativeLines.some((line) => line.trim().startsWith("/"))
+        ? `${relativeLines.join("\n").trimEnd()}\n`
+        : "# Relative redirects for Cloudflare Workers Static Assets (www-to-apex handled at edge)\n";
+    writeFileSync(workerRedirectsPath, sanitized, "utf8");
+  }
 
   return {
     outDir: safeOut,

@@ -8,7 +8,6 @@ export namespace SiteConfig {
     readonly email: string;
     readonly github: string;
     readonly linkedin: string;
-    readonly instagram: string;
   }
 
   export interface PerformanceBudgets {
@@ -47,7 +46,6 @@ export namespace SiteConfig {
     email: "d.loska@proton.me",
     github: "https://github.com/DennisLoska",
     linkedin: "https://www.linkedin.com/in/dennisloska/",
-    instagram: "https://www.instagram.com/dennis.loska",
   });
 
   export const ROUTES = Object.freeze(["/", "/privacy"] as const);

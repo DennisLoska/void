@@ -62,7 +62,12 @@ describe("SiteConfig and CloudflareConfig", () => {
     expect(redirects).toContain("https://www.loska.dev/* https://loska.dev/:splat 301!");
 
     const worker = CloudflareConfig.buildWorkerConfig(true);
-    expect(worker.domains).toEqual(["dennisloska.com", "loska.dev"]);
+    expect(worker.domains).toEqual([
+      "dennisloska.com",
+      "www.dennisloska.com",
+      "loska.dev",
+      "www.loska.dev",
+    ]);
     expect(worker.assets.notFoundHandling).toBe("404-page");
   });
 });

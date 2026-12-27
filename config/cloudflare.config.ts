@@ -91,6 +91,9 @@ export namespace CloudflareConfig {
   }
 
   export function buildWorkerConfig(includeDomains = true): WorkerConfig {
+    const allDomains = [SiteConfig.DOMAINS.primary, ...SiteConfig.DOMAINS.alternate].flatMap(
+      (domain) => [domain, `www.${domain}`],
+    );
     return {
       name: PROJECT_NAME,
       compatibilityDate: COMPATIBILITY_DATE,
@@ -98,9 +101,7 @@ export namespace CloudflareConfig {
         htmlHandling: "auto-trailing-slash",
         notFoundHandling: "404-page",
       },
-      ...(includeDomains
-        ? { domains: [SiteConfig.DOMAINS.primary, ...SiteConfig.DOMAINS.alternate] }
-        : {}),
+      ...(includeDomains ? { domains: allDomains } : {}),
       workersDev: true,
     };
   }

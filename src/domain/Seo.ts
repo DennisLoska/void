@@ -32,7 +32,6 @@ export namespace Seo {
       ...SiteConfig.DOMAINS.alternate.map((domain) => `https://${domain}/`),
       SiteConfig.AUTHOR.github,
       SiteConfig.AUTHOR.linkedin,
-      SiteConfig.AUTHOR.instagram,
     ];
 
     const payload = {
