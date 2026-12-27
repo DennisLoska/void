@@ -1,0 +1,84 @@
+/* GPU-composited motion & living canvas stage host */
+.stage-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(62% 48% at 78% 18%, var(--glow-primary), transparent 72%),
+    radial-gradient(54% 46% at 16% 84%, var(--glow-secondary), transparent 70%);
+}
+
+.stage-host {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.stage-host.is-ready {
+  opacity: 1;
+}
+
+.btn,
+.control-pill,
+.filter-btn,
+.curiosity-card,
+.pillar-card,
+.ladder-tile,
+.pilgrim-dot,
+.rail-marker,
+.skip-link {
+  transition:
+    transform 0.22s ease,
+    opacity 0.22s ease;
+}
+
+.curiosity-card:hover,
+.pillar-card:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active,
+.control-pill:active,
+.filter-btn:active {
+  transform: scale(0.98);
+}
+
+html[data-lens="dreamcore"] .pillar-card,
+html[data-lens="dreamcore"] .curiosity-card,
+html[data-lens="dreamcore"] .facts-panel,
+html[data-lens="dreamcore"] .ladder-shell {
+  box-shadow:
+    inset 0 0 0 1px var(--border-subtle),
+    var(--shadow-card);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .stage-host,
+  .btn,
+  .control-pill,
+  .filter-btn,
+  .curiosity-card,
+  .pillar-card,
+  .ladder-tile,
+  .pilgrim-dot,
+  .rail-marker,
+  .skip-link {
+    transition: none;
+  }
+
+  .curiosity-card:hover,
+  .pillar-card:hover,
+  .btn:active,
+  .control-pill:active,
+  .filter-btn:active {
+    transform: none;
+  }
+}

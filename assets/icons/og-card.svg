@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Dennis Loska - Berlin Software Engineer">
+  <defs>
+    <radialGradient id="glow-gold" cx="76%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#E6C47A" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#192842" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#090D16" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-prism" cx="18%" cy="84%" r="45%">
+      <stop offset="0%" stop-color="#5B88E6" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#090D16" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gate-stroke" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F4EDE0" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#E6C47A" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#E6C47A" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#090D16"/>
+  <rect width="1200" height="630" fill="url(#glow-gold)"/>
+  <rect width="1200" height="630" fill="url(#glow-prism)"/>
+
+  <rect x="36" y="36" width="1128" height="558" rx="4" fill="none" stroke="#E6C47A" stroke-opacity="0.22" stroke-width="1"/>
+  <rect x="46" y="46" width="1108" height="538" rx="2" fill="none" stroke="#F4EDE0" stroke-opacity="0.07" stroke-width="1"/>
+
+  <g transform="translate(880, 315)">
+    <circle r="205" fill="none" stroke="#E6C47A" stroke-opacity="0.12" stroke-width="1"/>
+    <circle r="158" fill="none" stroke="#E6C47A" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="3 7"/>
+    <circle r="112" fill="none" stroke="#8DF4FF" stroke-opacity="0.16" stroke-width="1"/>
+    <line x1="-220" y1="145" x2="220" y2="145" stroke="#E6C47A" stroke-opacity="0.3" stroke-width="1"/>
+
+    <path d="M-76 145V-18C-76 -84 -36 -126 0 -146C36 -126 76 -84 76 -18V145" fill="#0F1623" fill-opacity="0.72" stroke="url(#gate-stroke)" stroke-width="2.4"/>
+    <path d="M-58 145V-10C-58 -64 -26 -98 0 -114C26 -98 58 -64 58 -10V145" fill="none" stroke="#E6C47A" stroke-opacity="0.35" stroke-width="1.1"/>
+
+    <line x1="-26" y1="145" x2="-26" y2="-48" stroke="#E6C47A" stroke-opacity="0.82" stroke-width="1.8"/>
+    <line x1="26" y1="145" x2="26" y2="-48" stroke="#E6C47A" stroke-opacity="0.82" stroke-width="1.8"/>
+    <line x1="-26" y1="112" x2="26" y2="112" stroke="#E6C47A" stroke-width="1.8"/>
+    <line x1="-26" y1="74" x2="26" y2="74" stroke="#E6C47A" stroke-width="1.8"/>
+    <line x1="-26" y1="36" x2="26" y2="36" stroke="#E6C47A" stroke-width="1.8"/>
+    <line x1="-26" y1="-2" x2="26" y2="-2" stroke="#E6C47A" stroke-width="1.8"/>
+    <line x1="-26" y1="-40" x2="26" y2="-40" stroke="#E6C47A" stroke-width="1.8"/>
+
+    <path d="M0 -184L4.2 -164.2L24 -160L4.2 -155.8L0 -136L-4.2 -155.8L-24 -160L-4.2 -164.2Z" fill="#E6C47A"/>
+    <path d="M-126 -98L-124 -91L-117 -89L-124 -87L-126 -80L-128 -87L-135 -89L-128 -91Z" fill="#8DF4FF" fill-opacity="0.85"/>
+    <path d="M134 -64L135.6 -58.4L141.2 -56.8L135.6 -55.2L134 -49.6L132.4 -55.2L126.8 -56.8L132.4 -58.4Z" fill="#E6C47A" fill-opacity="0.82"/>
+    <circle cx="-142" cy="48" r="2.2" fill="#F4EDE0" fill-opacity="0.55"/>
+    <circle cx="152" cy="82" r="2" fill="#8DF4FF" fill-opacity="0.6"/>
+  </g>
+
+  <g transform="translate(96, 128)">
+    <text x="0" y="0" fill="#E6C47A" font-family="'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="3.2">BERLIN · SOFTWARE ENGINEER</text>
+    <line x1="0" y1="24" x2="88" y2="24" stroke="#E6C47A" stroke-opacity="0.5" stroke-width="1.2"/>
+
+    <text x="0" y="142" fill="#F4EDE0" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="92" font-weight="400" letter-spacing="-0.8">Dennis Loska</text>
+
+    <text x="0" y="218" fill="#C8C0B2" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="24" font-weight="400">Curious enough for the rabbit hole.</text>
+    <text x="0" y="254" fill="#C8C0B2" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="24" font-weight="400">Grounded enough to climb the ladder.</text>
+
+    <text x="0" y="346" fill="#C8C0B2" font-family="'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="1.8">LOCAL-FIRST SYSTEMS  ·  WEBGL2  ·  QUIET SOFTWARE</text>
+    <text x="0" y="394" fill="#E6C47A" font-family="'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" letter-spacing="2">dennisloska.com  ·  loska.dev</text>
+  </g>
+</svg>
