@@ -43,7 +43,7 @@ export namespace SiteConfig {
     role: "Software Engineer",
     location: "Berlin, Germany",
     timezone: "Europe/Berlin",
-    email: "d.loska@proton.me",
+    email: "codefree@proton.me",
     github: "https://github.com/DennisLoska",
     linkedin: "https://www.linkedin.com/in/dennisloska/",
   });

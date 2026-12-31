@@ -929,6 +929,7 @@ async function run(): Promise<void> {
       path: "/",
       title: SiteConfig.DEFAULT_TITLE,
       description: SiteConfig.DEFAULT_DESCRIPTION,
+      noIndex: true,
     },
     css,
     entryScript,
@@ -942,6 +943,7 @@ async function run(): Promise<void> {
       title: `Privacy - ${SiteConfig.SITE_NAME}`,
       description:
         "Zero-tracking static privacy note for void.telendil.com. No cookies, no backend, no analytics.",
+      noIndex: true,
     },
     css,
     entryScript,
