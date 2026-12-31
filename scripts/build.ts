@@ -700,7 +700,7 @@ function renderIndexBody(): string {
 
     <div id="contact" class="farewell-altar" data-scroll-fx="descend">
       <p class="farewell-lead">${Seo.escapeHtml(ProfileData.CONTACT.body)}</p>
-      <ul class="bare-socials" aria-label="Contact and social portals">${socialLinks}</ul>
+      <ul class="bare-socials" aria-label="Contact">${socialLinks}</ul>
     </div>
   </section>
   </div>`;

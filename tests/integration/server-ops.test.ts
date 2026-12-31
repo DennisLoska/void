@@ -214,7 +214,10 @@ describe("serve-local static production server", () => {
     expect(home).not.toContain('href="/cv"');
     expect(home.toLowerCase()).not.toContain("linkedin");
     expect(home).toContain("mailto:codefree@proton.me");
-    expect(home).toContain("https://github.com/DennisLoska");
+
+    const contactSection = home.match(/<div id="contact"[\s\S]*?<\/div>/)?.[0] ?? "";
+    expect(contactSection).toContain("mailto:codefree@proton.me");
+    expect(contactSection).not.toContain("https://github.com/DennisLoska");
 
     for (const unpublished of ["/cv", "/cv/", "/cv/Dennis-Loska-CV.pdf", "/cv/Dennis-Loska-CV.docx"]) {
       const response = await rawRequest(server.host, server.port, unpublished);

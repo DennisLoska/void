@@ -97,12 +97,6 @@ export namespace ProfileData {
       handle: "codefree@proton.me",
       external: false,
     },
-    {
-      label: "GitHub",
-      href: "https://github.com/DennisLoska",
-      handle: "github.com/DennisLoska",
-      external: true,
-    },
   ]);
 
   export const CONTACT = Object.freeze({
