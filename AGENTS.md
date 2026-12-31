@@ -26,6 +26,10 @@
    - Originality covenant: honor dreamcore / tarot-zine / chiaroscuro grammar through 100% original code, shaders, and vector geometry. Never copy or commit third-party copyrighted art.
    - Tailscale preview is strictly tailnet-only (`tailscale serve`), never public Tailscale Funnel.
 
+## CV workflow
+
+For any work on Dennis Loska's CV, resume, `/cv` page, career history, or application downloads, read and apply the [curriculum-vitae skill](.agents/skills/curriculum-vitae/SKILL.md) before making changes. Use [the CV guide](cv/README.md) for the editorial targets, ATS guidance, export workflow, and verification steps.
+
 ## Verification Matrix
 
 | Gate | Command | Checks |

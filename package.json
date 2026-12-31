@@ -6,6 +6,7 @@
   "description": "Personal website for Dennis Loska (dennisloska.com & loska.dev) - static Cloudflare Pages build with PixiJS v8 living canvas and clean TypeScript namespaces.",
   "homepage": "https://dennisloska.com",
   "scripts": {
+    "cv:export": "bun scripts/export-cv.ts",
     "dev": "vite",
     "build": "bun scripts/build.ts",
     "build:cf": "bun scripts/prepare-cloudflare.ts",

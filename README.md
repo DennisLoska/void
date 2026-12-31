@@ -55,3 +55,9 @@ bun run movie:render  # render 78s 1080p MP4 on GPU (--silent skips Python/NumPy
 ```
 
 For architecture notes, budgets, and Cloudflare setup, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/CLOUDFLARE.md](docs/CLOUDFLARE.md).
+
+## Update the CV
+
+Edit [cv/content.ts](cv/content.ts) and follow the [CV editing and export guide](cv/README.md) to curate each role, regenerate the PDF and DOCX, and verify both files.
+
+Share `https://dennisloska.com/cv` as the web CV and upload the PDF or DOCX directly to application portals.

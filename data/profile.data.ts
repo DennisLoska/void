@@ -103,12 +103,6 @@ export namespace ProfileData {
       handle: "github.com/DennisLoska",
       external: true,
     },
-    {
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/in/dennisloska/",
-      handle: "linkedin.com/in/dennisloska",
-      external: true,
-    },
   ]);
 
   export const CONTACT = Object.freeze({

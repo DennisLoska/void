@@ -5,7 +5,7 @@
  * -> Thomas Cole Expulsion -> Mountain Ridge -> Thorny Forest -> Twilight Desert -> Abyssal Waters.
  */
 
-/* Bare top-right twilight veil toggle (Night-only focus) */
+/* Twilight veil control */
 .ink-corners {
   position: fixed;
   top: 0;
@@ -1334,11 +1334,15 @@ html[data-relics-awakened="true"] .spiral-core-sigil {
 
 .bare-socials {
   list-style: none;
-  padding: 0;
+  padding: 0.45rem 1.25rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.5rem 1.5rem;
+  background: rgba(10, 12, 28, 0.52);
+  border: 1px solid rgba(242, 240, 247, 0.1);
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(6, 8, 22, 0.26);
 }
 
 .bare-portal-link {
@@ -1351,8 +1355,8 @@ html[data-relics-awakened="true"] .spiral-core-sigil {
   text-decoration: none;
 }
 
-.bare-portal-link span { font-family: var(--font-pixel); font-size: 0.68rem; color: rgba(242, 240, 247, 0.58); }
-.bare-portal-link em { font-family: var(--font-mono); font-style: normal; font-size: 0.76rem; color: rgba(242, 240, 247, 0.84); border-bottom: 1px dashed rgba(242, 240, 247, 0.34); }
+.bare-portal-link span { font-family: var(--font-pixel); font-size: 0.68rem; color: rgba(242, 240, 247, 0.72); }
+.bare-portal-link em { font-family: var(--font-mono); font-style: normal; font-size: 0.76rem; color: rgba(242, 240, 247, 0.94); border-bottom: 1px dashed rgba(242, 240, 247, 0.4); }
 .bare-portal-link:hover em { color: #ffffff; border-bottom-color: #ffffff; }
 
 /* Bare single-row ink colophon footer */
@@ -1388,6 +1392,11 @@ html[data-relics-awakened="true"] .spiral-core-sigil {
 
 .colophon-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 .colophon-sep { opacity: 0.55; }
+.colophon-marks { display: contents; }
+
+@media (max-width: 400px) {
+  .colophon-marks { display: none; }
+}
 
 /* Tactile torn-paper whisper note when clicking any scattered charm or mountain stepping-stone */
 .whisper-drawer {

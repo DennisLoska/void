@@ -17,6 +17,8 @@ import { transformSync } from "esbuild";
 import { build as viteBuild } from "vite";
 import { CloudflareConfig } from "../config/cloudflare.config";
 import { SiteConfig } from "../config/site.config";
+import { CvDocuments } from "../cv/documents";
+import { CvPage } from "../cv/page";
 import { CollageData } from "../data/collage.data";
 import { CuriositiesData } from "../data/curiosities.data";
 import { ProfileData } from "../data/profile.data";
@@ -162,10 +164,12 @@ function renderFooter(isSubpage: boolean): string {
       <a href="/privacy">privacy</a>
       <span class="colophon-sep" aria-hidden="true">&middot;</span>
       <a href="${isSubpage ? "/" : "#shore"}">${isSubpage ? "return to the path" : "back to shore"}</a>
-      <span class="colophon-sep" aria-hidden="true">&middot;</span>
-      <span class="colophon-glyph" aria-hidden="true">(\\_/) (o.o)</span>
-      <span class="colophon-sep" aria-hidden="true">&middot;</span>
-      <span class="colophon-bin" aria-hidden="true">01101100 01110101 01111000</span>
+      <span class="colophon-marks" aria-hidden="true">
+        <span class="colophon-sep">&middot;</span>
+        <span class="colophon-glyph">(\\_/) (o.o)</span>
+        <span class="colophon-sep">&middot;</span>
+        <span class="colophon-bin">01101100 01110101 01111000</span>
+      </span>
     </nav>
   </footer>`;
 }
@@ -959,6 +963,13 @@ async function run(): Promise<void> {
     body: renderNotFoundBody(),
     isSubpage: true,
   });
+
+  if (process.env.LOSKA_PUBLISH_CV === "1") {
+    const cvCss = minifyCss(readFileSync(path.join(ROOT, "assets", "styles", "cv.css"), "utf8"));
+    const cvHtml = CvPage.render(ORIGIN, cvCss, assetUrl(CvPage.PORTRAIT_ASSET));
+    CvDocuments.copyTo(DIST);
+    writeFileSync(path.join(DIST, "cv.html"), cvHtml, "utf8");
+  }
 
   writeFileSync(path.join(DIST, "index.html"), indexHtml, "utf8");
   writeFileSync(path.join(DIST, "privacy.html"), privacyHtml, "utf8");

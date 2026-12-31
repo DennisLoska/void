@@ -209,6 +209,19 @@ describe("serve-local static production server", () => {
     expect(controlFile.status).toBe(404);
   });
 
+  test("keeps /cv unpublished and omits CV and LinkedIn links from the main site", async () => {
+    const home = indexRaw.toString();
+    expect(home).not.toContain('href="/cv"');
+    expect(home.toLowerCase()).not.toContain("linkedin");
+    expect(home).toContain("mailto:d.loska@proton.me");
+    expect(home).toContain("https://github.com/DennisLoska");
+
+    for (const unpublished of ["/cv", "/cv/", "/cv/Dennis-Loska-CV.pdf", "/cv/Dennis-Loska-CV.docx"]) {
+      const response = await rawRequest(server.host, server.port, unpublished);
+      expect(response.status).toBe(404);
+    }
+  });
+
   test("blocks path traversal, null bytes, and escaping symlinks", async () => {
     const dotDot = await rawRequest(server.host, server.port, "/../package.json");
     expect([400, 403, 404]).toContain(dotDot.status);

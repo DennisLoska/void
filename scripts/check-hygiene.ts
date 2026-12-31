@@ -6,7 +6,7 @@ import { SiteConfig } from "../config/site.config";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const DIST = path.resolve(process.env.LOSKA_OUT || path.join(ROOT, "dist"));
 
-const SOURCE_SCAN_DIRS = ["config", "data", "src", "assets", "scripts", "tests", "docs", ".github"];
+const SOURCE_SCAN_DIRS = ["config", "cv", "data", "src", "assets", "scripts", "tests", "docs", ".github"];
 const ROOT_FILES = [
   "AGENTS.md",
   "README.md",

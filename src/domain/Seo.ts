@@ -31,7 +31,6 @@ export namespace Seo {
     const sameAs = [
       ...SiteConfig.DOMAINS.alternate.map((domain) => `https://${domain}/`),
       SiteConfig.AUTHOR.github,
-      SiteConfig.AUTHOR.linkedin,
     ];
 
     const payload = {
@@ -141,7 +140,6 @@ export namespace Seo {
       ...SiteConfig.DOMAINS.alternate.map((d) => `- Mirror domain: https://${d}/`),
       `- Privacy: ${base}/privacy`,
       `- GitHub: ${SiteConfig.AUTHOR.github}`,
-      `- LinkedIn: ${SiteConfig.AUTHOR.linkedin}`,
       `- Contact: mailto:${SiteConfig.AUTHOR.email}`,
       "",
       "## Summary",
