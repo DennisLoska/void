@@ -26,8 +26,8 @@ export namespace SiteConfig {
   }
 
   export const DOMAINS: DomainConfig = Object.freeze({
-    primary: "dennisloska.com",
-    alternate: Object.freeze(["loska.dev"]),
+    primary: "void.telendil.com",
+    alternate: Object.freeze([]),
   });
 
   export const CANONICAL_ORIGIN = `https://${DOMAINS.primary}`;

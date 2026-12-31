@@ -38,16 +38,16 @@ function createMemoryStorage(): Storage {
 }
 
 describe("SiteConfig and CloudflareConfig", () => {
-  test("supports both dennisloska.com and loska.dev domains", () => {
-    expect(SiteConfig.DOMAINS.primary).toBe("dennisloska.com");
-    expect(SiteConfig.DOMAINS.alternate).toContain("loska.dev");
-    expect(SiteConfig.allOrigins()).toEqual(["https://dennisloska.com", "https://loska.dev"]);
+  test("configures void.telendil.com as primary domain", () => {
+    expect(SiteConfig.DOMAINS.primary).toBe("void.telendil.com");
+    expect(SiteConfig.DOMAINS.alternate).toEqual([]);
+    expect(SiteConfig.allOrigins()).toEqual(["https://void.telendil.com"]);
   });
 
   test("normalizes origins safely and rejects invalid values", () => {
-    expect(SiteConfig.normalizeOrigin("https://loska.dev///")).toBe("https://loska.dev");
-    expect(SiteConfig.normalizeOrigin("javascript:alert(1)")).toBe("https://dennisloska.com");
-    expect(SiteConfig.normalizeOrigin(undefined)).toBe("https://dennisloska.com");
+    expect(SiteConfig.normalizeOrigin("https://void.telendil.com///")).toBe("https://void.telendil.com");
+    expect(SiteConfig.normalizeOrigin("javascript:alert(1)")).toBe("https://void.telendil.com");
+    expect(SiteConfig.normalizeOrigin(undefined)).toBe("https://void.telendil.com");
   });
 
   test("builds Cloudflare Pages headers, redirects, and worker config", () => {
@@ -58,16 +58,10 @@ describe("SiteConfig and CloudflareConfig", () => {
     expect(headers).toContain("Cache-Control: public, max-age=31536000, immutable");
 
     const redirects = CloudflareConfig.buildRedirects();
-    expect(redirects).toContain("https://www.dennisloska.com/* https://dennisloska.com/:splat 301!");
-    expect(redirects).toContain("https://www.loska.dev/* https://loska.dev/:splat 301!");
+    expect(redirects).toContain("Cloudflare Workers Assets");
 
     const worker = CloudflareConfig.buildWorkerConfig(true);
-    expect(worker.domains).toEqual([
-      "dennisloska.com",
-      "www.dennisloska.com",
-      "loska.dev",
-      "www.loska.dev",
-    ]);
+    expect(worker.domains).toEqual(["void.telendil.com"]);
     expect(worker.assets.notFoundHandling).toBe("404-page");
   });
 });
@@ -83,8 +77,8 @@ describe("Core namespaces: Config, Logger, Store, Telemetry", () => {
   test("Config parses log levels and freezes runtime snapshots", () => {
     expect(Config.parseLogLevel("WARN")).toBe("warn");
     expect(Config.parseLogLevel("invalid", "error")).toBe("error");
-    const cfg = Config.configure({ canonicalOrigin: "https://loska.dev/", logLevel: "debug" });
-    expect(cfg.canonicalOrigin).toBe("https://loska.dev");
+    const cfg = Config.configure({ canonicalOrigin: "https://void.telendil.com/", logLevel: "debug" });
+    expect(cfg.canonicalOrigin).toBe("https://void.telendil.com");
     expect(Config.isDebug()).toBe(true);
     expect(Object.isFrozen(cfg)).toBe(true);
   });
@@ -144,24 +138,23 @@ describe("Core namespaces: Config, Logger, Store, Telemetry", () => {
 });
 
 describe("Domain namespaces: Seo, Ascent, Atmosphere", () => {
-  test("Seo builds canonical tags, dual-domain JSON-LD, robots, sitemap, and llms.txt", () => {
-    const head = Seo.buildHeadTags("https://dennisloska.com", {
+  test("Seo builds canonical tags, JSON-LD, robots, sitemap, and llms.txt", () => {
+    const head = Seo.buildHeadTags("https://void.telendil.com", {
       path: "/",
       title: SiteConfig.DEFAULT_TITLE,
       description: SiteConfig.DEFAULT_DESCRIPTION,
     });
-    expect(head).toContain('<link rel="canonical" href="https://dennisloska.com/">');
+    expect(head).toContain('<link rel="canonical" href="https://void.telendil.com/">');
     expect(head).toContain('application/ld+json');
-    expect(head).toContain("https://loska.dev/");
     expect(head).toContain("https://github.com/DennisLoska");
 
-    expect(Seo.buildRobotsTxt("https://dennisloska.com")).toContain(
-      "Sitemap: https://dennisloska.com/sitemap.xml",
+    expect(Seo.buildRobotsTxt("https://void.telendil.com")).toContain(
+      "Sitemap: https://void.telendil.com/sitemap.xml",
     );
-    expect(Seo.buildSitemapXml("https://dennisloska.com", "2026-12-27")).toContain(
-      "<loc>https://dennisloska.com/privacy</loc>",
+    expect(Seo.buildSitemapXml("https://void.telendil.com", "2026-12-27")).toContain(
+      "<loc>https://void.telendil.com/privacy</loc>",
     );
-    expect(Seo.buildLlmsTxt("https://dennisloska.com")).toContain("https://loska.dev/");
+    expect(Seo.buildLlmsTxt("https://void.telendil.com")).toContain("https://void.telendil.com/");
     expect(JSON.parse(Seo.buildManifest()).name).toBe("Dennis Loska");
   });
 

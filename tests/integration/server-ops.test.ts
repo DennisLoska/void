@@ -270,7 +270,7 @@ describe("prepare-cloudflare Build Output v1 packager", () => {
     const configJson = JSON.parse(readFileSync(path.join(testOut, "config.json"), "utf8")) as {
       producer: { name: string };
     };
-    expect(configJson.producer.name).toBe("loska");
+    expect(configJson.producer.name).toBe("void");
 
     const workerConfig = JSON.parse(
       readFileSync(path.join(result.workerDir, "worker.config.json"), "utf8"),
@@ -279,13 +279,8 @@ describe("prepare-cloudflare Build Output v1 packager", () => {
       domains?: string[];
       assets: { htmlHandling: string; notFoundHandling: string };
     };
-    expect(workerConfig.name).toBe("loska");
-    expect(workerConfig.domains).toEqual([
-      "dennisloska.com",
-      "www.dennisloska.com",
-      "loska.dev",
-      "www.loska.dev",
-    ]);
+    expect(workerConfig.name).toBe("void");
+    expect(workerConfig.domains).toEqual(["void.telendil.com"]);
     expect(workerConfig.assets.htmlHandling).toBe("auto-trailing-slash");
     expect(workerConfig.assets.notFoundHandling).toBe("404-page");
 

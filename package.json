@@ -1,12 +1,11 @@
 {
-  "name": "loska",
+  "name": "void",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Personal website for Dennis Loska (dennisloska.com & loska.dev) - static Cloudflare Pages build with PixiJS v8 living canvas and clean TypeScript namespaces.",
-  "homepage": "https://dennisloska.com",
+  "description": "Living-painting personal art site for Dennis Loska (void.telendil.com) - static Cloudflare Workers build with PixiJS v8 living canvas.",
+  "homepage": "https://void.telendil.com",
   "scripts": {
-    "cv:export": "bun scripts/export-cv.ts",
     "dev": "vite",
     "build": "bun scripts/build.ts",
     "build:cf": "bun scripts/prepare-cloudflare.ts",

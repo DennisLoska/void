@@ -17,8 +17,6 @@ import { transformSync } from "esbuild";
 import { build as viteBuild } from "vite";
 import { CloudflareConfig } from "../config/cloudflare.config";
 import { SiteConfig } from "../config/site.config";
-import { CvDocuments } from "../cv/documents";
-import { CvPage } from "../cv/page";
 import { CollageData } from "../data/collage.data";
 import { CuriositiesData } from "../data/curiosities.data";
 import { ProfileData } from "../data/profile.data";
@@ -851,7 +849,7 @@ h1{margin:0;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:84p
 <div class="wrap">
   <div class="eyebrow">void &middot; vision !! &middot; berlin</div>
   <div><h1>DENNIS LOSKA</h1><div class="sub">living painting &middot; quiet local-first software &middot; wonder</div></div>
-  <div class="foot">dennisloska.com &middot; loska.dev &nbsp; (\\_/)</div>
+  <div class="foot">void.telendil.com &nbsp; (\\_/)</div>
 </div></body></html>`;
       writeFileSync(htmlPath, html, "utf8");
       execFileSync(
@@ -943,7 +941,7 @@ async function run(): Promise<void> {
       path: "/privacy",
       title: `Privacy - ${SiteConfig.SITE_NAME}`,
       description:
-        "Zero-tracking static privacy note for dennisloska.com and loska.dev. No cookies, no backend, no analytics.",
+        "Zero-tracking static privacy note for void.telendil.com. No cookies, no backend, no analytics.",
     },
     css,
     entryScript,
@@ -955,7 +953,7 @@ async function run(): Promise<void> {
     meta: {
       path: "/404",
       title: `404 - ${SiteConfig.SITE_NAME}`,
-      description: "Page not found. Return to the path on dennisloska.com.",
+      description: "Page not found. Return to the path on void.telendil.com.",
       noIndex: true,
     },
     css,
@@ -963,13 +961,6 @@ async function run(): Promise<void> {
     body: renderNotFoundBody(),
     isSubpage: true,
   });
-
-  if (process.env.LOSKA_PUBLISH_CV === "1") {
-    const cvCss = minifyCss(readFileSync(path.join(ROOT, "assets", "styles", "cv.css"), "utf8"));
-    const cvHtml = CvPage.render(ORIGIN, cvCss, assetUrl(CvPage.PORTRAIT_ASSET));
-    CvDocuments.copyTo(DIST);
-    writeFileSync(path.join(DIST, "cv.html"), cvHtml, "utf8");
-  }
 
   writeFileSync(path.join(DIST, "index.html"), indexHtml, "utf8");
   writeFileSync(path.join(DIST, "privacy.html"), privacyHtml, "utf8");

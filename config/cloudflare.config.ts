@@ -1,7 +1,7 @@
 import { SiteConfig } from "./site.config";
 
 export namespace CloudflareConfig {
-  export const PROJECT_NAME = "loska";
+  export const PROJECT_NAME = "void";
   export const PRODUCTION_BRANCH = "master";
   export const COMPATIBILITY_DATE = "2026-12-27";
 
@@ -80,20 +80,11 @@ export namespace CloudflareConfig {
   }
 
   export function buildRedirects(): string {
-    return [
-      "# Canonical www-to-apex redirects for both custom domains",
-      `https://www.${SiteConfig.DOMAINS.primary}/* https://${SiteConfig.DOMAINS.primary}/:splat 301!`,
-      ...SiteConfig.DOMAINS.alternate.map(
-        (domain) => `https://www.${domain}/* https://${domain}/:splat 301!`,
-      ),
-      "",
-    ].join("\n");
+    return "# Static redirects for Cloudflare Workers Assets\n";
   }
 
   export function buildWorkerConfig(includeDomains = true): WorkerConfig {
-    const allDomains = [SiteConfig.DOMAINS.primary, ...SiteConfig.DOMAINS.alternate].flatMap(
-      (domain) => [domain, `www.${domain}`],
-    );
+    const allDomains = [SiteConfig.DOMAINS.primary, ...SiteConfig.DOMAINS.alternate];
     return {
       name: PROJECT_NAME,
       compatibilityDate: COMPATIBILITY_DATE,

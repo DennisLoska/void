@@ -70,7 +70,7 @@ export namespace VimCommandBar {
       return {
         kind: "message",
         tone: "ok",
-        text: '"dennisloska.com" [readonly] written to memory.',
+        text: '"void.telendil.com" [readonly] written to memory.',
       };
     }
 

@@ -360,7 +360,7 @@ describe("Built static editorial site & SEO invariants", () => {
     }
   });
 
-  test("embeds valid JSON-LD Person and WebSite graph referencing both dennisloska.com and loska.dev", () => {
+  test("embeds valid JSON-LD Person and WebSite graph referencing void.telendil.com", () => {
     const indexHtml = readFileSync(path.join(DIST, "index.html"), "utf8");
     const jsonLd = extractJsonLd(indexHtml);
     expect(jsonLd["@context"]).toBe("https://schema.org");
@@ -373,9 +373,8 @@ describe("Built static editorial site & SEO invariants", () => {
     expect(person).toBeDefined();
     expect(website).toBeDefined();
     expect(person?.name).toBe("Dennis Loska");
-    expect(String(person?.url)).toContain("dennisloska.com");
-    expect(person?.sameAs as string[]).toContain("https://loska.dev/");
-    expect(String(website?.url)).toContain("dennisloska.com");
+    expect(String(person?.url)).toContain("void.telendil.com");
+    expect(String(website?.url)).toContain("void.telendil.com");
   });
 
   test("strict CSP hash in _headers matches the exact inline pre-paint script with zero unsafe-eval", () => {
