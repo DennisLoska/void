@@ -185,7 +185,7 @@ describe("Built static editorial site & SEO invariants", () => {
     }
 
     const indexHtml = readFileSync(path.join(DIST, "index.html"), "utf8");
-    expect(indexHtml).toContain('content="index, follow');
+    expect(indexHtml).toContain('content="noindex, nofollow"');
     expect(indexHtml).toContain('href="/fonts/gaegu-normal-latin.woff2" as="font"');
     expect(indexHtml).toContain('href="/fonts/cormorant-garamond-normal-latin.woff2" as="font"');
     expect(indexHtml).toContain('/paintings/portal-monolith.avif?v=');
@@ -286,7 +286,7 @@ describe("Built static editorial site & SEO invariants", () => {
     expect(indexHtml).toContain("in filth it will be found");
     expect(indexHtml.toLowerCase()).not.toContain("lilith");
     expect(indexHtml.toLowerCase()).not.toContain("orthodoxy");
-    expect(indexHtml).toContain('aria-label="Email: d.loska@proton.me"');
+    expect(indexHtml).toContain('aria-label="Email: codefree@proton.me"');
 
     // Enforce strict zero-duplicate painting, zero-duplicate decorative sticker/GIF, zero-duplicate relic, and zero-duplicate book-curtain invariants!
     const mainMatch = indexHtml.match(/<main[^>]*>([\s\S]*?)<\/main>/i);

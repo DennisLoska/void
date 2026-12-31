@@ -93,8 +93,8 @@ export namespace ProfileData {
   export const SOCIALS: readonly SocialLink[] = Object.freeze([
     {
       label: "Email",
-      href: "mailto:d.loska@proton.me",
-      handle: "d.loska@proton.me",
+      href: "mailto:codefree@proton.me",
+      handle: "codefree@proton.me",
       external: false,
     },
     {

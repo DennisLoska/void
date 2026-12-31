@@ -123,7 +123,7 @@ export namespace VimCommandBar {
     }
 
     if (cmd === "contact" || cmd === "mail" || cmd === "email") {
-      return { kind: "scroll", target: "#contact", text: "d.loska@proton.me // inbox open" };
+      return { kind: "scroll", target: "#contact", text: "codefree@proton.me // inbox open" };
     }
 
     if (cmd === "stars" || cmd === "veil" || cmd === "lens" || cmd === "ascii") {
