@@ -1,25 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Dennis Loska nocturnal star and eclipse ring emblem">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="void pixel spiral emblem">
   <defs>
-    <radialGradient id="voidBg" cx="50%" cy="48%" r="54%">
-      <stop offset="0%" stop-color="#312052"/>
-      <stop offset="48%" stop-color="#141430"/>
+    <radialGradient id="void-bg" cx="50%" cy="50%" r="58%">
+      <stop offset="0%" stop-color="#191d42"/>
+      <stop offset="60%" stop-color="#0c0e24"/>
       <stop offset="100%" stop-color="#070816"/>
     </radialGradient>
-    <linearGradient id="ringSilver" x1="15%" y1="15%" x2="85%" y2="85%">
-      <stop offset="0%" stop-color="#f7f9ff"/>
-      <stop offset="55%" stop-color="#d7deee"/>
-      <stop offset="100%" stop-color="#a6b0cc"/>
-    </linearGradient>
-    <linearGradient id="starGold" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#fff8e6"/>
-      <stop offset="48%" stop-color="#f3dca8"/>
-      <stop offset="100%" stop-color="#c6a56b"/>
-    </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="108" fill="url(#voidBg)"/>
-  <circle cx="256" cy="248" r="126" fill="none" stroke="url(#ringSilver)" stroke-width="15" stroke-opacity="0.9"/>
-  <circle cx="258" cy="248" r="124" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.45"/>
-  <path d="M256 44L269 229L366 248L269 267L256 434L243 267L146 248L243 229Z" fill="url(#starGold)"/>
-  <circle cx="256" cy="248" r="12" fill="#fffdf5"/>
-  <line x1="156" y1="460" x2="356" y2="460" stroke="#e9d29f" stroke-opacity="0.72" stroke-width="5" stroke-linecap="round"/>
+  <rect width="512" height="512" fill="url(#void-bg)"/>
+  <g fill="#eef2ff">
+    <rect x="64" y="144" width="48" height="192"/>
+    <rect x="112" y="336" width="48" height="48"/>
+    <rect x="160" y="384" width="192" height="48"/>
+    <rect x="352" y="336" width="48" height="48"/>
+    <rect x="400" y="192" width="48" height="144"/>
+    <rect x="352" y="144" width="48" height="48"/>
+    <rect x="208" y="96" width="144" height="48"/>
+    <rect x="160" y="144" width="48" height="144"/>
+    <rect x="208" y="288" width="96" height="48"/>
+    <rect x="304" y="240" width="48" height="48"/>
+    <rect x="256" y="192" width="48" height="48"/>
+  </g>
+  <g fill="#a5b4fc">
+    <path d="M128 80h16v16h16v16h-16v16h-16v-16h-16v-16h16z"/>
+    <path d="M408 80h16v16h16v16h-16v16h-16v-16h-16v-16h16z"/>
+    <path d="M408 384h16v16h16v16h-16v16h-16v-16h-16v-16h16z"/>
+  </g>
 </svg>
