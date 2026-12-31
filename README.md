@@ -56,6 +56,8 @@ The same canvas compiles into a deterministic **78-second, 6-Act, 1920x1080 24fp
 </p>
 
 <p align="center">
+  <a href="docs/media/void-living-film.mp4"><strong>Living Film MP4 (1080p &middot; 24fps &middot; 78s)</strong></a>
+  &nbsp;&middot;&nbsp;
   <a href="docs/telos-vortex-living-mural-blueprint.md">Film Engine Notes</a>
   &nbsp;&middot;&nbsp;
   <a href="docs/ARCHITECTURE.md">Architecture Guide</a>
