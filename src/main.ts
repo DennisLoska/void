@@ -136,6 +136,26 @@ function scheduleLivingStage(): void {
   }
 }
 
+// The storm sea only starts rolling once its chapter is about to scroll into view
+const seaPlate = document.querySelector<HTMLElement>("#depths > picture.chamber-bg");
+if (seaPlate && !motionQuery?.matches) {
+  const seaGate = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      seaGate.disconnect();
+      void import("./canvas/Sea")
+        .then(({ Sea }) => Sea.mount(seaPlate))
+        .catch((error) => {
+          log.warn("Failed to animate the sea", {
+            reason: error instanceof Error ? error.message : String(error),
+          });
+        });
+    },
+    { rootMargin: "200px" },
+  );
+  seaGate.observe(seaPlate);
+}
+
 // Mount progressive-enhancement UI controllers
 ThemeController.mount({
   onRabbitToggle() {

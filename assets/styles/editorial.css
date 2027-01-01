@@ -104,6 +104,16 @@ html[data-stage-live="true"] .chamber-bg {
   opacity: 0.28;
 }
 
+.sea-canvas {
+  width: 100%;
+  height: calc(100% + 32%);
+}
+
+/* The moving sea must stay on top of the still copy painted by the stage */
+html[data-stage-live="true"] .sea-canvas {
+  opacity: 0.94;
+}
+
 html[data-lens="dreamcore"] .chamber-bg {
   filter: brightness(1.06) saturate(1.04);
 }
@@ -1283,19 +1293,24 @@ html[data-relics-awakened="true"] .spiral-core-sigil {
   justify-content: flex-end;
 }
 
-.void-passage {
-  position: relative;
-  z-index: 3;
-  max-width: 34rem;
-  margin: 4rem auto 2rem;
-  padding-inline: 1.2rem;
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  line-height: 1.9;
-  text-align: center;
+.vp {
+  z-index: 5;
+  max-width: min(22ch, 44vw);
+  letter-spacing: 0.14em;
+  line-height: 1.5;
   color: #f2f0f7;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 1px 8px rgba(8, 10, 20, 0.7);
+  pointer-events: none;
 }
+
+.vp-1 { top: 47%; right: 3%; transform: rotate(-2deg); }
+.vp-2, .vp-3, .vp-4, .vp-5, .vp-6, .vp-7 { position: relative; width: max-content; margin: 1.6rem 0; }
+.vp-2 { align-self: center; transform: rotate(1.5deg); }
+.vp-3 { margin-left: auto; margin-right: 8%; font-family: var(--font-display); font-style: italic; }
+.vp-4 { margin-left: 16%; transform: rotate(-1.5deg); }
+.vp-5 { margin-left: auto; margin-right: 12%; font-family: var(--font-mono); font-size: 0.72rem; }
+.vp-6 { align-self: flex-start; margin-left: 24%; transform: rotate(2deg); }
+.vp-7 { align-self: flex-end; margin-right: 24%; font-family: var(--font-display); font-style: italic; }
 
 .stratum-abyss .book-curtain--nw {
   top: 22%;
