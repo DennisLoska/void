@@ -2,7 +2,6 @@ export namespace SiteConfig {
   export interface AuthorProfile {
     readonly name: string;
     readonly handle: string;
-    readonly role: string;
     readonly location: string;
     readonly timezone: string;
     readonly email: string;
@@ -33,14 +32,13 @@ export namespace SiteConfig {
   export const CANONICAL_ORIGIN = `https://${DOMAINS.primary}`;
 
   export const SITE_NAME = "Dennis Loska";
-  export const DEFAULT_TITLE = "Dennis Loska - Software Engineer in Berlin";
+  export const DEFAULT_TITLE = "Into the Void";
   export const DEFAULT_DESCRIPTION =
-    "Software engineer in Berlin building local-first systems, generative cinema, and quiet software. Curious enough for the rabbit hole; grounded enough to climb the ladder.";
+    "Local-first systems, generative cinema, and quiet software by Dennis Loska. Curious enough for the rabbit hole; grounded enough to climb the ladder.";
 
   export const AUTHOR: AuthorProfile = Object.freeze({
     name: "Dennis Loska",
     handle: "DennisLoska",
-    role: "Software Engineer",
     location: "Berlin, Germany",
     timezone: "Europe/Berlin",
     email: "codefree@proton.me",

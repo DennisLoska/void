@@ -32,11 +32,11 @@ export namespace ProfileData {
   }
 
   export const HERO: HeroContent = Object.freeze({
-    eyebrow: "SOFTWARE ENGINEER · BUILDER OF QUIET SYSTEMS",
+    eyebrow: "BUILDER OF QUIET SYSTEMS",
     headlineTop: "Curious enough for the rabbit hole.",
     headlineBottom: "Grounded enough to climb the ladder.",
     subhead:
-      "I am Dennis Loska, a software engineer crafting local-first tools, visual worlds, and quiet software built to be closed so life can be lived.",
+      "I am Dennis Loska. I craft local-first tools, visual worlds, and quiet software built to be closed so life can be lived.",
     primaryCta: "Begin the descent",
     secondaryCta: "Say hello",
     rabbitHint: "Follow the white rabbit",
