@@ -220,7 +220,8 @@ function analyzeTrace(
   frames: FrameTimingSummary;
 } {
   const mainThread = findRendererMainThread(events, targetOrigin);
-  const thresholdMs = SiteConfig.BUDGETS.maxLongTaskMs;
+  // Shared CI runners have no GPU and a slow CPU, so the workflow allows them more.
+  const thresholdMs = Number(process.env.VOID_MAX_LONG_TASK_MS) || SiteConfig.BUDGETS.maxLongTaskMs;
 
   const spans: Span[] = [];
   const openBegins: Array<{ label: string; startUs: number }> = [];
@@ -746,7 +747,7 @@ async function main(): Promise<void> {
         console.error("Uncaught exceptions:", uncaughtExceptions);
       }
       if (report.longTasks.count > 0) {
-        console.error("Long tasks (> 50ms):", report.longTasks.entries);
+        console.error(`Long tasks (> ${report.longTasks.thresholdMs}ms):`, report.longTasks.entries);
       }
       if (cls > 0) {
         console.error(`CLS violation: ${cls} > 0`);

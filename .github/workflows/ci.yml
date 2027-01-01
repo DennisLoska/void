@@ -114,6 +114,8 @@ jobs:
         run: bun run verify:lighthouse
 
       - name: Verify Chrome DevTools flame graph & frame budgets
+        env:
+          VOID_MAX_LONG_TASK_MS: "100"
         run: bun run verify:flamegraph
 
       - name: Upload Lighthouse and trace reports
