@@ -39,7 +39,6 @@ const TEXT_FILENAMES = new Set(["_headers", "_redirects"]);
 const REQUIRED_DIST_FILES = [
   "robots.txt",
   "sitemap.xml",
-  "llms.txt",
   "site.webmanifest",
   "_headers",
   "_redirects",

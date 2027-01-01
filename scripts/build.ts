@@ -113,7 +113,7 @@ function renderSticker(
   style = "",
 ): string {
   const styleAttr = style ? ` style="${style}"` : "";
-  return `<img class="sticker-raw ${cls}"${styleAttr} src="${assetUrl(`stickers/${file}`)}" alt="" width="${w}" height="${h}" loading="lazy">`;
+  return `<img class="sticker-raw ${cls}"${styleAttr} src="${assetUrl(`stickers/${file}`)}" alt="" width="${w}" height="${h}" loading="lazy" fetchpriority="low">`;
 }
 
 function renderGif(
@@ -145,7 +145,7 @@ function renderTalisman(id: string, cls = "charm-float", style = ""): string {
   const item = WhispersData.findById(id);
   if (!item) return "";
   const styleAttr = style ? ` style="${style}"` : "";
-  return `<button type="button" class="talisman-btn ${cls}"${styleAttr} data-whisper-id="${item.id}" aria-expanded="false" aria-controls="whisper-drawer" aria-label="${Seo.escapeHtml(item.label)}"><img src="${assetUrl(item.sticker)}" alt="" width="56" height="56" loading="lazy"><span class="talisman-note">${Seo.escapeHtml(item.caption)}</span></button>`;
+  return `<button type="button" class="talisman-btn ${cls}"${styleAttr} data-whisper-id="${item.id}" aria-expanded="false" aria-controls="whisper-drawer" aria-label="${Seo.escapeHtml(item.label)}"><img src="${assetUrl(item.sticker)}" alt="" width="56" height="56" loading="lazy" fetchpriority="low"><span class="talisman-note">${Seo.escapeHtml(item.caption)}</span></button>`;
 }
 
 function renderCornerStamps(): string {
@@ -174,7 +174,7 @@ function renderFooter(isSubpage: boolean): string {
 
 function renderWhisperDrawer(): string {
   return `<aside id="whisper-drawer" class="whisper-drawer" data-whisper-drawer data-open="false" aria-hidden="true" inert aria-live="polite" aria-label="Painting whisper note">
-    <img class="whisper-drawer-icon" data-whisper-icon src="/stickers/circuit-compass.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+    <img class="whisper-drawer-icon" data-whisper-icon src="/stickers/circuit-compass.svg" alt="" width="44" height="44" loading="lazy" fetchpriority="low" decoding="async">
     <div>
       <div class="whisper-drawer-tag" data-whisper-tag>wonder // 22:22</div>
       <div class="whisper-drawer-title" data-whisper-title>down the rabbit hole</div>
@@ -348,7 +348,7 @@ function renderIndexBody(): string {
             </defs>
             <text><textPath href="#innerSpiralTrack">ordo ab chao &middot; create more &middot; consume less &middot; offline is peace &middot;</textPath></text>
           </svg>
-          <img class="spiral-core-sigil charm-pulse" src="${assetUrl("stickers/cyber-singularity.svg")}" alt="" width="56" height="56" decoding="async">
+          <img class="spiral-core-sigil charm-pulse" src="${assetUrl("stickers/cyber-singularity.svg")}" alt="" width="56" height="56" fetchpriority="low" decoding="async">
         </button>
         <p class="spiral-mantra" data-spiral-mantra aria-live="polite">in the beginning was the word</p>
         <p class="abc-stamp" aria-hidden="true">${Seo.escapeHtml(CollageData.BINARY_SECRET_STAMP)}</p>
@@ -935,7 +935,6 @@ async function run(): Promise<void> {
       path: "/",
       title: SiteConfig.DEFAULT_TITLE,
       description: SiteConfig.DEFAULT_DESCRIPTION,
-      noIndex: true,
     },
     css,
     entryScript,
@@ -949,7 +948,6 @@ async function run(): Promise<void> {
       title: `Privacy - ${SiteConfig.SITE_NAME}`,
       description:
         "Zero-tracking static privacy note for void.telendil.com. No cookies, no backend, no analytics.",
-      noIndex: true,
     },
     css,
     entryScript,
@@ -979,7 +977,6 @@ async function run(): Promise<void> {
     Seo.buildSitemapXml(ORIGIN, new Date().toISOString().slice(0, 10)),
     "utf8",
   );
-  writeFileSync(path.join(DIST, "llms.txt"), Seo.buildLlmsTxt(ORIGIN), "utf8");
   writeFileSync(path.join(DIST, "site.webmanifest"), Seo.buildManifest(), "utf8");
   writeFileSync(path.join(DIST, "_headers"), CloudflareConfig.buildHeaders(prepaintHash), "utf8");
   writeFileSync(path.join(DIST, "_redirects"), CloudflareConfig.buildRedirects(), "utf8");

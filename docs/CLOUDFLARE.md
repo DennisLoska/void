@@ -10,7 +10,7 @@
 - Both `dennisloska.com` and `loska.dev` serve the exact same pre-rendered static build from `dist/`.
 - Every HTML page emits `<link rel="canonical" href="https://dennisloska.com/...">` and JSON-LD `sameAs` linking `https://loska.dev/`, preventing duplicate-content penalties across search engines.
 - `dist/_redirects` enforces 301 redirects from `www.dennisloska.com` to `dennisloska.com` and from `www.loska.dev` to `loska.dev`.
-- `dist/_headers` applies strict security headers (`CSP`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`), immutable 1-year caching for hashed `/assets/*` and `/fonts/*`, and `text/markdown; charset=utf-8` for `/llms.txt`.
+- `dist/_headers` applies strict security headers (`CSP`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`), immutable 1-year caching for hashed `/assets/*` and `/fonts/*`.
 
 ## 2. Connecting `dennisloska.com` and `loska.dev`
 
@@ -34,7 +34,7 @@ cf deploy --prebuilt
 ```
 
 `bun run build:cf` runs `scripts/prepare-cloudflare.ts`, which:
-- Verifies all required artifacts exist in `dist/` (`index.html`, `privacy.html`, `404.html`, `_headers`, `_redirects`, `robots.txt`, `sitemap.xml`, `llms.txt`, `site.webmanifest`).
+- Verifies all required artifacts exist in `dist/` (`index.html`, `privacy.html`, `404.html`, `_headers`, `_redirects`, `robots.txt`, `sitemap.xml`, `site.webmanifest`).
 - Enforces canonical path containment on `CLOUDFLARE_OUT` (refuses repo source directories, `/tmp`, or symlink escapes).
 - Generates `.cloudflare/output/v1/config.json`, `.cloudflare/output/v1/workers/default/worker.config.json`, and copies `dist/` into `workers/default/assets/`.
 - Sets `domains: ["dennisloska.com", "loska.dev"]` by default (`CLOUDFLARE_INCLUDE_DOMAINS=0` omits `domains` for preview/workers.dev-only deploys).
@@ -90,7 +90,7 @@ Additional one-time dashboard hardening for both zones:
 4. **Anti-spoofing DNS records (only if you do not send email from these domains):**
    - `@ TXT "v=spf1 -all"`
    - `_dmarc TXT "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s;"`
-5. **Bot Fight Mode:** Keep **off** for this static site. Automatic DDoS protection stays active regardless, while leaving Bot Fight Mode off avoids accidentally blocking `/llms.txt` readers, link preview unfurlers, and lightweight clients.
+5. **Bot Fight Mode:** Keep **off** for this static site. Automatic DDoS protection stays active regardless, while leaving Bot Fight Mode off avoids accidentally blocking link preview unfurlers, and lightweight clients.
 
 ## 4. Registering the `flux` Self-Hosted GitHub Runner
 

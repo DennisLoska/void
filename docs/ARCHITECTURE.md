@@ -48,7 +48,7 @@ ASCII summary of the build and runtime split:
         |                 |-- 404.html                +--> [after first paint / idle]
         |                 |-- _headers / _redirects          dynamic import("canvas-stage" + "pixi-vendor")
         |                 |-- robots.txt / sitemap.xml              |
-        |                 |-- llms.txt / site.webmanifest           +--> PixiJS v8 WebGL2 Stage (weave: 0)
+        |                 |-- site.webmanifest                      +--> PixiJS v8 WebGL2 Stage (weave: 0)
         v
   scripts/prepare-cloudflare.ts ---> .cloudflare/output/v1/
 ```

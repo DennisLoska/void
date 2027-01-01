@@ -115,3 +115,12 @@ jobs:
 
       - name: Verify Chrome DevTools flame graph & frame budgets
         run: bun run verify:flamegraph
+
+      - name: Upload Lighthouse and trace reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-reports
+          path: artifacts/*.json
+          if-no-files-found: ignore
+          retention-days: 7

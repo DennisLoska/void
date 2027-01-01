@@ -46,6 +46,13 @@ void main() {
   gl_FragColor = vec4(color, 1.0);
 }`;
 
+  /** A CPU-emulated GPU would redraw the sea on the main thread and stutter the page. */
+  function isSoftwareRenderer(gl: WebGLRenderingContext): boolean {
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const name: unknown = gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER);
+    return /swiftshader|llvmpipe|software|mesa offscreen|subzero/i.test(String(name));
+  }
+
   function compile(gl: WebGLRenderingContext): WebGLProgram | null {
     const program = gl.createProgram();
     if (!program) return null;
@@ -66,16 +73,19 @@ void main() {
   export async function mount(plate: HTMLElement): Promise<void> {
     const img = plate.querySelector("img");
     if (!img) return;
-    img.loading = "eager";
-    await img.decode();
-
     const canvas = document.createElement("canvas");
     canvas.className = "chamber-bg sea-canvas";
     canvas.setAttribute("aria-hidden", "true");
     const gl = canvas.getContext("webgl", { antialias: false, powerPreference: "low-power" });
-    const program = gl && compile(gl);
-    if (!gl || !program) {
-      log.warn("WebGL unavailable, the sea stays still");
+    if (!gl || isSoftwareRenderer(gl)) {
+      log.debug("No GPU rendering, the sea stays still");
+      return;
+    }
+    img.loading = "eager";
+    await img.decode();
+    const program = compile(gl);
+    if (!program) {
+      log.warn("Sea shader failed to build, the sea stays still");
       return;
     }
 

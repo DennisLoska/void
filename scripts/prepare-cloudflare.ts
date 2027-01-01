@@ -21,7 +21,6 @@ export const REQUIRED_CLOUDFLARE_ARTIFACTS = Object.freeze([
   "_redirects",
   "robots.txt",
   "sitemap.xml",
-  "llms.txt",
   "site.webmanifest",
 ] as const);
 
