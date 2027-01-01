@@ -935,7 +935,6 @@ async function run(): Promise<void> {
       path: "/",
       title: SiteConfig.DEFAULT_TITLE,
       description: SiteConfig.DEFAULT_DESCRIPTION,
-      noIndex: true,
     },
     css,
     entryScript,
@@ -949,7 +948,6 @@ async function run(): Promise<void> {
       title: `Privacy - ${SiteConfig.SITE_NAME}`,
       description:
         "Zero-tracking static privacy note for void.telendil.com. No cookies, no backend, no analytics.",
-      noIndex: true,
     },
     css,
     entryScript,
@@ -979,7 +977,6 @@ async function run(): Promise<void> {
     Seo.buildSitemapXml(ORIGIN, new Date().toISOString().slice(0, 10)),
     "utf8",
   );
-  writeFileSync(path.join(DIST, "llms.txt"), Seo.buildLlmsTxt(ORIGIN), "utf8");
   writeFileSync(path.join(DIST, "site.webmanifest"), Seo.buildManifest(), "utf8");
   writeFileSync(path.join(DIST, "_headers"), CloudflareConfig.buildHeaders(prepaintHash), "utf8");
   writeFileSync(path.join(DIST, "_redirects"), CloudflareConfig.buildRedirects(), "utf8");

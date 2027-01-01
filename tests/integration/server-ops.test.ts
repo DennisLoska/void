@@ -173,13 +173,6 @@ describe("serve-local static production server", () => {
     expect(js.headers["content-encoding"]).toBe("br");
     expect(js.headers["cache-control"]).toBe("public, max-age=31536000, immutable");
     expect(js.headers["x-content-type-options"]).toBe("nosniff");
-
-    const llms = await rawRequest(server.host, server.port, "/llms.txt", {
-      headers: { "Accept-Encoding": "identity" },
-    });
-    expect(llms.status).toBe(200);
-    expect(llms.headers["content-type"]).toBe("text/markdown; charset=utf-8");
-    expect(llms.headers["cache-control"]).toBe("public, max-age=3600");
   });
 
   test("routes clean URLs (/privacy, /privacy/) and returns 404.html for unknown routes", async () => {

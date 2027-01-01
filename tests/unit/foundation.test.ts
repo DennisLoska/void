@@ -138,7 +138,7 @@ describe("Core namespaces: Config, Logger, Store, Telemetry", () => {
 });
 
 describe("Domain namespaces: Seo, Ascent, Atmosphere", () => {
-  test("Seo builds canonical tags, JSON-LD, robots, sitemap, and llms.txt", () => {
+  test("Seo builds canonical tags, JSON-LD, robots, and sitemap", () => {
     const head = Seo.buildHeadTags("https://void.telendil.com", {
       path: "/",
       title: SiteConfig.DEFAULT_TITLE,
@@ -154,7 +154,6 @@ describe("Domain namespaces: Seo, Ascent, Atmosphere", () => {
     expect(Seo.buildSitemapXml("https://void.telendil.com", "2026-12-27")).toContain(
       "<loc>https://void.telendil.com/privacy</loc>",
     );
-    expect(Seo.buildLlmsTxt("https://void.telendil.com")).toContain("https://void.telendil.com/");
     expect(JSON.parse(Seo.buildManifest()).name).toBe("void");
   });
 

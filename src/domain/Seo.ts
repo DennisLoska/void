@@ -101,25 +101,6 @@ export namespace Seo {
     ].join("\n");
   }
 
-  export function buildLlmsTxt(origin: string): string {
-    const base = SiteConfig.normalizeOrigin(origin);
-    return [
-      "# Into the Void",
-      "",
-      `> ${SiteConfig.DEFAULT_DESCRIPTION}`,
-      "",
-      `- Primary site: ${base}/`,
-      ...SiteConfig.DOMAINS.alternate.map((d) => `- Mirror domain: https://${d}/`),
-      `- Privacy: ${base}/privacy`,
-      `- Contact: mailto:${SiteConfig.AUTHOR.email}`,
-      "",
-      "## Summary",
-      "- Focuses on TypeScript, local-first software, Linux/Omarchy ergonomics, WebGL2/PixiJS generative cinema, and quiet software design.",
-      "- Guides craft by simplicity, local sovereignty, and quiet human-centered software design.",
-      "",
-    ].join("\n");
-  }
-
   export function buildManifest(): string {
     return (
       JSON.stringify(

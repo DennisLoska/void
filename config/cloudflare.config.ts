@@ -43,7 +43,6 @@ export namespace CloudflareConfig {
       "  Referrer-Policy: strict-origin-when-cross-origin",
       "  Permissions-Policy: camera=(), geolocation=(), microphone=(), payment=()",
       "  Cross-Origin-Opener-Policy: same-origin",
-      "  X-Robots-Tag: noindex, nofollow",
       "  Cache-Control: public, max-age=0, must-revalidate",
       "",
       "/assets/*",
@@ -71,10 +70,6 @@ export namespace CloudflareConfig {
       "  Cache-Control: public, max-age=3600",
       "",
       "/sitemap.xml",
-      "  Cache-Control: public, max-age=3600",
-      "",
-      "/llms.txt",
-      "  Content-Type: text/markdown; charset=utf-8",
       "  Cache-Control: public, max-age=3600",
       "",
     ].join("\n");
