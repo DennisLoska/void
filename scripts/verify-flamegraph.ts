@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { SiteConfig } from "../config/site.config";
-import type { LoskaPerfSnapshot } from "../src/env";
+import type { VoidPerfSnapshot } from "../src/env";
 import { startLocalServer } from "./serve-local";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -75,14 +75,14 @@ interface FlamegraphReport {
     readonly entries: readonly LongTaskRecord[];
   };
   readonly frames: FrameTimingSummary;
-  readonly perfSnapshot: LoskaPerfSnapshot | null;
+  readonly perfSnapshot: VoidPerfSnapshot | null;
   readonly consoleErrors: readonly string[];
   readonly uncaughtExceptions: readonly string[];
   readonly passed: boolean;
 }
 
 function resolveChromium(): string {
-  const fromEnv = process.env.LOSKA_CHROMIUM?.trim();
+  const fromEnv = process.env.VOID_CHROMIUM?.trim();
   if (fromEnv && existsSync(fromEnv)) return fromEnv;
   for (const candidate of CHROMIUM_CANDIDATES) {
     if (existsSync(candidate)) return candidate;
@@ -91,7 +91,7 @@ function resolveChromium(): string {
     const found = Bun.which(bin);
     if (found) return found;
   }
-  throw new Error("No Chromium binary found. Set LOSKA_CHROMIUM or install /usr/bin/chromium.");
+  throw new Error("No Chromium binary found. Set VOID_CHROMIUM or install /usr/bin/chromium.");
 }
 
 function argText(arg: { type?: string; value?: unknown; description?: string }): string {
@@ -362,7 +362,7 @@ async function main(): Promise<void> {
   mkdirSync(ARTIFACTS_DIR, { recursive: true });
   const server = startLocalServer({ port: 0 });
   const executable = resolveChromium();
-  const profileDir = mkdtempSync(path.join(tmpdir(), "loska-flamegraph-"));
+  const profileDir = mkdtempSync(path.join(tmpdir(), "void-flamegraph-"));
 
   const proc = Bun.spawn(
     [
@@ -385,7 +385,7 @@ async function main(): Promise<void> {
 
   const cleanupProfile = (): void => {
     const root = path.resolve(tmpdir()) + path.sep;
-    if (path.resolve(profileDir).startsWith(`${root}loska-flamegraph-`)) {
+    if (path.resolve(profileDir).startsWith(`${root}void-flamegraph-`)) {
       rmSync(profileDir, { recursive: true, force: true });
     }
   };
@@ -664,8 +664,8 @@ async function main(): Promise<void> {
       requestAnimationFrame(tick);
     })`);
 
-    const perfSnapshot = await evaluate<LoskaPerfSnapshot | null>(
-      `window.__LOSKA_PERF__ ? { ...window.__LOSKA_PERF__ } : null`,
+    const perfSnapshot = await evaluate<VoidPerfSnapshot | null>(
+      `window.__VOID_PERF__ ? { ...window.__VOID_PERF__ } : null`,
     );
 
     const tracingDone = new Promise<void>((resolve, reject) => {
@@ -716,7 +716,7 @@ async function main(): Promise<void> {
       `  Frames (${report.frames.source}): count=${report.frames.count}  p50=${report.frames.p50Ms ?? "n/a"}ms  p95=${report.frames.p95Ms ?? "n/a"}ms  max=${report.frames.maxMs ?? "n/a"}ms`,
     );
     console.log(
-      `  Telemetry (__LOSKA_PERF__): ${
+      `  Telemetry (__VOID_PERF__): ${
         perfSnapshot
           ? `cls=${perfSnapshot.cls} lcp=${perfSnapshot.lcpMs}ms stageLoaded=${perfSnapshot.stageLoaded} fps=${perfSnapshot.stageFps} avgFrame=${perfSnapshot.stageFrameAvgMs}ms`
           : "not published (stub page without script)"

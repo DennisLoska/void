@@ -59,7 +59,7 @@ export namespace Logger {
   }
 
   function defaultSink(entry: LogEntry): void {
-    const prefix = `[loska:${entry.scope}]`;
+    const prefix = `[void:${entry.scope}]`;
     const args: unknown[] = entry.context ? [prefix, entry.message, entry.context] : [prefix, entry.message];
     switch (entry.level) {
       case "debug":

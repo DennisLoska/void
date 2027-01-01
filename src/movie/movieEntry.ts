@@ -1,9 +1,9 @@
-import { LOSKA_LIVING_FILM } from "./loskaFilmSpec";
+import { VOID_LIVING_FILM } from "./voidFilmSpec";
 import { MovieEngine } from "./MovieEngine";
 
 declare global {
   interface Window {
-    __LOSKA_MOVIE__?: MovieEngine.Handle;
+    __VOID_MOVIE__?: MovieEngine.Handle;
   }
 }
 
@@ -11,15 +11,15 @@ const root = document.getElementById("movie-stage");
 if (root) {
   const params = new URLSearchParams(window.location.search);
   const isRenderMode = params.get("render") === "1";
-  const handle = MovieEngine.mount(root, LOSKA_LIVING_FILM);
-  window.__LOSKA_MOVIE__ = handle;
+  const handle = MovieEngine.mount(root, VOID_LIVING_FILM);
+  window.__VOID_MOVIE__ = handle;
 
   if (!isRenderMode) {
     // Interactive preview mode: scale 1920x1080 cleanly into viewport and play in real time
     const fitToViewport = (): void => {
       const scale = Math.min(
-        window.innerWidth / LOSKA_LIVING_FILM.width,
-        window.innerHeight / LOSKA_LIVING_FILM.height,
+        window.innerWidth / VOID_LIVING_FILM.width,
+        window.innerHeight / VOID_LIVING_FILM.height,
       );
       root.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(4)})`;
     };
@@ -43,7 +43,7 @@ if (root) {
         const dt = Math.min(0.1, (now - lastTs) / 1000);
         lastTs = now;
         if (playing) {
-          cursorS = (cursorS + dt) % LOSKA_LIVING_FILM.durationS;
+          cursorS = (cursorS + dt) % VOID_LIVING_FILM.durationS;
           handle.seek(cursorS);
         }
         requestAnimationFrame(tick);

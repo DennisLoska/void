@@ -2,20 +2,20 @@ import { describe, expect, test } from "bun:test";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { LivingFilm } from "../../src/movie/LivingFilmSpec";
-import { LOSKA_LIVING_FILM } from "../../src/movie/loskaFilmSpec";
+import { VOID_LIVING_FILM } from "../../src/movie/voidFilmSpec";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 
 describe("LivingFilm 4D time-axis movie spec and math", () => {
-  test("LOSKA_LIVING_FILM enforces zero duplicate paintings, sprites, book veils, and zero em-dashes", () => {
-    const report = LivingFilm.validateSpec(LOSKA_LIVING_FILM);
+  test("VOID_LIVING_FILM enforces zero duplicate paintings, sprites, book veils, and zero em-dashes", () => {
+    const report = LivingFilm.validateSpec(VOID_LIVING_FILM);
     expect(report.errors).toEqual([]);
     expect(report.valid).toBe(true);
-    expect(LOSKA_LIVING_FILM.acts).toHaveLength(6);
-    expect(LOSKA_LIVING_FILM.durationS).toBe(78);
+    expect(VOID_LIVING_FILM.acts).toHaveLength(6);
+    expect(VOID_LIVING_FILM.durationS).toBe(78);
 
     // Every referenced painting and sprite must exist on disk
-    for (const act of LOSKA_LIVING_FILM.acts) {
+    for (const act of VOID_LIVING_FILM.acts) {
       expect(existsSync(path.join(ROOT, "assets/paintings", `${act.backdropStem}.webp`))).toBe(true);
       for (const plate of act.plates) {
         expect(existsSync(path.join(ROOT, "assets/paintings", `${plate.stem}.webp`))).toBe(true);
@@ -40,17 +40,17 @@ describe("LivingFilm 4D time-axis movie spec and math", () => {
   });
 
   test("computeActBlend smoothly transitions between consecutive acts across crossfade boundaries", () => {
-    const start = LivingFilm.computeActBlend(LOSKA_LIVING_FILM, 4);
+    const start = LivingFilm.computeActBlend(VOID_LIVING_FILM, 4);
     expect(start.actAIndex).toBe(0);
     expect(start.actBIndex).toBe(0);
     expect(start.mix).toBe(0);
 
-    const boundary = LivingFilm.computeActBlend(LOSKA_LIVING_FILM, 13);
+    const boundary = LivingFilm.computeActBlend(VOID_LIVING_FILM, 13);
     expect(boundary.actAIndex).toBe(0);
     expect(boundary.actBIndex).toBe(1);
     expect(boundary.mix).toBeCloseTo(0.5, 5);
 
-    const end = LivingFilm.computeActBlend(LOSKA_LIVING_FILM, 76);
+    const end = LivingFilm.computeActBlend(VOID_LIVING_FILM, 76);
     expect(end.actAIndex).toBe(5);
     expect(end.scrollProgress).toBeGreaterThan(0.95);
   });

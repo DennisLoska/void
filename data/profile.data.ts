@@ -36,7 +36,7 @@ export namespace ProfileData {
     headlineTop: "Curious enough for the rabbit hole.",
     headlineBottom: "Grounded enough to climb the ladder.",
     subhead:
-      "I am Dennis Loska. I craft local-first tools, visual worlds, and quiet software built to be closed so life can be lived.",
+      "I craft local-first tools, visual worlds, and quiet software built to be closed so life can be lived.",
     primaryCta: "Begin the descent",
     secondaryCta: "Say hello",
     rabbitHint: "Follow the white rabbit",
@@ -55,7 +55,6 @@ export namespace ProfileData {
       { label: "Faith", value: "Christian, follower of Christ" },
       { label: "Craft", value: "Local-first tools, side projects, writing, visual worlds" },
       { label: "Movement", value: "Running, hiking, calisthenics, open-water SUP, solo cycling to Switzerland" },
-      { label: "Domains", value: "dennisloska.com & loska.dev" },
     ]),
   });
 

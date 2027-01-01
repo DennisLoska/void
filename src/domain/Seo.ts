@@ -28,30 +28,9 @@ export namespace Seo {
 
   export function buildJsonLd(origin: string): string {
     const base = SiteConfig.normalizeOrigin(origin);
-    const sameAs = [
-      ...SiteConfig.DOMAINS.alternate.map((domain) => `https://${domain}/`),
-      SiteConfig.AUTHOR.github,
-    ];
-
     const payload = {
       "@context": "https://schema.org",
       "@graph": [
-        {
-          "@type": "Person",
-          "@id": `${base}/#person`,
-          name: SiteConfig.AUTHOR.name,
-          alternateName: SiteConfig.AUTHOR.handle,
-          url: `${base}/`,
-          email: `mailto:${SiteConfig.AUTHOR.email}`,
-          sameAs,
-          knowsAbout: [
-            "TypeScript",
-            "Local-first software architecture",
-            "WebGL2 and PixiJS",
-            "Linux and Omarchy",
-            "Cloudflare Pages",
-          ],
-        },
         {
           "@type": "WebSite",
           "@id": `${base}/#website`,
@@ -59,7 +38,6 @@ export namespace Seo {
           name: SiteConfig.SITE_NAME,
           description: SiteConfig.DEFAULT_DESCRIPTION,
           inLanguage: "en",
-          publisher: { "@id": `${base}/#person` },
         },
       ],
     };
@@ -75,7 +53,6 @@ export namespace Seo {
     return [
       `<title>${escapeHtml(meta.title)}</title>`,
       `<meta name="description" content="${escapeHtml(meta.description)}">`,
-      `<meta name="author" content="${escapeHtml(SiteConfig.AUTHOR.name)}">`,
       `<meta name="robots" content="${robots}">`,
       `<link rel="canonical" href="${escapeHtml(canonical)}">`,
       `<meta property="og:type" content="website">`,
@@ -86,7 +63,7 @@ export namespace Seo {
       `<meta property="og:image" content="${escapeHtml(ogImage)}">`,
       `<meta property="og:image:width" content="1200">`,
       `<meta property="og:image:height" content="630">`,
-      `<meta property="og:image:alt" content="Into the Void - Dennis Loska">`,
+      `<meta property="og:image:alt" content="Into the Void">`,
       `<meta property="og:locale" content="en_US">`,
       `<meta name="twitter:card" content="summary_large_image">`,
       `<meta name="twitter:title" content="${escapeHtml(meta.title)}">`,
@@ -127,14 +104,13 @@ export namespace Seo {
   export function buildLlmsTxt(origin: string): string {
     const base = SiteConfig.normalizeOrigin(origin);
     return [
-      "# Dennis Loska",
+      "# Into the Void",
       "",
       `> ${SiteConfig.DEFAULT_DESCRIPTION}`,
       "",
       `- Primary site: ${base}/`,
       ...SiteConfig.DOMAINS.alternate.map((d) => `- Mirror domain: https://${d}/`),
       `- Privacy: ${base}/privacy`,
-      `- GitHub: ${SiteConfig.AUTHOR.github}`,
       `- Contact: mailto:${SiteConfig.AUTHOR.email}`,
       "",
       "## Summary",
@@ -149,7 +125,7 @@ export namespace Seo {
       JSON.stringify(
         {
           name: SiteConfig.SITE_NAME,
-          short_name: "Loska",
+          short_name: "void",
           description: SiteConfig.DEFAULT_DESCRIPTION,
           start_url: "/",
           display: "standalone",

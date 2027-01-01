@@ -46,7 +46,7 @@ interface FormFactorSummary {
 }
 
 function resolveChromium(): string {
-  const fromEnv = process.env.LOSKA_CHROMIUM?.trim();
+  const fromEnv = process.env.VOID_CHROMIUM?.trim();
   if (fromEnv && existsSync(fromEnv)) {
     return fromEnv;
   }
@@ -60,13 +60,13 @@ function resolveChromium(): string {
     if (found) return found;
   }
   throw new Error(
-    "No Chromium binary found. Set LOSKA_CHROMIUM or install /usr/bin/chromium.",
+    "No Chromium binary found. Set VOID_CHROMIUM or install /usr/bin/chromium.",
   );
 }
 
 async function launchChromiumForLighthouse(): Promise<LaunchedChrome> {
   const executable = resolveChromium();
-  const profileDir = mkdtempSync(path.join(tmpdir(), "loska-lighthouse-"));
+  const profileDir = mkdtempSync(path.join(tmpdir(), "void-lighthouse-"));
 
   const proc = Bun.spawn(
     [
@@ -88,7 +88,7 @@ async function launchChromiumForLighthouse(): Promise<LaunchedChrome> {
 
   const cleanupProfile = (): void => {
     const root = path.resolve(tmpdir()) + path.sep;
-    if (path.resolve(profileDir).startsWith(`${root}loska-lighthouse-`)) {
+    if (path.resolve(profileDir).startsWith(`${root}void-lighthouse-`)) {
       rmSync(profileDir, { recursive: true, force: true });
     }
   };

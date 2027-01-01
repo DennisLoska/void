@@ -25,13 +25,13 @@ import { WorldsData } from "../data/worlds.data";
 import { Seo } from "../src/domain/Seo";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const DIST = path.resolve(process.env.LOSKA_OUT || path.join(ROOT, "dist"));
+const DIST = path.resolve(process.env.VOID_OUT || path.join(ROOT, "dist"));
 const ORIGIN = SiteConfig.normalizeOrigin(process.env.SITE_CANONICAL_URL);
 
 const STYLE_ORDER = ["tokens.css", "base.css", "editorial.css", "motion.css"] as const;
 
 const PREPAINT_SCRIPT =
-  '(function(){try{var s=JSON.parse(localStorage.getItem("loska.state.v1")||"{}");var d=document.documentElement.dataset;d.theme="night";if(s.lens==="dreamcore"||s.lens==="chiaroscuro")d.lens=s.lens}catch(e){}})();';
+  '(function(){try{var s=JSON.parse(localStorage.getItem("void.state.v1")||"{}");var d=document.documentElement.dataset;d.theme="night";if(s.lens==="dreamcore"||s.lens==="chiaroscuro")d.lens=s.lens}catch(e){}})();';
 
 function sha256CspHash(source: string): string {
   const digest = createHash("sha256").update(source, "utf8").digest("base64");
@@ -48,7 +48,7 @@ function compactHtmlMarkup(html: string): string {
     /<span class="ascii-sign-box">[\s\S]*?<\/span>/g,
     (block) => {
       const idx = preserved.push(block) - 1;
-      return `__LOSKA_PRE_${idx}__`;
+      return `__VOID_PRE_${idx}__`;
     },
   );
   const compacted = masked
@@ -56,7 +56,7 @@ function compactHtmlMarkup(html: string): string {
     .replace(/>\s+</g, "><")
     .replace(/\n\s+/g, " ")
     .trim();
-  return compacted.replace(/__LOSKA_PRE_(\d+)__/g, (_, i: string) => preserved[Number(i)] ?? "");
+  return compacted.replace(/__VOID_PRE_(\d+)__/g, (_, i: string) => preserved[Number(i)] ?? "");
 }
 
 function buildInlinedCss(): string {
@@ -202,7 +202,7 @@ function renderShell(options: {
 
   const margins = "";
 
-  return `<!DOCTYPE html><html lang="en" data-theme="${SiteConfig.DEFAULT_THEME}" data-lens="${SiteConfig.DEFAULT_LENS}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0c0e24"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><link rel="preload" href="/fonts/gaegu-normal-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high"><link rel="preload" href="/fonts/cormorant-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 641px)"><link rel="preload" href="/fonts/silkscreen-normal-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/space-mono-normal-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 960px)">${compactHtmlMarkup(heroPreloads)}${compactHtmlMarkup(headTags)}<style>${options.css}</style><script>${PREPAINT_SCRIPT}</script><script type="module" src="${options.entryScript}" fetchpriority="low"></script></head><body><a class="skip-link" href="#main-content">Skip to painting</a><div class="stage-backdrop" aria-hidden="true"></div><div id="loska-stage" class="stage-host" aria-hidden="true"></div>${compactHtmlMarkup(renderCornerStamps())}${margins}<main id="main-content">${compactHtmlMarkup(options.body)}</main>${compactHtmlMarkup(renderFooter(Boolean(options.isSubpage)))}${options.includeCanvasChrome ? compactHtmlMarkup(renderWhisperDrawer()) : ""}</body></html>`;
+  return `<!DOCTYPE html><html lang="en" data-theme="${SiteConfig.DEFAULT_THEME}" data-lens="${SiteConfig.DEFAULT_LENS}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0c0e24"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><link rel="preload" href="/fonts/gaegu-normal-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high"><link rel="preload" href="/fonts/cormorant-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 641px)"><link rel="preload" href="/fonts/silkscreen-normal-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/space-mono-normal-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 960px)">${compactHtmlMarkup(heroPreloads)}${compactHtmlMarkup(headTags)}<style>${options.css}</style><script>${PREPAINT_SCRIPT}</script><script type="module" src="${options.entryScript}" fetchpriority="low"></script></head><body><a class="skip-link" href="#main-content">Skip to painting</a><div class="stage-backdrop" aria-hidden="true"></div><div id="void-stage" class="stage-host" aria-hidden="true"></div>${compactHtmlMarkup(renderCornerStamps())}${margins}<main id="main-content">${compactHtmlMarkup(options.body)}</main>${compactHtmlMarkup(renderFooter(Boolean(options.isSubpage)))}${options.includeCanvasChrome ? compactHtmlMarkup(renderWhisperDrawer()) : ""}</body></html>`;
 }
 
 function renderIndexBody(): string {
@@ -262,7 +262,7 @@ function renderIndexBody(): string {
   return `<div class="living-mural">
   <!-- STRATUM I: HEAVEN, INVERTED SKY-WHALES & THE PORTAL -->
   <section id="shore" class="dream-chamber stratum-heavens">
-    <h1 class="sr-only">Dennis Loska</h1>
+    <h1 class="sr-only">Into the Void</h1>
     <picture class="chamber-bg chamber-bg--lcp breath-plate" aria-hidden="true">
       <source srcset="${assetUrl("paintings/portal-monolith-mobile.avif")}" type="image/avif" media="(max-width: 640px)">
       <source srcset="${assetUrl("paintings/portal-monolith.avif")}" type="image/avif">
@@ -270,7 +270,7 @@ function renderIndexBody(): string {
       <img data-breath-plate="0" src="${assetUrl("paintings/portal-monolith.webp")}" alt="" width="1024" height="640" fetchpriority="high" decoding="async">
     </picture>
 
-    <!-- Authentic ghostly portrait of Dennis dissolved into the twilight mist -->
+    <!-- Authentic ghostly narrator portrait dissolved into the twilight mist -->
     <picture class="art-cutout cutout-narrator-bg"><source srcset="${assetUrl("paintings/narrator-butterflies.avif")}" type="image/avif"><img src="${assetUrl("paintings/narrator-butterflies.webp")}" alt="" width="640" height="360" fetchpriority="high" decoding="async"></picture>
 
     <!-- INVERTED SKY-WHALES swimming high across the heavens above Paradise! -->
@@ -640,7 +640,6 @@ function renderIndexBody(): string {
       )}
 
       <div class="wild-door wild-door--tooling" data-scroll-fx="descend">
-        <a class="bare-door-link" href="${Seo.escapeHtml(wTooling.href ?? "https://github.com/DennisLoska")}" target="_blank" rel="noopener noreferrer">github.com/DennisLoska -&gt;</a>
         <p>${Seo.escapeHtml(wTooling.summary)}</p>
       </div>
 
@@ -697,6 +696,8 @@ function renderIndexBody(): string {
     ${renderTalisman("cobalt-bear", "charm-float relic-pin rp-s6-2", "--tilt:5deg")}
     ${renderTalisman("alpha-omega", "charm-pulse relic-pin rp-s6-3", "--tilt:-4deg")}
 
+    <p class="void-passage" data-scroll-fx="fade-drift">a v✿id thrives in the absence of everything • that’s its essence: a cloud of noticing in the vast nothingness 𓃹 v✣id is a witness that dances with the dark and dares to channel light. v♡id came to reflect what revealed itself as a fluid collective with a fixed core. the purpose of v♩id is to project visions, not to own them; for everyone who dares to stare into the v𖦹id, the v0id stares back at them. dreamers are welcome to become part of this projection.</p>
+
     <div id="contact" class="farewell-altar" data-scroll-fx="descend">
       <p class="farewell-lead">${Seo.escapeHtml(ProfileData.CONTACT.body)}</p>
       <ul class="bare-socials" aria-label="Contact">${socialLinks}</ul>
@@ -714,7 +715,7 @@ function renderPrivacyBody(): string {
       <h2>What I refuse to know about you</h2>
       <ul class="subpage-list">
         <li><strong>Zero tracking:</strong> I do not know who you are, how long you stared at the whale, or how many relics you clicked. Honestly, that feels healthier for both of us.</li>
-        <li><strong>One tiny local switch:</strong> Your twilight veil preference lives strictly in your browser's <code>localStorage</code> under <code>loska.state.v1</code> and never leaves your machine.</li>
+        <li><strong>One tiny local switch:</strong> Your twilight veil preference lives strictly in your browser's <code>localStorage</code> under <code>void.state.v1</code> and never leaves your machine.</li>
         <li><strong>Self-hosted everything:</strong> All fonts, artworks, sprites, stylesheets, and scripts are served straight from this origin.</li>
         <li><strong>Cloudflare at the front door:</strong> This static page sits behind Cloudflare for speed and DDoS protection, which handles standard technical request metadata (like your IP address) at the edge so the site actually loads.</li>
         <li><strong>Direct email:</strong> If you write to <a href="mailto:${Seo.escapeHtml(SiteConfig.AUTHOR.email)}">${Seo.escapeHtml(SiteConfig.AUTHOR.email)}</a>, I will read it like a normal human being and not feed it into a marketing funnel.</li>
@@ -826,7 +827,7 @@ function generateOgCardPng(outPath: string): void {
   const chromium = candidates[0];
   const paintingWebp = path.join(ROOT, "assets", "paintings", "portal-monolith.webp");
   if (chromium && existsSync(paintingWebp)) {
-    const tmpDir = mkdtempSync(path.join(os.tmpdir(), "loska-og-"));
+    const tmpDir = mkdtempSync(path.join(os.tmpdir(), "void-og-"));
     try {
       const fontsDir = path.join(ROOT, "assets", "fonts");
       const htmlPath = path.join(tmpDir, "og.html");
@@ -847,7 +848,7 @@ h1{margin:0;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:84p
 <div class="scrim"></div>
 <div class="wrap">
   <div class="eyebrow">void &middot; vision !!</div>
-  <div><h1>DENNIS LOSKA</h1><div class="sub">living painting &middot; quiet local-first software &middot; wonder</div></div>
+  <div><h1>INTO THE VOID</h1><div class="sub">living painting &middot; quiet local-first software &middot; wonder</div></div>
   <div class="foot">void.telendil.com &nbsp; (\\_/)</div>
 </div></body></html>`;
       writeFileSync(htmlPath, html, "utf8");

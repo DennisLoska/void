@@ -2,7 +2,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, write
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { build as viteBuild } from "vite";
-import { LOSKA_LIVING_FILM } from "../src/movie/loskaFilmSpec";
+import { VOID_LIVING_FILM } from "../src/movie/voidFilmSpec";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const MOVIE_DIST = path.join(ROOT, "dist-movie");
@@ -24,7 +24,7 @@ interface CdpMessage {
 }
 
 function resolveChromium(): string {
-  const fromEnv = process.env.LOSKA_CHROMIUM?.trim();
+  const fromEnv = process.env.VOID_CHROMIUM?.trim();
   if (fromEnv && existsSync(fromEnv)) return fromEnv;
   for (const candidate of CHROMIUM_CANDIDATES) {
     if (existsSync(candidate)) return candidate;
@@ -74,7 +74,7 @@ async function buildMovieBundle(): Promise<void> {
 <html lang="en" data-theme="night" data-lens="chiaroscuro">
 <head>
   <meta charset="UTF-8">
-  <title>${LOSKA_LIVING_FILM.title}</title>
+  <title>${VOID_LIVING_FILM.title}</title>
   <style>${tokensCss}\n${movieCss}</style>
   <script type="module" src="/assets/${entryFile}"></script>
 </head>
@@ -247,29 +247,29 @@ async function terminateSubprocess(
 async function main(): Promise<void> {
   const durationArg = process.argv.find((a) => a.startsWith("--seconds="));
   const targetSeconds = durationArg
-    ? Math.min(LOSKA_LIVING_FILM.durationS, Math.max(1, Number(durationArg.split("=")[1])))
-    : LOSKA_LIVING_FILM.durationS;
+    ? Math.min(VOID_LIVING_FILM.durationS, Math.max(1, Number(durationArg.split("=")[1])))
+    : VOID_LIVING_FILM.durationS;
   const silent = process.argv.includes("--silent");
 
   mkdirSync(ARTIFACTS_DIR, { recursive: true });
   await buildMovieBundle();
 
-  const scoreWav = path.join(ARTIFACTS_DIR, "loska-ambient-score.wav");
+  const scoreWav = path.join(ARTIFACTS_DIR, "void-ambient-score.wav");
   if (!silent) {
     await synthesizeAmbientScore(scoreWav, targetSeconds);
   }
 
   const executable = resolveChromium();
-  const outMp4 = path.join(ARTIFACTS_DIR, "loska-living-film.mp4");
+  const outMp4 = path.join(ARTIFACTS_DIR, "void-living-film.mp4");
   const contactSheet = path.join(ARTIFACTS_DIR, "movie-contact-sheet.jpg");
 
-  const width = LOSKA_LIVING_FILM.width;
-  const height = LOSKA_LIVING_FILM.height;
-  const fps = LOSKA_LIVING_FILM.fps;
+  const width = VOID_LIVING_FILM.width;
+  const height = VOID_LIVING_FILM.height;
+  const fps = VOID_LIVING_FILM.fps;
   const totalFrames = Math.round(targetSeconds * fps);
 
   console.log(
-    `\nRendering ${LOSKA_LIVING_FILM.title} (${width}x${height} @ ${fps}fps, ${targetSeconds}s = ${totalFrames} frames)...`,
+    `\nRendering ${VOID_LIVING_FILM.title} (${width}x${height} @ ${fps}fps, ${targetSeconds}s = ${totalFrames} frames)...`,
   );
 
   let server: { url: string; stop: () => void } | null = null;
@@ -283,7 +283,7 @@ async function main(): Promise<void> {
 
   try {
     server = startMovieServer();
-    profileDir = mkdtempSync(path.join(tmpdir(), "loska-movie-"));
+    profileDir = mkdtempSync(path.join(tmpdir(), "void-movie-"));
 
     chrome = Bun.spawn(
       [
@@ -446,7 +446,7 @@ async function main(): Promise<void> {
       "Runtime.evaluate",
       {
         expression: `(async () => {
-          const movie = window.__LOSKA_MOVIE__;
+          const movie = window.__VOID_MOVIE__;
           if (!movie) throw new Error("Movie handle missing on window");
           await movie.ready;
           if (movie.isContextLost()) {
@@ -516,8 +516,8 @@ async function main(): Promise<void> {
         "Runtime.evaluate",
         {
           expression: `(() => {
-            window.__LOSKA_MOVIE__.seek(${f} / ${fps});
-            return !window.__LOSKA_MOVIE__.isContextLost();
+            window.__VOID_MOVIE__.seek(${f} / ${fps});
+            return !window.__VOID_MOVIE__.isContextLost();
           })()`,
           returnByValue: true,
         },
@@ -628,7 +628,7 @@ async function main(): Promise<void> {
     await terminateSubprocess(chrome);
     if (profileDir) {
       const root = path.resolve(tmpdir()) + path.sep;
-      if (path.resolve(profileDir).startsWith(`${root}loska-movie-`)) {
+      if (path.resolve(profileDir).startsWith(`${root}void-movie-`)) {
         rmSync(profileDir, { recursive: true, force: true });
       }
     }

@@ -424,7 +424,7 @@ void main() {
   }
 
   /**
-   * Computes Dennis's non-locking polymetric breathing envelope [0, 1] and subtle heartbeat pulse [0, 1]:
+   * Computes the non-locking polymetric breathing envelope [0, 1] and subtle heartbeat pulse [0, 1]:
    * - 0.07 Hz Macro Oceanic Tide (asymmetric 40% inhale / 60% cathedral exhale)
    * - 0.158 Hz Primary Resting Respiration (Tsukushi 76 BPM 2-bar breath)
    * - 0.246 Hz Counterpoint Breath (Donnie Darko 118 BPM 2-bar breath)
@@ -501,7 +501,7 @@ void main() {
       gl: {
         vertex: VERTEX_SOURCE,
         fragment: FRAGMENT_SOURCE,
-        name: "loska-living-organism",
+        name: "void-living-organism",
       },
       resources: {
         atmosphereUniforms: uniformGroup,

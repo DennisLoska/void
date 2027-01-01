@@ -43,7 +43,7 @@ function forwardAtmosphere(): void {
 
 async function loadLivingStage(): Promise<void> {
   if (stageLoading || stageController || !runtime.enableCanvas) return;
-  const container = document.getElementById("loska-stage");
+  const container = document.getElementById("void-stage");
   if (!container) return;
 
   stageLoading = true;
@@ -72,7 +72,7 @@ async function loadLivingStage(): Promise<void> {
 }
 
 function scheduleLivingStage(): void {
-  if (!runtime.enableCanvas || !document.getElementById("loska-stage")) {
+  if (!runtime.enableCanvas || !document.getElementById("void-stage")) {
     return;
   }
 
@@ -212,7 +212,7 @@ window.addEventListener(
 
 scheduleLivingStage();
 
-log.info("loska living canvas initialized", {
+log.info("void living canvas initialized", {
   version: runtime.buildVersion,
   canonical: runtime.canonicalOrigin,
   whisper: CollageData.HEX_CONSOLE_WHISPER,

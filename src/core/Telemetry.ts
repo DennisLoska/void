@@ -1,4 +1,4 @@
-import type { LoskaPerfSnapshot } from "../env";
+import type { VoidPerfSnapshot } from "../env";
 import { Logger } from "./Logger";
 
 export namespace Telemetry {
@@ -15,10 +15,10 @@ export namespace Telemetry {
 
   function publish(): void {
     if (typeof window === "undefined") return;
-    window.__LOSKA_PERF__ = snapshot();
+    window.__VOID_PERF__ = snapshot();
   }
 
-  export function snapshot(): LoskaPerfSnapshot {
+  export function snapshot(): VoidPerfSnapshot {
     return Object.freeze({
       longTasks,
       maxLongTaskMs,

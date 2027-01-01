@@ -1,10 +1,6 @@
 export namespace SiteConfig {
   export interface AuthorProfile {
-    readonly name: string;
-    readonly handle: string;
     readonly email: string;
-    readonly github: string;
-    readonly linkedin: string;
   }
 
   export interface PerformanceBudgets {
@@ -29,17 +25,13 @@ export namespace SiteConfig {
 
   export const CANONICAL_ORIGIN = `https://${DOMAINS.primary}`;
 
-  export const SITE_NAME = "Dennis Loska";
+  export const SITE_NAME = "void";
   export const DEFAULT_TITLE = "Into the Void";
   export const DEFAULT_DESCRIPTION =
-    "Local-first systems, generative cinema, and quiet software by Dennis Loska. Curious enough for the rabbit hole; grounded enough to climb the ladder.";
+    "Local-first systems, generative cinema, and quiet software. Curious enough for the rabbit hole; grounded enough to climb the ladder.";
 
   export const AUTHOR: AuthorProfile = Object.freeze({
-    name: "Dennis Loska",
-    handle: "DennisLoska",
     email: "codefree@proton.me",
-    github: "https://github.com/DennisLoska",
-    linkedin: "https://www.linkedin.com/in/dennisloska/",
   });
 
   export const ROUTES = Object.freeze(["/", "/privacy"] as const);

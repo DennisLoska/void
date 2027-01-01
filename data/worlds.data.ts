@@ -17,8 +17,6 @@ export namespace WorldsData {
       domain: "Systems & Developer Craft",
       summary:
         "Local-first tools, personal utilities, and quiet experiments built for clarity and restraint: software that stays simple so it gets out of your way.",
-      href: "https://github.com/DennisLoska",
-      linkLabel: "Explore on GitHub",
     },
     {
       id: "symbolic-notes",
