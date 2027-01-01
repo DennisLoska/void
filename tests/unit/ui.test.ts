@@ -88,6 +88,43 @@ describe("Navigation helpers", () => {
     ctrl.dispose();
   });
 
+  test("f toggles full screen, but not while typing or with a modifier", () => {
+    const calls: string[] = [];
+    const docListeners = new Map<string, (e: unknown) => void>();
+    const fakeWin = {
+      requestAnimationFrame: () => 1,
+      cancelAnimationFrame: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    };
+    const fakeDoc = {
+      defaultView: fakeWin,
+      fullscreenElement: null as unknown,
+      documentElement: {
+        requestFullscreen: async () => void calls.push("enter"),
+      },
+      exitFullscreen: async () => void calls.push("exit"),
+      querySelector: () => null,
+      addEventListener: (type: string, fn: (e: unknown) => void) => docListeners.set(type, fn),
+      removeEventListener: (type: string) => docListeners.delete(type),
+    };
+
+    const ctrl = Navigation.mount({ root: fakeDoc as unknown as Document });
+    const press = (extra: object = {}) =>
+      docListeners.get("keydown")?.({ key: "f", target: null, ...extra });
+
+    press();
+    fakeDoc.fullscreenElement = fakeDoc.documentElement;
+    press({ key: "F" });
+    press({ ctrlKey: true });
+    press({ metaKey: true });
+    press({ repeat: true });
+    press({ target: { tagName: "INPUT" } });
+    expect(calls).toEqual(["enter", "exit"]);
+
+    ctrl.dispose();
+  });
+
   test("gg, G, Ctrl+d/u, and : Vim bindings scroll cleanly and summon the Ex command bar", () => {
     let reduced = false;
     const scrollByCalls: Array<{ top?: number; behavior?: ScrollBehavior }> = [];

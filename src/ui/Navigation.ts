@@ -83,6 +83,18 @@ export namespace Navigation {
       return prefersReduced ? "auto" : "smooth";
     };
 
+    const toggleFullscreen = (): void => {
+      // iPhone Safari has no element fullscreen, so the key does nothing there.
+      const request = doc.fullscreenElement
+        ? doc.exitFullscreen?.()
+        : doc.documentElement.requestFullscreen?.();
+      request?.catch((error: unknown) => {
+        log.warn("Fullscreen request refused", {
+          reason: error instanceof Error ? error.message : String(error),
+        });
+      });
+    };
+
     const onKeyDown = (event: KeyboardEvent): void => {
       if (event.altKey || event.metaKey) {
         lastGPressAt = 0;
@@ -128,6 +140,14 @@ export namespace Navigation {
       }
 
       lastGPressAt = 0;
+
+      if (event.key === "f" || event.key === "F") {
+        if (!event.repeat) {
+          event.preventDefault?.();
+          toggleFullscreen();
+        }
+        return;
+      }
 
       if (event.key === "G") {
         const maxTop = Math.max(0, doc.documentElement.scrollHeight - win.innerHeight);
