@@ -17,8 +17,8 @@
 3. **Clean TypeScript Namespaces**: Export domain, core, config, data, canvas, and UI APIs as clean PascalCase `export namespace` modules.
 4. **Single Console Sink (`Logger`)**: ESLint enforces `no-console: "error"` across `config/`, `data/`, and `src/` except `src/core/Logger.ts`. All runtime logs go through `Logger.scope(...)`.
 5. **Performance & SEO Contract**:
-   - Lighthouse: 100/100 across Performance, Accessibility, Best Practices, and SEO (Mobile and Desktop).
-   - Chrome DevTools flame graph: 0 main-thread long tasks (> 50ms), CLS = 0, smooth PixiJS v8 WebGL2 rendering with automatic pause when hidden and full respect for `prefers-reduced-motion`.
+   - Lighthouse: 100/100 across Performance, Accessibility, Best Practices, and SEO (Mobile and Desktop). CI runners accept 95+ performance.
+   - Chrome DevTools flame graph: 0 main-thread long tasks (> 50ms; > 100ms on GPU-less CI runners), CLS = 0, smooth PixiJS v8 WebGL2 rendering with automatic pause when hidden and full respect for `prefers-reduced-motion`.
    - PixiJS v8 must stay dynamically imported after first paint so initial FCP/LCP/TBT remain untouched.
 6. **Art Direction & Hygiene**:
    - Never emit the em-dash character (U+2014) anywhere in source, content, comments, docs, or commit messages.
