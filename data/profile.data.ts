@@ -46,15 +46,15 @@ export namespace ProfileData {
     eyebrow: "01 · ORIGINS",
     heading: "Between the void and the workshop.",
     paragraphs: Object.freeze([
-      "I grew up fascinated by how systems work underneath the surface. University pulled me through algorithms, data structures, and machine learning; an internship in Portugal taught me how real products ship under pressure; ever since, engineering, art, and quiet discipline have belonged to the same workshop.",
+      "I grew up fascinated by how systems work underneath the surface. University pulled me through algorithms, data structures, and machine learning; ever since, engineering, art, and quiet discipline have belonged to the same workshop.",
       "Most days I explore hands-on side projects, read old books, write, and learn whatever craft pulls at my curiosity. I care deeply about simplicity and refusing to overcomplicate what can stay clear - except in my artistic expressions, where the layers are allowed to run wild.",
-      "Outside the screen, I move toward open water, pine trails, and long climbs. I run, hike, train calisthenics, paddleboard on calm lakes, and in 2022 I cycled solo all the way across Germany to the Swiss Alps. Discipline of body and clarity of mind tend to travel together.",
+      "Outside the screen, I move toward open water, pine trails, and long climbs. I run, hike, train calisthenics, and paddleboard on calm lakes. Discipline of body and clarity of mind tend to travel together.",
       "Beneath all of it is a simple compass: I am a Christian, trying to live as a follower of Christ without boxing myself into a label. I read books, write, study psychology and symbolic alchemy, and widen my horizon through the window of art, inviting beauty, passion, and quiet wonder into everyday life.",
     ]),
     quietFacts: Object.freeze([
       { label: "Faith", value: "Christian, follower of Christ" },
       { label: "Craft", value: "Local-first tools, side projects, writing, visual worlds" },
-      { label: "Movement", value: "Running, hiking, calisthenics, open-water SUP, solo cycling to Switzerland" },
+      { label: "Movement", value: "Running, hiking, calisthenics, open-water SUP, cycling" },
     ]),
   });
 

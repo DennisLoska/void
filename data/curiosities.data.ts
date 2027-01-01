@@ -129,7 +129,7 @@ export namespace CuriositiesData {
       category: "outdoors",
       title: "Long Roads & Open Water",
       subtitle: "Solo Road Cycling · Stand-Up Paddling",
-      note: "In 2022 I cycled solo all the way across Germany to the Swiss Alps. Long miles on a bike, trails through the pines, and calm open water on a paddleboard keep me awake to the real world.",
+      note: "Long miles on a bike, trails through the pines, and calm open water on a paddleboard keep me awake to the real world.",
       tag: "Presence",
     },
   ]);
