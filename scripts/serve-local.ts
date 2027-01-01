@@ -322,8 +322,8 @@ export function startLocalServer(options: LocalServerOptions = {}): LocalServerH
   }
 
   const canonicalDist = realpathSync(distDir);
-  const host = options.host ?? process.env.LOSKA_HOST ?? "127.0.0.1";
-  const parsedEnvPort = Number.parseInt(process.env.LOSKA_PORT ?? "4173", 10);
+  const host = options.host ?? process.env.VOID_HOST ?? "127.0.0.1";
+  const parsedEnvPort = Number.parseInt(process.env.VOID_PORT ?? "4173", 10);
   const port = options.port ?? (Number.isFinite(parsedEnvPort) ? parsedEnvPort : 4173);
 
   const headersFile = path.join(canonicalDist, "_headers");
@@ -485,7 +485,7 @@ export function startLocalServer(options: LocalServerOptions = {}): LocalServerH
 
 if (import.meta.main) {
   const handle = startLocalServer();
-  console.log(`loska local static server listening on ${handle.url}`);
+  console.log(`void local static server listening on ${handle.url}`);
 
   let shuttingDown = false;
   const shutdown = async (signal: string): Promise<void> => {

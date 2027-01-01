@@ -13,7 +13,7 @@ export namespace Store {
 
   export type Listener = (state: ClientState) => void;
 
-  const STORAGE_KEY = "loska.state.v1";
+  const STORAGE_KEY = "void.state.v1";
   const log = Logger.scope("store");
 
   const listeners = new Set<Listener>();

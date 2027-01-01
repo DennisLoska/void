@@ -11,7 +11,7 @@ export namespace CollageData {
   }
 
   /**
-   * Verified public-domain excerpts drawn straight from Dennis's 97-book library
+   * Verified public-domain excerpts drawn straight from a 97-book library
    * for translucent double-exposed book-page washes across the living painting.
    */
   export const BOOK_VEILS: readonly BookVeil[] = Object.freeze([

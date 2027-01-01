@@ -37,8 +37,8 @@ jobs:
 
       - name: Build static site
         env:
-          SITE_CANONICAL_URL: https://dennisloska.com
-          SITE_ALTERNATE_DOMAINS: loska.dev
+          SITE_CANONICAL_URL: https://void.telendil.com
+          SITE_ALTERNATE_DOMAINS: ""
           SITE_LOG_LEVEL: warn
         run: bun run build
 
@@ -49,7 +49,7 @@ jobs:
         uses: actions/upload-artifact@v4
         if: github.event_name != 'pull_request'
         with:
-          name: loska-dist
+          name: void-dist
           path: dist
           if-no-files-found: error
           retention-days: 1
@@ -64,12 +64,12 @@ jobs:
       deployments: write
     environment:
       name: cloudflare-pages
-      url: https://dennisloska.com
+      url: https://void.telendil.com
     steps:
       - name: Download static artifact
         uses: actions/download-artifact@v4
         with:
-          name: loska-dist
+          name: void-dist
           path: dist
 
       - name: Check Cloudflare credentials
@@ -92,4 +92,4 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-          command: pages deploy dist --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT || 'loska' }} --branch=master --commit-hash=${{ github.sha }} --commit-dirty=true
+          command: pages deploy dist --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT || 'void' }} --branch=master --commit-hash=${{ github.sha }} --commit-dirty=true

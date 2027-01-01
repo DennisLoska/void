@@ -167,7 +167,7 @@ interface PageInspection {
 }
 
 function resolveChromium(): string {
-  const fromEnv = process.env.LOSKA_CHROMIUM?.trim();
+  const fromEnv = process.env.VOID_CHROMIUM?.trim();
   if (fromEnv && existsSync(fromEnv)) return fromEnv;
   for (const candidate of CHROMIUM_CANDIDATES) {
     if (existsSync(candidate)) return candidate;
@@ -176,7 +176,7 @@ function resolveChromium(): string {
     const found = Bun.which(bin);
     if (found) return found;
   }
-  throw new Error("No Chromium binary found. Set LOSKA_CHROMIUM or install /usr/bin/chromium.");
+  throw new Error("No Chromium binary found. Set VOID_CHROMIUM or install /usr/bin/chromium.");
 }
 
 function argText(arg: { type?: string; value?: unknown; description?: string }): string {
@@ -190,7 +190,7 @@ async function main(): Promise<void> {
   mkdirSync(SCREENSHOTS_DIR, { recursive: true });
   const server = startLocalServer({ port: 0 });
   const executable = resolveChromium();
-  const profileDir = mkdtempSync(path.join(tmpdir(), "loska-visual-"));
+  const profileDir = mkdtempSync(path.join(tmpdir(), "void-visual-"));
 
   const proc = Bun.spawn(
     [
@@ -214,7 +214,7 @@ async function main(): Promise<void> {
 
   const cleanupProfile = (): void => {
     const root = path.resolve(tmpdir()) + path.sep;
-    if (path.resolve(profileDir).startsWith(`${root}loska-visual-`)) {
+    if (path.resolve(profileDir).startsWith(`${root}void-visual-`)) {
       rmSync(profileDir, { recursive: true, force: true });
     }
   };
@@ -430,7 +430,7 @@ async function main(): Promise<void> {
 
       // Reset persisted theme/lens state before applying target mode.
       await evaluate<void>(`(async () => {
-        try { localStorage.removeItem("loska.state.v1"); } catch {}
+        try { localStorage.removeItem("void.state.v1"); } catch {}
         if (document.fonts && document.fonts.ready) {
           await document.fonts.ready;
         }

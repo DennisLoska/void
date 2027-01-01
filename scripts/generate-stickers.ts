@@ -29,7 +29,7 @@ function pixelGrid(
 }
 
 /**
- * 44 100% original dreamcore, pixel-art, storybook, and hand-inked stickers/talismans for loska.
+ * 44 100% original dreamcore, pixel-art, storybook, and hand-inked stickers/talismans for void.
  */
 const STICKERS: Record<string, string> = {
   "starry-bunny.svg": `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="176" viewBox="0 0 160 176">
@@ -365,7 +365,7 @@ const STICKERS: Record<string, string> = {
     2,
   ),
 
-  // === 27 NEW PERSONAL DENNIS + LUNA/VOID DREAMCORE & LOTHENDIL STICKERS ===
+  // === 27 NEW PERSONAL + LUNA/VOID DREAMCORE & LOTHENDIL STICKERS ===
 
   "myko-mushroom.svg": `<svg xmlns="http://www.w3.org/2000/svg" width="144" height="156" viewBox="0 0 144 156">
   <ellipse cx="72" cy="138" rx="34" ry="8" fill="#180d2e" opacity="0.34"/>

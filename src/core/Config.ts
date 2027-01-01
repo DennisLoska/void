@@ -23,11 +23,11 @@ export namespace Config {
 
   export function create(overrides: Partial<RuntimeConfig> = {}): RuntimeConfig {
     const definedOrigin =
-      typeof __LOSKA_CANONICAL_URL__ === "string" ? __LOSKA_CANONICAL_URL__ : undefined;
+      typeof __VOID_CANONICAL_URL__ === "string" ? __VOID_CANONICAL_URL__ : undefined;
     const definedLevel =
-      typeof __LOSKA_LOG_LEVEL__ === "string" ? __LOSKA_LOG_LEVEL__ : undefined;
+      typeof __VOID_LOG_LEVEL__ === "string" ? __VOID_LOG_LEVEL__ : undefined;
     const definedVersion =
-      typeof __LOSKA_BUILD_VERSION__ === "string" ? __LOSKA_BUILD_VERSION__ : "dev";
+      typeof __VOID_BUILD_VERSION__ === "string" ? __VOID_BUILD_VERSION__ : "dev";
 
     return Object.freeze({
       canonicalOrigin: SiteConfig.normalizeOrigin(overrides.canonicalOrigin ?? definedOrigin),

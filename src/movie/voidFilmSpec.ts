@@ -10,14 +10,14 @@ const cur = (id: string): string =>
   CuriositiesData.ITEMS.find((c) => c.id === id)?.note ?? "";
 
 /**
- * 4D Time-Axis Cinema Adaptation of `loska` v1:
+ * 4D Time-Axis Cinema Adaptation of `void` v1:
  * Translates all 6 vertical strata into 6 continuous, crossfading 1920x1080 cinema Acts (78s @ 24fps)
  * with radial-mist multi-plate compositing, 5 simultaneous typographic registers,
  * zero-CLS thesis typewriters, and deterministic 6fps Vortex animated sprites.
  */
-export const LOSKA_LIVING_FILM: LivingFilm.LivingFilmSpec = {
-  id: "loska-living-mural-v1",
-  title: "Dennis Loska - Between the Void and the Workshop",
+export const VOID_LIVING_FILM: LivingFilm.LivingFilmSpec = {
+  id: "void-living-mural-v1",
+  title: "Into the Void - Between the Void and the Workshop",
   width: 1920,
   height: 1080,
   fps: 24,
@@ -1253,7 +1253,7 @@ export const LOSKA_LIVING_FILM: LivingFilm.LivingFilmSpec = {
         {
           id: "v6-colophon",
           register: "colophon",
-          text: "dennis loska · dennisloska.com · loska.dev · soli deo gloria",
+          text: "void · void.telendil.com · soli deo gloria",
           font: "mono",
           tone: "silver",
           sizePx: 15,

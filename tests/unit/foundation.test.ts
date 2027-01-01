@@ -121,7 +121,7 @@ describe("Core namespaces: Config, Logger, Store, Telemetry", () => {
     expect(rehydrated.lens).toBe("dreamcore");
     expect(rehydrated.ladderIndex).toBe(6);
 
-    storage.setItem("loska.state.v1", "{not-valid-json");
+    storage.setItem("void.state.v1", "{not-valid-json");
     const recovered = Store.hydrate(storage);
     expect(recovered.theme).toBe(SiteConfig.DEFAULT_THEME);
     unsubscribe();
@@ -146,7 +146,7 @@ describe("Domain namespaces: Seo, Ascent, Atmosphere", () => {
     });
     expect(head).toContain('<link rel="canonical" href="https://void.telendil.com/">');
     expect(head).toContain('application/ld+json');
-    expect(head).toContain("https://github.com/DennisLoska");
+    expect(head).not.toMatch(/dennis|loska/i);
 
     expect(Seo.buildRobotsTxt("https://void.telendil.com")).toContain(
       "Sitemap: https://void.telendil.com/sitemap.xml",
@@ -155,7 +155,7 @@ describe("Domain namespaces: Seo, Ascent, Atmosphere", () => {
       "<loc>https://void.telendil.com/privacy</loc>",
     );
     expect(Seo.buildLlmsTxt("https://void.telendil.com")).toContain("https://void.telendil.com/");
-    expect(JSON.parse(Seo.buildManifest()).name).toBe("Dennis Loska");
+    expect(JSON.parse(Seo.buildManifest()).name).toBe("void");
   });
 
   test("Ascent models snakes, Jacob's ladder, deep descent, and summit completion", () => {

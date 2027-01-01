@@ -191,7 +191,8 @@ describe("Built static editorial site & SEO invariants", () => {
     expect(indexHtml).toContain('/paintings/portal-monolith.avif?v=');
     expect(indexHtml).toContain('/paintings/narrator-butterflies.avif?v=');
     expect(indexHtml).toContain("user-select:none");
-    expect(indexHtml).toContain('<h1 class="sr-only">Dennis Loska</h1>');
+    expect(indexHtml).toContain('<h1 class="sr-only">Into the Void</h1>');
+    expect(indexHtml).not.toMatch(/dennis|loska/i);
     expect(indexHtml).toContain('<p class="vertical-manifesto" aria-hidden="true">offline is the new peace</p>');
     expect(indexHtml).not.toContain("lux in tenebris // offline");
     expect(indexHtml).not.toContain("slow beats frantic");
@@ -360,7 +361,7 @@ describe("Built static editorial site & SEO invariants", () => {
     }
   });
 
-  test("embeds valid JSON-LD Person and WebSite graph referencing void.telendil.com", () => {
+  test("embeds valid JSON-LD WebSite graph without a Person referencing void.telendil.com", () => {
     const indexHtml = readFileSync(path.join(DIST, "index.html"), "utf8");
     const jsonLd = extractJsonLd(indexHtml);
     expect(jsonLd["@context"]).toBe("https://schema.org");
@@ -370,10 +371,8 @@ describe("Built static editorial site & SEO invariants", () => {
 
     const person = graph.find((node) => node["@type"] === "Person");
     const website = graph.find((node) => node["@type"] === "WebSite");
-    expect(person).toBeDefined();
+    expect(person).toBeUndefined();
     expect(website).toBeDefined();
-    expect(person?.name).toBe("Dennis Loska");
-    expect(String(person?.url)).toContain("void.telendil.com");
     expect(String(website?.url)).toContain("void.telendil.com");
   });
 

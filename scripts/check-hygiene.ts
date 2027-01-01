@@ -4,7 +4,7 @@ import { brotliCompressSync, constants as zlibConstants, gzipSync } from "node:z
 import { SiteConfig } from "../config/site.config";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const DIST = path.resolve(process.env.LOSKA_OUT || path.join(ROOT, "dist"));
+const DIST = path.resolve(process.env.VOID_OUT || path.join(ROOT, "dist"));
 
 const SOURCE_SCAN_DIRS = ["config", "data", "src", "assets", "scripts", "tests", "docs", ".github"];
 const ROOT_FILES = [

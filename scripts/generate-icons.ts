@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * Deterministic brand icon generator for loska (dennisloska.com & loska.dev).
+ * Deterministic brand icon generator for void (void.telendil.com).
  *
  * Renders multi-size PNGs, multi-frame favicon.ico, and the dark/light visual
  * contact sheet from assets/brand/icon-master.svg using system rsvg-convert
@@ -16,7 +16,7 @@ const ROOT = resolve(import.meta.dirname, "..");
 const DEFAULT_BRAND_DIR = join(ROOT, "assets", "brand");
 const DEFAULT_MASTER_PNG = join(DEFAULT_BRAND_DIR, "icon-master.png");
 const DEFAULT_MASTER_SVG = join(DEFAULT_BRAND_DIR, "icon-master.svg");
-const DEFAULT_PREVIEW_PATH = join(ROOT, "artifacts", "loska-icon-preview.png");
+const DEFAULT_PREVIEW_PATH = join(ROOT, "artifacts", "void-icon-preview.png");
 
 const RSVG_CONVERT = "/usr/bin/rsvg-convert";
 const MAGICK = "/usr/bin/magick";
@@ -189,7 +189,7 @@ function buildPixelatedZoomDataUri(srcPngPath: string, outWidth: number, outHeig
 
 /**
  * Renders the side-by-side Dark Surface vs Light Surface inspection contact sheet
- * (docs/media/loska-icon-preview.png).
+ * (docs/media/void-icon-preview.png).
  */
 export function buildPreviewSheet(brandDir: string, outPath: string): void {
   mkdirSync(dirname(outPath), { recursive: true });
@@ -214,7 +214,7 @@ export function buildPreviewSheet(brandDir: string, outPath: string): void {
   <g transform="translate(${x}, 0)">
     <rect width="600" height="620" fill="${bg}"/>
     <text x="36" y="42" fill="${fg}" font-family="sans-serif" font-size="16" font-weight="600" letter-spacing="1.2">${label}</text>
-    <text x="36" y="64" fill="${sub}" font-family="monospace" font-size="12">LOSKA NARROW GATE ICON SUITE</text>
+    <text x="36" y="64" fill="${sub}" font-family="monospace" font-size="12">VOID NARROW GATE ICON SUITE</text>
 
     <!-- 512px master shown at 320px -->
     <image href="${img512}" x="36" y="88" width="320" height="320"/>
@@ -237,13 +237,13 @@ export function buildPreviewSheet(brandDir: string, outPath: string): void {
     <!-- Mock T3 Code sidebar row (28px) -->
     <rect x="36" y="458" width="320" height="52" rx="10" fill="${cardBg}" stroke="${border}" stroke-width="1"/>
     <image href="${img32}" x="50" y="470" width="28" height="28"/>
-    <text x="90" y="489" fill="${fg}" font-family="sans-serif" font-size="15" font-weight="500">loska</text>
+    <text x="90" y="489" fill="${fg}" font-family="sans-serif" font-size="15" font-weight="500">void</text>
     <text x="148" y="489" fill="${sub}" font-family="monospace" font-size="12">T3 sidebar row (28px)</text>
 
     <!-- Mock browser tab (16px) -->
     <rect x="36" y="526" width="320" height="44" rx="8" fill="${cardBg}" stroke="${border}" stroke-width="1"/>
     <image href="${img16}" x="52" y="540" width="16" height="16"/>
-    <text x="78" y="553" fill="${fg}" font-family="sans-serif" font-size="13">Dennis Loska</text>
+    <text x="78" y="553" fill="${fg}" font-family="sans-serif" font-size="13">void</text>
     <text x="36" y="592" fill="${sub}" font-family="monospace" font-size="11">browser tab favicon (16px)</text>
   </g>`;
 

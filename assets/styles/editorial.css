@@ -1283,6 +1283,20 @@ html[data-relics-awakened="true"] .spiral-core-sigil {
   justify-content: flex-end;
 }
 
+.void-passage {
+  position: relative;
+  z-index: 3;
+  max-width: 34rem;
+  margin: 4rem auto 2rem;
+  padding-inline: 1.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  line-height: 1.9;
+  text-align: center;
+  color: #f2f0f7;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+}
+
 .stratum-abyss .book-curtain--nw {
   top: 22%;
   left: 4%;

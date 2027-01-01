@@ -1,4 +1,4 @@
-export interface LoskaPerfSnapshot {
+export interface VoidPerfSnapshot {
   readonly longTasks: number;
   readonly maxLongTaskMs: number;
   readonly cls: number;
@@ -10,12 +10,12 @@ export interface LoskaPerfSnapshot {
 }
 
 declare global {
-  const __LOSKA_CANONICAL_URL__: string | undefined;
-  const __LOSKA_LOG_LEVEL__: string | undefined;
-  const __LOSKA_BUILD_VERSION__: string | undefined;
+  const __VOID_CANONICAL_URL__: string | undefined;
+  const __VOID_LOG_LEVEL__: string | undefined;
+  const __VOID_BUILD_VERSION__: string | undefined;
 
   interface Window {
-    __LOSKA_PERF__?: LoskaPerfSnapshot;
+    __VOID_PERF__?: VoidPerfSnapshot;
   }
 }
 
