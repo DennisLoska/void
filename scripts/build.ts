@@ -376,7 +376,6 @@ function renderIndexBody(): string {
     <div class="mirror-footer-whisper">
       <span class="mirrored-line" aria-hidden="true">the silence of the sky waits above the mountain</span>
       <span class="relic-counter" data-relic-count aria-live="polite">0 / 26 relics awakened</span>
-      <span class="mirror-clock" aria-hidden="true">21:12</span>
     </div>
   </section>
 
@@ -847,7 +846,7 @@ h1{margin:0;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:84p
 <img class="bg" src="file://${paintingWebp}" alt="">
 <div class="scrim"></div>
 <div class="wrap">
-  <div class="eyebrow">void &middot; vision !! &middot; berlin</div>
+  <div class="eyebrow">void &middot; vision !!</div>
   <div><h1>DENNIS LOSKA</h1><div class="sub">living painting &middot; quiet local-first software &middot; wonder</div></div>
   <div class="foot">void.telendil.com &nbsp; (\\_/)</div>
 </div></body></html>`;

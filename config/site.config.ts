@@ -2,8 +2,6 @@ export namespace SiteConfig {
   export interface AuthorProfile {
     readonly name: string;
     readonly handle: string;
-    readonly location: string;
-    readonly timezone: string;
     readonly email: string;
     readonly github: string;
     readonly linkedin: string;
@@ -39,8 +37,6 @@ export namespace SiteConfig {
   export const AUTHOR: AuthorProfile = Object.freeze({
     name: "Dennis Loska",
     handle: "DennisLoska",
-    location: "Berlin, Germany",
-    timezone: "Europe/Berlin",
     email: "codefree@proton.me",
     github: "https://github.com/DennisLoska",
     linkedin: "https://www.linkedin.com/in/dennisloska/",

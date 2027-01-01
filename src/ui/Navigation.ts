@@ -1,4 +1,3 @@
-import { SiteConfig } from "../../config/site.config";
 import { Logger } from "../core/Logger";
 import { Ascent } from "../domain/Ascent";
 import { ThemeController } from "./ThemeController";
@@ -8,7 +7,6 @@ export namespace Navigation {
     readonly root?: Document;
     readonly onScrollProgress?: (ratio: number) => void;
     readonly onOpenCommandBar?: () => void;
-    readonly clockIntervalMs?: number;
   }
 
   export interface Controller {
@@ -18,17 +16,6 @@ export namespace Navigation {
 
   const log = Logger.scope("ui:nav");
   const RAIL_TRAVEL_PX = 105;
-
-  const berlinFormatter = new Intl.DateTimeFormat("de-DE", {
-    timeZone: SiteConfig.AUTHOR.timezone,
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  });
-
-  export function formatBerlinTime(date: Date = new Date()): string {
-    return berlinFormatter.format(date);
-  }
 
   export function computeScrollRatio(
     scrollY: number,
@@ -50,17 +37,9 @@ export namespace Navigation {
     const railCode = doc.querySelector<HTMLElement>("[data-rail-code]");
     const railLabel = doc.querySelector<HTMLElement>("[data-rail-label]");
     const railMarker = doc.querySelector<HTMLElement>("[data-rail-marker]");
-    const railClock = doc.querySelector<HTMLElement>("[data-rail-clock]");
-    const hudClock = doc.querySelector<HTMLElement>("[data-hud-clock]");
 
     let rafId = 0;
     let lastRatio = -1;
-
-    const updateClock = (): void => {
-      const hhmm = formatBerlinTime();
-      if (railClock) railClock.textContent = `${hhmm} BER`;
-      if (hudClock) hudClock.textContent = hhmm;
-    };
 
     const updateScroll = (): void => {
       rafId = 0;
@@ -168,27 +147,18 @@ export namespace Navigation {
     win.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
     win.addEventListener("resize", onResize, { passive: true });
 
-    updateClock();
     scheduleScrollUpdate();
-
-    const clockIntervalMs = options.clockIntervalMs ?? 30_000;
-    const clockTimer =
-      railClock || hudClock ? win.setInterval(updateClock, clockIntervalMs) : null;
     log.debug("Navigation controller mounted");
 
     return {
       refresh() {
         lastRatio = -1;
-        updateClock();
         updateScroll();
       },
       dispose() {
         if (rafId !== 0) {
           win.cancelAnimationFrame(rafId);
           rafId = 0;
-        }
-        if (clockTimer !== null) {
-          win.clearInterval(clockTimer);
         }
         doc.removeEventListener("keydown", onKeyDown);
         win.removeEventListener("scroll", scheduleScrollUpdate);

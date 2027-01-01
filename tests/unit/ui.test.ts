@@ -38,14 +38,6 @@ function contrastRatio(fgHex: string, bgHex: string): number {
 }
 
 describe("Navigation helpers", () => {
-  test("formats Berlin clock in 24-hour HH:MM across CET and CEST", () => {
-    const winterUtc = new Date("2026-01-15T21:22:00Z"); // UTC+1 -> 22:22
-    const summerUtc = new Date("2026-07-15T20:22:00Z"); // UTC+2 -> 22:22
-    expect(Navigation.formatBerlinTime(winterUtc)).toBe("22:22");
-    expect(Navigation.formatBerlinTime(summerUtc)).toBe("22:22");
-    expect(Navigation.formatBerlinTime()).toMatch(/^\d{2}:\d{2}$/);
-  });
-
   test("computes bounded scroll ratios safely", () => {
     expect(Navigation.computeScrollRatio(0, 2000, 1000)).toBe(0);
     expect(Navigation.computeScrollRatio(500, 2000, 1000)).toBe(0.5);
