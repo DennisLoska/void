@@ -42,10 +42,6 @@ export namespace Seo {
           name: SiteConfig.AUTHOR.name,
           alternateName: SiteConfig.AUTHOR.handle,
           url: `${base}/`,
-          homeLocation: {
-            "@type": "Place",
-            name: SiteConfig.AUTHOR.location,
-          },
           email: `mailto:${SiteConfig.AUTHOR.email}`,
           sameAs,
           knowsAbout: [
