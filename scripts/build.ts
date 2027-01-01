@@ -262,6 +262,7 @@ function renderIndexBody(): string {
   return `<div class="living-mural">
   <!-- STRATUM I: HEAVEN, INVERTED SKY-WHALES & THE PORTAL -->
   <section id="shore" class="dream-chamber stratum-heavens">
+    <p class="sl vp vp-1">a v✿id thrives in the absence of everything</p>
     <h1 class="sr-only">Into the Void</h1>
     <picture class="chamber-bg chamber-bg--lcp breath-plate" aria-hidden="true">
       <source srcset="${assetUrl("paintings/portal-monolith-mobile.avif")}" type="image/avif" media="(max-width: 640px)">
@@ -421,6 +422,7 @@ function renderIndexBody(): string {
     <!-- Pure free-form painterly writing: independent vertical, diagonal, black & muted-white notes (ZERO titles, ZERO cards!) -->
     <div class="mural-flow mural-flow--eden">
       <p class="free-ink free-ink--origin-a" data-scroll-fx="descend">${Seo.escapeHtml(ProfileData.ORIGINS.paragraphs[0]!)}</p>
+      <p class="sl vp vp-2">that’s its essence: a cloud of noticing in the vast nothingness 𓃹</p>
       <p class="free-ink free-ink--vertical" aria-hidden="true">no car radio &middot; sitting with the rattle &middot; Fruechte, nicht Wuensche</p>
       <p class="free-ink free-ink--origin-b" data-scroll-fx="fade-drift">${Seo.escapeHtml(ProfileData.ORIGINS.paragraphs[1]!)}</p>
 
@@ -504,6 +506,7 @@ function renderIndexBody(): string {
         <blockquote class="free-epigraph" data-scroll-fx="descend">&ldquo;${book("dostoevsky-responsible")}&rdquo;<cite>Fyodor Dostoevsky, The Brothers Karamazov</cite></blockquote>
         <p class="free-ink free-ink--sacrifice" data-scroll-fx="turn">Sacrifice is a contract with your future self. <span>reduce suffering through suffering into the void.</span></p>
         <p class="free-ink free-ink--origin-c" data-scroll-fx="fade-drift">${Seo.escapeHtml(ProfileData.ORIGINS.paragraphs[2]!)}</p>
+        <p class="sl vp vp-3">v✣id is a witness that dances with the dark and dares to channel light.</p>
         <p class="ghost-note ghost-note--mono-right" data-scroll-fx="descend">${training.note}</p>
         <p class="ghost-note ghost-note--faint-left" data-scroll-fx="fade-drift">I never want the machine speaking in my place. I bring the raw essence of my own soul to the dialogue, speak my truth into being, and sow silicon seeds that carry living meaning back into real soil.</p>
       </div>
@@ -571,6 +574,7 @@ function renderIndexBody(): string {
       <p class="forest-raw-hand" data-scroll-fx="descend">${Seo.escapeHtml(ProfileData.PILLARS[1]!.body)} ${symbolic.note}</p>
 
       <p class="forest-side-note" data-scroll-fx="fade-drift">${sideProjects.note} ${discipline.note} ${Seo.escapeHtml(ProfileData.PILLARS[3]!.body)}</p>
+      <p class="sl vp vp-4">v♡id came to reflect what revealed itself as a fluid collective with a fixed core.</p>
     </div>
 
     <p class="edge-upside edge-upside--bottom" aria-hidden="true">where you tend a rose, a thistle cannot grow &middot; patience and quiet diligence</p>
@@ -644,6 +648,7 @@ function renderIndexBody(): string {
       </div>
 
       <p class="wild-door wild-door--notes" data-scroll-fx="fade-drift">${Seo.escapeHtml(wNotes.summary)}</p>
+      <p class="sl vp vp-5">the purpose of v♩id is to project visions, not to own them;</p>
 
       <p class="wild-door wild-door--cinema" data-scroll-fx="turn">${Seo.escapeHtml(wCinema.summary)}</p>
 
@@ -696,7 +701,8 @@ function renderIndexBody(): string {
     ${renderTalisman("cobalt-bear", "charm-float relic-pin rp-s6-2", "--tilt:5deg")}
     ${renderTalisman("alpha-omega", "charm-pulse relic-pin rp-s6-3", "--tilt:-4deg")}
 
-    <p class="void-passage" data-scroll-fx="fade-drift">a v✿id thrives in the absence of everything • that’s its essence: a cloud of noticing in the vast nothingness 𓃹 v✣id is a witness that dances with the dark and dares to channel light. v♡id came to reflect what revealed itself as a fluid collective with a fixed core. the purpose of v♩id is to project visions, not to own them; for everyone who dares to stare into the v𖦹id, the v0id stares back at them. dreamers are welcome to become part of this projection.</p>
+    <p class="sl vp vp-6">for everyone who dares to stare into the v𖦹id, the v0id stares back at them.</p>
+    <p class="sl vp vp-7">dreamers are welcome to become part of this projection.</p>
 
     <div id="contact" class="farewell-altar" data-scroll-fx="descend">
       <p class="farewell-lead">${Seo.escapeHtml(ProfileData.CONTACT.body)}</p>
