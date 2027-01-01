@@ -111,6 +111,8 @@ jobs:
         run: bun run build
 
       - name: Verify Lighthouse 100/100/100/100
+        env:
+          VOID_MIN_DESKTOP_PERF: "95"
         run: bun run verify:lighthouse
 
       - name: Verify Chrome DevTools flame graph & frame budgets

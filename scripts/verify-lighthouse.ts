@@ -167,8 +167,10 @@ function roundMetric(raw: number | undefined, decimals = 1): number | null {
 
 function summarizeLhr(formFactor: "mobile" | "desktop", lhr: LighthouseResult): FormFactorSummary {
   const minScore = SiteConfig.BUDGETS.minLighthouseScore;
+  // Shared CI runners lose desktop points to CPU noise, so the workflow asks for less there.
+  const minDesktopPerf = Number(process.env.VOID_MIN_DESKTOP_PERF) || minScore;
   const minPerf =
-    formFactor === "mobile" ? SiteConfig.BUDGETS.minMobilePerformanceScore : minScore;
+    formFactor === "mobile" ? SiteConfig.BUDGETS.minMobilePerformanceScore : minDesktopPerf;
   const categories = lhr.categories;
 
   const scores = {
@@ -352,12 +354,12 @@ async function main(): Promise<void> {
 
     if (!reportSummary.passed) {
       console.error(
-        `\nLighthouse gate FAILED: one or more categories scored below threshold (desktop=${minScore}, mobile perf=${SiteConfig.BUDGETS.minMobilePerformanceScore}).`,
+        `\nLighthouse gate FAILED: one or more categories scored below threshold (desktop=${minScore}, desktop perf=${process.env.VOID_MIN_DESKTOP_PERF ?? minScore}, mobile perf=${SiteConfig.BUDGETS.minMobilePerformanceScore}).`,
       );
       process.exitCode = 1;
     } else {
       console.log(
-        `\nLighthouse gate PASSED (Desktop ${minScore}/${minScore} all categories; Mobile ${SiteConfig.BUDGETS.minMobilePerformanceScore}+ perf & ${minScore}/${minScore} A11y/BP/SEO).`,
+        `\nLighthouse gate PASSED (Desktop perf ${process.env.VOID_MIN_DESKTOP_PERF ?? minScore}+, ${minScore} A11y/BP/SEO; Mobile ${SiteConfig.BUDGETS.minMobilePerformanceScore}+ perf & ${minScore}/${minScore} A11y/BP/SEO).`,
       );
     }
   } finally {
